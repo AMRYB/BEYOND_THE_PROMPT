@@ -1,0 +1,395 @@
+{
+  "checks": [
+    {
+      "name": "Named presenter",
+      "pass": true
+    },
+    {
+      "name": "Scene 1 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/hardware.mp4",
+          "duration": 9,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 1.750291
+        }
+      ]
+    },
+    {
+      "name": "Scene 2 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/workplace-95.mp4",
+          "duration": 95.124349,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.846159
+        }
+      ]
+    },
+    {
+      "name": "Question video >=90s",
+      "pass": true,
+      "detail": 95.124349
+    },
+    {
+      "name": "Clean YES and NO",
+      "pass": true
+    },
+    {
+      "name": "Selected yes still works",
+      "pass": true
+    },
+    {
+      "name": "Removed question captions",
+      "pass": true
+    },
+    {
+      "name": "Question footage fills stage",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "Question plays after90s",
+      "pass": true
+    },
+    {
+      "name": "Scene 3 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/gaming.mp4",
+          "duration": 98,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.881586
+        }
+      ]
+    },
+    {
+      "name": "PUBG video >=90s",
+      "pass": true,
+      "detail": 98
+    },
+    {
+      "name": "Removed gaming disclaimer",
+      "pass": true
+    },
+    {
+      "name": "PUBG fills stage",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "PUBG plays after90s",
+      "pass": true
+    },
+    {
+      "name": "Gyroscope remains interactive",
+      "pass": true
+    },
+    {
+      "name": "Scene 4 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/aviation.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.788713
+        }
+      ]
+    },
+    {
+      "name": "Scene 5 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/cockpit.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.831173
+        },
+        {
+          "src": "./videos/developer.mp4",
+          "duration": 8.25,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.829745
+        }
+      ]
+    },
+    {
+      "name": "Slide5 automation",
+      "pass": true
+    },
+    {
+      "name": "Scene 6 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/collaboration.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.903515
+        }
+      ]
+    },
+    {
+      "name": "Slide6 nuance",
+      "pass": true
+    },
+    {
+      "name": "Scene 7 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/server.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.909994
+        }
+      ]
+    },
+    {
+      "name": "Scene 8 footage ready",
+      "pass": true,
+      "detail": [
+        {
+          "src": "./videos/server.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.934773
+        }
+      ]
+    },
+    {
+      "name": "Slide4 unchanged source",
+      "pass": true
+    },
+    {
+      "name": "Slide5 notes follow order",
+      "pass": true
+    },
+    {
+      "name": "Slide6 notes follow order",
+      "pass": true
+    },
+    {
+      "name": "Overview reordered",
+      "pass": true
+    },
+    {
+      "name": "Countdown still manual scene7",
+      "pass": true
+    },
+    {
+      "name": "Legacy presenter migrated",
+      "pass": true
+    },
+    {
+      "name": "Legacy titles and notes migrated",
+      "pass": true
+    },
+    {
+      "name": "Legacy custom agenda preserved",
+      "pass": true
+    },
+    {
+      "name": "New storage schema saved",
+      "pass": true
+    },
+    {
+      "name": "Both schemas reset",
+      "pass": true
+    },
+    {
+      "name": "Zero offline external requests",
+      "pass": true
+    },
+    {
+      "name": "No browser errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "videos": [
+    {
+      "scene": 1,
+      "video": [
+        {
+          "src": "./videos/hardware.mp4",
+          "duration": 9,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 1.750291
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "video": [
+        {
+          "src": "./videos/workplace-95.mp4",
+          "duration": 95.124349,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.846159
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "video": [
+        {
+          "src": "./videos/gaming.mp4",
+          "duration": 98,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.881586
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "video": [
+        {
+          "src": "./videos/aviation.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.788713
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "video": [
+        {
+          "src": "./videos/cockpit.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.831173
+        },
+        {
+          "src": "./videos/developer.mp4",
+          "duration": 8.25,
+          "width": 1920,
+          "height": 1080,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.829745
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "video": [
+        {
+          "src": "./videos/collaboration.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.903515
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "video": [
+        {
+          "src": "./videos/server.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.909994
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "video": [
+        {
+          "src": "./videos/server.mp4",
+          "duration": 12,
+          "width": 1280,
+          "height": 720,
+          "paused": false,
+          "muted": true,
+          "ready": 4,
+          "time": 0.934773
+        }
+      ]
+    }
+  ],
+  "externalRequests": 0
+}

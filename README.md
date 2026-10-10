@@ -6,8 +6,10 @@ Eight cinematic, interactive presentation scenes for a live university talk. Loc
 
 **Develop:** `npm install` → `npm run dev` . **Validate/build:** `npm run check` → `npm run build` . **Preview:** `npm run preview` .
 
-Use arrows/Space to navigate, F for fullscreen, G for overview, N for notes, R for replay/reset, and C to start the countdown on scene 7. Names, agenda, headline and notes can be edited using the settings icon; permanent defaults are in `src/data`.
+Use arrows/Space to navigate, F for fullscreen, G for overview, N for notes, R for replay/reset, and C to start the countdown on scene 7. Names, agenda, headline and notes can be edited using the E keyboard shortcut; permanent defaults are in `src/data`.
 
 Read [the presentation guide](docs/PRESENTATION_GUIDE.md), [media source and license inventory](MEDIA_SOURCES.md), [research notes](docs/RESEARCH.md) and [verification report](docs/VERIFICATION.md). Screenshots are in `docs`.
 
-Five stock clips are 720p personal, non-commercial Mixkit Restricted assets for this educational presentation. Replace them before commercial use. The PocketOS sequence is a founder-reported case and uses illustrative footage. Original X post identification is documented; automated access was unavailable. No runtime internet dependency or AI-generated video is used.
+Four stock clips are 720p personal, non-commercial Mixkit Restricted assets for this educational presentation. Replace them before commercial use. The PocketOS sequence is a founder-reported case and uses illustrative footage. Original X post identification is documented; automated access was unavailable. No runtime internet dependency or AI-generated video is used.
+
+Updated presentation: Amr Yasser, clean YES/NO choices, 95-second workplace montage, 98-second official PUBG cinematic background, and scenes 5/6 reordered. Footage source records are in docs/WORKPLACE_MEDIA_SOURCES.md and docs/PUBG_SOURCE.md.

@@ -1,5 +1,11 @@
 # Verification report
 
+## Update checked 11 October 2026
+
+34 focused browser checks passed on the updated production build, including real media duration and playback beyond 90 seconds, full-stage question/PUBG footage, clean choices, requested text removal, all eight scenes, scene 5/6 content and notes order, unchanged scene 4 source, overview order, keyboard gyroscope input, manual countdown, migration of older saved names/titles/notes, preservation of custom agenda, save/reset behavior, zero external requests in the blocked-network context, and zero browser errors. Raw evidence: `update-v3-qa-results.json`. Both new MP4 files passed complete ffmpeg decode checks. Exact media probes and provenance are retained alongside this report. A final brightness-only CSS adjustment was visually checked on scene 3 after this run.
+
+The earlier checks below document the original presentation before subsequent requested visual edits. The current video inventory has four remaining native 720p Restricted clips, plus the new 1080p workplace montage and PUBG cinematic background.
+
 Executed 10 October 2026 on the production build served by the included local HTTP server, using bundled Playwright with installed Chrome. The presenter story is: open a local cinematic scene → advance by mouse/keyboard → play local media → interact with a question/phone/countdown → read deliberately opened notes → hand off to the team.
 
 ## Results

@@ -1,0 +1,23 @@
+{
+  "title": "PUBG: BATTLEGROUNDS Cinematic trailer | PUBG",
+  "publisher": "PUBG: BATTLEGROUNDS official verified YouTube channel",
+  "published": "2022-01-28",
+  "source_page": "https://www.youtube.com/watch?v=u1oqfdh4xBY",
+  "guideline_page": "https://pubg.com/en/clause/content_creation_guideline",
+  "copyright": "KRAFTON / PUBG Studios; this is copyrighted official footage, not royalty-free stock",
+  "usage_context": "Adapted, muted background for an educational gyro demonstration. PUBG's Content Creation Guideline includes fan sites and videos using company video IP, asks creators to add their own spin to trailers, retain KRAFTON ownership, and avoid implying official affiliation. No paid access or sale of the game IP.",
+  "original_duration_seconds": 120.733333,
+  "selected_start_seconds": 1,
+  "selected_duration_seconds": 98,
+  "original_file": "pubg-cinematic-original.mp4",
+  "adapted_file": "pubg-cinematic-98s.mp4",
+  "poster_file": "pubg-cinematic-poster.jpg",
+  "dimensions": "1920x1080",
+  "codec": "H264",
+  "fps": 24,
+  "bytes": 19784667,
+  "audio": "removed",
+  "observed_hud": "No game controls or gameplay HUD in inspected contact-sheet frames. Cinematic action footage; not gyroscope telemetry or a capture of mobile gyro input.",
+  "continuity": "Continuous 1–99 second segment of the official 121 second trailer, with original editorial cuts. No repeated padding or slowing to reach 90 seconds.",
+  "download": "Normal accessible non-DRM official YouTube video stream, downloaded with yt-dlp. No cookies, credentials, DRM keys, geo bypass, or access-control circumvention."
+}

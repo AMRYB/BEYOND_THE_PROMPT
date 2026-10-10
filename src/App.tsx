@@ -41,8 +41,9 @@ const original: Config = {
 };
 function loadConfig() {
   try {
+    const current = localStorage.getItem("beyond-the-prompt-v3");
     const saved = JSON.parse(
-      localStorage.getItem("beyond-the-prompt-v1") || "null",
+      current || localStorage.getItem("beyond-the-prompt-v1") || "null",
     );
     if (
       saved &&
@@ -56,8 +57,15 @@ function loadConfig() {
       [...saved.titles, ...saved.notes].every(
         (x: unknown) => typeof x === "string",
       )
-    )
+    ) {
+      if (!current) {
+        saved.presenter = "Amr Yasser";
+        saved.notes[0] = saved.notes[0].replace("أنا [اسمي]", "أنا عمرو ياسر");
+        [saved.titles[4], saved.titles[5]] = [saved.titles[5], saved.titles[4]];
+        [saved.notes[4], saved.notes[5]] = [saved.notes[5], saved.notes[4]];
+      }
       return saved as Config;
+    }
   } catch {}
   return original;
 }
@@ -303,7 +311,7 @@ export default function App() {
   }, [notice]);
   const save = () => {
     try {
-      localStorage.setItem("beyond-the-prompt-v1", JSON.stringify(config));
+      localStorage.setItem("beyond-the-prompt-v3", JSON.stringify(config));
       setSaved(true);
       setTimeout(() => setSaved(false), 1800);
     } catch {
@@ -637,6 +645,7 @@ export default function App() {
                           setConfig(original);
                           try {
                             localStorage.removeItem("beyond-the-prompt-v1");
+                            localStorage.removeItem("beyond-the-prompt-v3");
                           } catch {}
                         }}
                       >

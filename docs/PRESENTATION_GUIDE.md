@@ -33,6 +33,7 @@ The website opens directly in presentation mode. Press F for fullscreen, or maxi
 | F | Toggle fullscreen |
 | G | Chapter overview |
 | N | Open speaker notes |
+| E | Edit presentation |
 | R | Replay animation; reset incident countdown |
 | C | Start nine-second countdown in scene 7 |
 | Y / B | Select Yes / No in scene 2 |
@@ -48,7 +49,7 @@ Notes contain the Egyptian Arabic script from the supplied brief, English termin
 
 ## Edit
 
-Use the bottom-right settings icon to edit title, presenter name, team name, agenda, current scene headline and current scene notes. Save on this device stores changes in that browser. Restore defaults removes saved browser edits. For portable permanent edits:
+Press E to edit title, presenter name, team name, agenda, current scene headline and current scene notes. Save on this device stores changes in that browser. Restore defaults removes saved browser edits. For portable permanent edits:
 
 - `src/data/presentation.ts`: title, names, team agenda, scene titles, suggested durations.
 - `src/data/speakerNotes.ts`: narration and reminders, kept separately from scene markup.
@@ -65,7 +66,7 @@ Put a legally licensed H.264 MP4 in `public/videos` and a JPEG poster in `public
 Example optimization:
 
 ```powershell
-ffmpeg -i input.mp4 -t 12 -an -vf "scale=1920:-2,fps=24" -c:v libx264 -crf 24 -movflags +faststart public/videos/replacement.mp4
+ffmpeg -i input.mp4 -t 95 -an -vf "scale=1920:-2,fps=24" -c:v libx264 -crf 24 -movflags +faststart public/videos/replacement.mp4
 ffmpeg -ss 2 -i public/videos/replacement.mp4 -frames:v 1 public/posters/replacement.jpg
 ```
 
@@ -89,3 +90,8 @@ The PocketOS sequence is attributed to its founder's account, with secondary rep
 
 
 Opening cleanup: branding header, live label, chapter heading, team credit, side caption, opening quote, keyboard hint, and settings/notes/fullscreen buttons have been removed. Keyboard shortcuts remain available; E opens editing, N opens notes, F toggles fullscreen.
+
+
+## Latest update
+
+The presenter is Amr Yasser. Scene 2 uses a 95.124349-second montage of eight distinct real programmer shots; YES/NO choices have no numeric prefixes or response caption. Scene 3 has a full-stage 98-second official PUBG cinematic background with no gameplay HUD; the removed footage disclaimer is replaced by source credits in the Sources overlay and docs/PUBG_SOURCE.md. Scene 4 is unchanged. Scene 5 now covers automation/accountability and scene 6 covers Yes and No. Notes, titles, overview thumbnails and media preloading follow that order. Older browser settings are migrated to the new name/order; subsequent edits use a new browser storage key.

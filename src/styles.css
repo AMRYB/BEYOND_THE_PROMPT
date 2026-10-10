@@ -573,11 +573,8 @@ kbd {
 }
 .question-film {
   position: absolute;
-  top: 180px;
-  right: 0;
-  bottom: 100px;
-  width: 1140px;
-  clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
+  inset: 0;
+  width: 100%;
 }
 .question-film video {
   filter: saturate(0.3);
@@ -1588,4 +1585,25 @@ kbd {
 }
 .phone-canvas:has(.phone-fallback) canvas {
   display: none;
+}
+
+/* Full-stage footage with a dark scrim for projected text. */
+.pubg-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pubg-background video {
+  opacity: 0.85;
+  filter: saturate(0.85);
+}
+.pubg-background::after {
+  background:
+    linear-gradient(90deg, #080a0fbf 0%, #080a0f80 45%, #080a0f26 100%),
+    linear-gradient(0deg, #080a0f 0%, transparent 35%, #080a0f44 100%);
+}
+.scene-2 .gyro-demo {
+  background: #080a0fba;
+  border-radius: 8px;
 }

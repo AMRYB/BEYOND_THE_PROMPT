@@ -1,7 +1,7 @@
 export const presentation = {
   title: "BEYOND THE PROMPT",
   subtitle: "THE RISKS OF AI",
-  presenter: "[YOUR NAME]",
+  presenter: "Amr Yasser",
   team: "[TEAM NAME]",
   agenda: [
     "Frontend Development",
@@ -36,16 +36,16 @@ export const presentation = {
       duration: "01:30",
     },
     {
-      label: "Yes. And no.",
-      title: "YES. AND NO.",
-      section: "THE NUANCE",
-      duration: "01:00",
-    },
-    {
       label: "Automation ≠ accountability",
       title: "AUTOMATION IS NOT ACCOUNTABILITY.",
       section: "THE HUMAN IN THE LOOP",
       duration: "01:15",
+    },
+    {
+      label: "Yes. And no.",
+      title: "YES. AND NO.",
+      section: "THE NUANCE",
+      duration: "01:00",
     },
     {
       label: "Nine seconds",

@@ -1,5 +1,11 @@
 export const sources = [
   {
+    title: "PUBG cinematic footage and creator guidelines",
+    publisher: "PUBG: BATTLEGROUNDS · © KRAFTON, Inc.",
+    url: "https://pubg.com/en/clause/content_creation_guideline",
+    note: "An excerpt from the official 2022 cinematic trailer is used as a muted educational background. This independent presentation is not an official PUBG production. The interactive phone demonstrates a sensor; it is a separate simulation.",
+  },
+  {
     title: "Sperry & the origins of aircraft stabilization",
     publisher: "Smithsonian · National Air and Space Museum",
     url: "https://airandspace.si.edu/air-and-space-quarterly/issue-12/secret-history-of-drones",

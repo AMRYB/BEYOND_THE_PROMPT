@@ -1,6 +1,7 @@
 export const media = {
   hardware: { src: "/videos/hardware.mp4", poster: "/posters/hardware.jpg" },
   developer: { src: "/videos/developer.mp4", poster: "/posters/developer.jpg" },
+  question: { src: "/videos/workplace-95.mp4", poster: "/posters/workplace-95.jpg" },
   gaming: { src: "/videos/gaming.mp4", poster: "/posters/gaming.jpg" },
   aviation: { src: "/videos/aviation.mp4", poster: "/posters/aviation.jpg" },
   cockpit: { src: "/videos/cockpit.mp4", poster: "/posters/cockpit.jpg" },
@@ -14,11 +15,11 @@ export const media = {
 export type MediaKey = keyof typeof media;
 export const sceneMedia: MediaKey[][] = [
   ["hardware"],
-  ["developer"],
+  ["question"],
   ["gaming"],
   ["aviation"],
-  ["collaboration"],
   ["cockpit", "developer"],
+  ["collaboration"],
   ["server"],
   ["future"],
 ];

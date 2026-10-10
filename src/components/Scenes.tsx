@@ -45,6 +45,7 @@ const defaults = [
   "SO…\nWHAT’S NEXT?",
 ];
 export function Scene(p: SceneProps) {
+  const contentIndex = p.index === 4 ? 5 : p.index === 5 ? 4 : p.index;
   const title =
     p.title ===
     [
@@ -56,10 +57,10 @@ export function Scene(p: SceneProps) {
       "AUTOMATION IS NOT ACCOUNTABILITY.",
       "09 SECONDS.",
       "SO… WHAT’S NEXT?",
-    ][p.index]
-      ? defaults[p.index]
+    ][contentIndex]
+      ? defaults[contentIndex]
       : p.title;
-  switch (p.index) {
+  switch (contentIndex) {
     case 0:
       return (
         <>
@@ -97,7 +98,7 @@ export function Scene(p: SceneProps) {
     case 1:
       return (
         <>
-          <Video name="developer" className="question-film" paused={p.paused} />
+          <Video name="question" className="question-film" paused={p.paused} />
           <div className="scene-body question">
             <div className="eyebrow" data-reveal>
               01 / THE QUESTION EVERYONE IS ASKING
@@ -107,32 +108,25 @@ export function Scene(p: SceneProps) {
               Let’s start with what you think.
             </p>
             <div className="choices" data-reveal>
-              {["YES", "NO"].map((c, i) => (
+              {["YES", "NO"].map((c) => (
                 <button
                   key={c}
                   className={p.choice === c ? "selected" : ""}
                   aria-pressed={p.choice === c}
                   onClick={() => p.onChoice(c)}
                 >
-                  <span className="mono">0{i + 1}</span>
                   {c}
                   <ArrowUpRight />
                 </button>
               ))}
             </div>
-            <p className="caption" data-reveal>
-              {p.choice
-                ? `You chose ${p.choice.toLowerCase()}. Hold that thought.`
-                : "A show of hands. A starting point."}{" "}
-              <span>Press Y or B to choose</span>
-            </p>
           </div>
-          <div className="film-caption">REAL PEOPLE. A CHANGING WORKPLACE.</div>
         </>
       );
     case 2:
       return (
         <>
+          <Video name="gaming" className="pubg-background" paused={p.paused} />
           <div className="scene-body gyroscope">
             <div className="eyebrow" data-reveal>
               02 / SOMETHING YOU ALREADY KNOW
@@ -162,14 +156,6 @@ export function Scene(p: SceneProps) {
                     AIM CONTROL<small>Movement becomes a command.</small>
                   </div>
                 </div>
-                <Video
-                  name="gaming"
-                  className="gaming-film"
-                  paused={p.paused}
-                />
-                <span className="caption">
-                  Real mobile gaming footage · not official PUBG gameplay
-                </span>
               </div>
               <Suspense
                 fallback={<div className="gyro-demo">Loading simulation…</div>}
@@ -237,7 +223,7 @@ export function Scene(p: SceneProps) {
           />
           <div className="scene-body comparison">
             <div className="eyebrow" data-reveal>
-              04 / A BETTER ANSWER
+              05 / A BETTER ANSWER
             </div>
             <div className="comparison-title">
               <Title text={title} />
@@ -297,7 +283,7 @@ export function Scene(p: SceneProps) {
         <>
           <div className="scene-body automation">
             <div className="eyebrow" data-reveal>
-              05 / WHO HOLDS THE CONTROLS?
+              04 / WHO HOLDS THE CONTROLS?
             </div>
             <Title text={title} />
             <div className="system-pair">

@@ -1,10 +1,10 @@
 # Media sources and licenses
 
-Checked and downloaded 10 October 2026. All seven MP4 files below exist in public/videos. No AI video was generated. Original downloads were trimmed, muted and encoded to H.264 at 24 fps with faststart. Posters were extracted from the corresponding clips.
+Updated 11 October 2026. The eight installed MP4 files exist in public/videos. No AI video was generated. Original downloads were trimmed, muted and encoded to H.264 at 24 fps with faststart. Posters were extracted from the corresponding clips.
 
 ## Usage scope
 
-This is a personal, non-commercial university presentation and its owner-private hosted companion. Five Mixkit clips carry the Restricted License, rather than the Free License. The item pages explicitly offer their 720p downloads for personal use only; Mixkit describes Restricted assets as usable in non-commercial personal projects. Do not repurpose those clips for paid access, business marketing or commercial distribution. Replace them or obtain appropriate rights first. Attribution is not required by the Pexels and Mixkit licenses, but credit is retained here. No endorsement by filmed people or footage providers is implied.
+This is a personal, non-commercial university presentation and its hosted companion. Four Mixkit clips carry the Restricted License, rather than the Free License. The item pages explicitly offer their 720p downloads for personal use only; Mixkit describes Restricted assets as usable in non-commercial personal projects. Do not repurpose those clips for paid access, business marketing or commercial distribution. Replace them or obtain appropriate rights first. Attribution is not required by the Pexels and Mixkit licenses, but credit is retained here. No endorsement by filmed people or footage providers is implied.
 
 The Free/Restricted distinction was checked on the individual item pages, not inferred from category-page JSON-LD (which incorrectly marked some restricted items as Free). Full restricted-license modal retrieval returned 403; the official item notices and provider FAQ were accessible. Provider FAQ: https://mixkit.co/free-stock-video/ ; license index: https://mixkit.co/license/ ; Free license: https://mixkit.co/license/modal/videoFree/ .
 
@@ -22,7 +22,7 @@ The Free/Restricted distinction was checked on the individual item pages, not in
 - Attribution requirement: not required; source credits included voluntarily
 - Context: Source page calls this Close Up of a CPU; the actual downloaded footage shows hardware/server units. It is used as cinematic computing footage.
 
-### developer.mp4 · scenes 2, 6
+### developer.mp4 · scene 5
 
 - Original item: https://mixkit.co/free-stock-video/professional-programmer-working-on-a-big-computer-41642/
 - Creator: Contributor not identified on item page; distributed by Mixkit/Envato
@@ -34,17 +34,22 @@ The Free/Restricted distinction was checked on the individual item pages, not in
 - Attribution requirement: not required; source credits included voluntarily
 - Context: Real person at a software workstation; 1080p download URL was returned by the item download modal.
 
-### gaming.mp4 · scenes 3
+### gaming.mp4 · scene 3
 
-- Original item: https://mixkit.co/free-stock-video/young-boy-playing-mobile-video-games-on-bed-8868/
-- Creator: Contributor not identified on item page; distributed by Mixkit/Envato
-- License: [Mixkit Restricted License — personal non-commercial use only](https://mixkit.co/license/#videoRestricted)
-- Download URL: https://assets.mixkit.co/videos/8868/8868-720.mp4
-- Local file: public/videos/gaming.mp4
-- Poster: public/posters/gaming.jpg — frame derived from the same licensed clip
-- Output: 1280×720, 12.00 seconds, 1.92 MB, H.264, muted, 24 fps
-- Attribution requirement: not required; source credits included voluntarily
-- Context: Real mobile gaming. No assertion that the game is PUBG or that this clip demonstrates a particular sensor.
+- Official source: [PUBG: BATTLEGROUNDS 2022 Cinematic Trailer](https://www.youtube.com/watch?v=u1oqfdh4xBY).
+- Publisher/copyright: PUBG: BATTLEGROUNDS / © KRAFTON, Inc.
+- Content policy: https://pubg.com/en/clause/content_creation_guideline
+- Continuous excerpt: source 1–99 seconds; output 98.000 seconds, 1920×1080, H264, muted, 24fps, 19,784,667 bytes. No repeated footage or artificial duration padding.
+- Real game cinematic footage without in-game HUD/buttons; background for this independent educational presentation. The interactive phone remains a separate sensor simulation. No official partnership is implied.
+- Local video/poster: public/videos/gaming.mp4 and public/posters/gaming.jpg.
+- Detailed provenance and full decode verification: docs/PUBG_SOURCE.md, pubg-source.json, pubg-probe.json.
+
+### workplace-95.mp4 · scene 2
+
+- 95.124349 seconds; 1920×1080, muted H264/24fps, 12,678,074 bytes.
+- Eight distinct genuine programmer/workplace shots from Mixkit. Each used item independently confirmed Stock Video Free License. Original speed; no repeats, freezes or padding.
+- All source pages, official download URLs, shot timings and license records: docs/WORKPLACE_MEDIA_SOURCES.md and workplace-provenance.json.
+- Local video/poster: public/videos/workplace-95.mp4 and public/posters/workplace-95.jpg.
 
 ### aviation.mp4 · scenes 4
 
@@ -58,7 +63,7 @@ The Free/Restricted distinction was checked on the individual item pages, not in
 - Attribution requirement: not required; source credits included voluntarily
 - Context: Real modern passenger aircraft; illustrative comparison, not footage recorded in 2026.
 
-### cockpit.mp4 · scenes 6
+### cockpit.mp4 · scene 5
 
 - Original item: https://mixkit.co/free-stock-video/cockpit-view-of-pilot-landing-commercial-plane-6753/
 - Creator: Contributor not identified on item page; distributed by Mixkit/Envato
@@ -70,7 +75,7 @@ The Free/Restricted distinction was checked on the individual item pages, not in
 - Attribution requirement: not required; source credits included voluntarily
 - Context: Real pilot and cockpit, used to illustrate supervision. Does not claim the recorded aircraft is on autopilot.
 
-### collaboration.mp4 · scenes 5
+### collaboration.mp4 · scene 6
 
 - Original item: https://mixkit.co/free-stock-video/a-couple-of-man-explaining-app-software-design-23207/
 - Creator: Contributor not identified on item page; distributed by Mixkit/Envato
