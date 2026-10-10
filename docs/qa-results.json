@@ -1,0 +1,261 @@
+{
+  "checks": [
+    {
+      "name": "8 chapters",
+      "pass": true
+    },
+    {
+      "name": "Scene 1 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/hardware.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1920,\"height\":1080,\"time\":2.854577}]"
+    },
+    {
+      "name": "Scene 2 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/developer.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1920,\"height\":1080,\"time\":1.525462}]"
+    },
+    {
+      "name": "Scene 3 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/gaming.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.655988}]"
+    },
+    {
+      "name": "Scene 4 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/aviation.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.586911}]"
+    },
+    {
+      "name": "Scene 5 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/collaboration.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.515872}]"
+    },
+    {
+      "name": "Scene 6 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/cockpit.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.593091},{\"src\":\"./videos/developer.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1920,\"height\":1080,\"time\":1.58961}]"
+    },
+    {
+      "name": "Scene 7 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/server.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.662574}]"
+    },
+    {
+      "name": "Scene 8 video loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"./videos/server.mp4\",\"ready\":4,\"paused\":false,\"muted\":true,\"width\":1280,\"height\":720,\"time\":1.681078}]"
+    },
+    {
+      "name": "Home key",
+      "pass": true
+    },
+    {
+      "name": "Question keyboard choice",
+      "pass": true
+    },
+    {
+      "name": "Question second choice",
+      "pass": true
+    },
+    {
+      "name": "Gyroscope keyboard input",
+      "pass": true
+    },
+    {
+      "name": "Countdown idle",
+      "pass": true
+    },
+    {
+      "name": "Manual nine-second countdown",
+      "pass": true,
+      "detail": "9016ms"
+    },
+    {
+      "name": "No auto-advance",
+      "pass": true
+    },
+    {
+      "name": "Countdown reset",
+      "pass": true
+    },
+    {
+      "name": "Outcome hidden after reset",
+      "pass": true
+    },
+    {
+      "name": "Arabic notes hidden until requested",
+      "pass": true
+    },
+    {
+      "name": "RTL notes",
+      "pass": true
+    },
+    {
+      "name": "Notes dismiss",
+      "pass": true
+    },
+    {
+      "name": "Overview opens",
+      "pass": true
+    },
+    {
+      "name": "Overview jumps to scene",
+      "pass": true
+    },
+    {
+      "name": "Backward navigation",
+      "pass": true
+    },
+    {
+      "name": "End key",
+      "pass": true
+    },
+    {
+      "name": "Fullscreen entered",
+      "pass": true
+    },
+    {
+      "name": "Fullscreen exited",
+      "pass": true
+    },
+    {
+      "name": "Editable name persisted",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion visible content",
+      "pass": true
+    },
+    {
+      "name": "16:9 scaling",
+      "pass": true
+    },
+    {
+      "name": "Mobile fitted stage",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "videos": [
+    {
+      "scene": 1,
+      "videos": [
+        {
+          "src": "./videos/hardware.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1920,
+          "height": 1080,
+          "time": 2.854577
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "videos": [
+        {
+          "src": "./videos/developer.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1920,
+          "height": 1080,
+          "time": 1.525462
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "videos": [
+        {
+          "src": "./videos/gaming.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.655988
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "videos": [
+        {
+          "src": "./videos/aviation.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.586911
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "videos": [
+        {
+          "src": "./videos/collaboration.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.515872
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "videos": [
+        {
+          "src": "./videos/cockpit.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.593091
+        },
+        {
+          "src": "./videos/developer.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1920,
+          "height": 1080,
+          "time": 1.58961
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "videos": [
+        {
+          "src": "./videos/server.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.662574
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "videos": [
+        {
+          "src": "./videos/server.mp4",
+          "ready": 4,
+          "paused": false,
+          "muted": true,
+          "width": 1280,
+          "height": 720,
+          "time": 1.681078
+        }
+      ]
+    }
+  ]
+}

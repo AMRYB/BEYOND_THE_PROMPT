@@ -1,0 +1,153 @@
+{
+  "internetBlocked": true,
+  "externalRequests": 0,
+  "checks": [
+    {
+      "name": "Offline scene 1 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 1.981165
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 2 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.744654
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 3 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.858945
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 4 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.929755
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 5 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.861154
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 6 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.933227
+        },
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.884704
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 7 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.913115
+        }
+      ]
+    },
+    {
+      "name": "Offline scene 8 rendering and playback",
+      "pass": true,
+      "detail": [
+        {
+          "ready": 4,
+          "paused": false,
+          "time": 0.983713
+        }
+      ]
+    },
+    {
+      "name": "No runtime internet requests",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "Inactive video paused",
+      "pass": true
+    },
+    {
+      "name": "Pause footage control",
+      "pass": true
+    },
+    {
+      "name": "Resume footage control",
+      "pass": true
+    },
+    {
+      "name": "N toggles notes closed",
+      "pass": true
+    },
+    {
+      "name": "G toggles overview closed",
+      "pass": true
+    },
+    {
+      "name": "Escape closes overlay from input",
+      "pass": true
+    },
+    {
+      "name": "Pointer tilts simulation",
+      "pass": true
+    },
+    {
+      "name": "WebGL context-loss fallback",
+      "pass": true
+    },
+    {
+      "name": "Video failure poster and label",
+      "pass": true
+    },
+    {
+      "name": "Video failure does not break navigation",
+      "pass": true
+    },
+    {
+      "name": "Autoplay restriction manual control",
+      "pass": true
+    },
+    {
+      "name": "Manual playback retry",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
