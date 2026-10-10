@@ -1,0 +1,20 @@
+{
+  "requestedElementsRemoved": [
+    ".brand",
+    ".live-status",
+    ".chapter",
+    ".hero-side-label",
+    ".opening-tag",
+    ".key-help",
+    "[aria-label=\"Edit presentation\"]",
+    "[aria-label=\"Speaker notes (N)\"]",
+    "[aria-label=\"Fullscreen (F)\"]"
+  ],
+  "teamCreditRemoved": true,
+  "allEightScenesRendered": true,
+  "navigation": true,
+  "notesShortcut": true,
+  "settingsShortcut": true,
+  "fullscreenShortcut": true,
+  "errors": []
+}

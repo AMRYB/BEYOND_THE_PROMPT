@@ -89,23 +89,8 @@ export function Scene(p: SceneProps) {
                   <span className="small-label">PRESENTED BY</span>
                   <p>{p.presenter}</p>
                 </div>
-                <div>
-                  <span className="small-label">IN COLLABORATION WITH</span>
-                  <p>{p.team}</p>
-                </div>
               </div>
             </div>
-          </div>
-          <div className="hero-side-label mono">
-            HUMAN INTELLIGENCE / ARTIFICIAL INTELLIGENCE
-          </div>
-          <div className="opening-tag">
-            <span className="orbit-icon">↗</span>
-            <span>
-              Every new technology begins
-              <br />
-              with a question.
-            </span>
           </div>
         </>
       );

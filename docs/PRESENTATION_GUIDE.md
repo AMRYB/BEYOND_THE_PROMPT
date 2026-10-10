@@ -86,3 +86,6 @@ Fonts, videos, posters, scripts, styles and the archive image are local. A WebGL
 The aviation footage and 1903 photograph illustrate aviation history; the photo is not a photograph of Sperry's 1914 demonstration. The Smithsonian source supports 1913 development and 1914 demonstration. Certified autoland exists under appropriate conditions.
 
 The PocketOS sequence is attributed to its founder's account, with secondary reporting and an incident record. The original X post was identified but could not be retrieved automatically. The server footage is illustrative; the countdown is not a recording or independently measured replay. Recovery followed. The lesson concerns permissions, isolation, destructive-action review and backup safeguards.
+
+
+Opening cleanup: branding header, live label, chapter heading, team credit, side caption, opening quote, keyboard hint, and settings/notes/fullscreen buttons have been removed. Keyboard shortcuts remain available; E opens editing, N opens notes, F toggles fullscreen.

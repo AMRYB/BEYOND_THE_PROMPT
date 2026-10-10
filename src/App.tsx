@@ -9,13 +9,9 @@ import gsap from "gsap";
 import {
   ArrowLeft,
   ArrowRight,
-  Maximize,
-  Minimize,
   Grid2X2,
-  NotebookPen,
   RotateCcw,
   BookOpen,
-  Settings2,
   X,
   ArrowUpRight,
   Check,
@@ -74,7 +70,6 @@ export default function App() {
   const [direction, setDirection] = useState(1);
   const [choice, setChoice] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
-  const [full, setFull] = useState(false);
   const [seconds, setSeconds] = useState(9);
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -100,8 +95,6 @@ export default function App() {
       setReplay((r) => r + 1);
     };
     mq.addEventListener("change", motion);
-    const fullscreen = () => setFull(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", fullscreen);
     const timer = setInterval(
       () =>
         setElapsed(Math.floor((performance.now() - started.current) / 1000)),
@@ -110,7 +103,6 @@ export default function App() {
     return () => {
       window.removeEventListener("resize", resize);
       mq.removeEventListener("change", motion);
-      document.removeEventListener("fullscreenchange", fullscreen);
       clearInterval(timer);
     };
   }, []);
@@ -203,6 +195,9 @@ export default function App() {
           break;
         case "g":
           setOverlay("overview");
+          break;
+        case "e":
+          setOverlay("settings");
           break;
         case "n":
           setOverlay("notes");
@@ -342,25 +337,7 @@ export default function App() {
         </div>
         <div className="texture" />
         <header className="topbar">
-          <button
-            className="brand"
-            onClick={() => go(0)}
-            aria-label="Return to opening"
-          >
-            <span className="brand-mark">
-              b<span>p</span>
-              <i />
-            </span>
-            <span>
-              {config.title}
-              <small>THE RISKS OF AI / 2026</small>
-            </span>
-          </button>
           <div className="top-right">
-            <span className="live-status">
-              <i /> LIVE PRESENTATION
-            </span>
-            <span className="top-divider" />
             <button
               className="icon-button"
               aria-label="Slide overview (G)"
@@ -369,31 +346,8 @@ export default function App() {
             >
               <Grid2X2 />
             </button>
-            <button
-              className="icon-button"
-              aria-label="Speaker notes (N)"
-              title="Speaker notes · N"
-              onClick={() => setOverlay("notes")}
-            >
-              <NotebookPen />
-            </button>
-            <button
-              className="icon-button"
-              aria-label="Fullscreen (F)"
-              title="Fullscreen · F"
-              onClick={() => void fullscreen()}
-            >
-              {full ? <Minimize /> : <Maximize />}
-            </button>
           </div>
         </header>
-        <div className="chapter">
-          <span className="mono">
-            CHAPTER {String(slide + 1).padStart(2, "0")}
-          </span>
-          <span />
-          <span>{presentation.scenes[slide].section}</span>
-        </div>
         <footer className="presentation-footer">
           <div className="footer-top">
             <div className="chapter-nav">
@@ -452,19 +406,9 @@ export default function App() {
             <span className="mono">
               {String(slide + 1).padStart(2, "0")} <span>/ 08</span>
             </span>
-            <span className="key-help">
-              <kbd>←</kbd>
-              <kbd>→</kbd> TO NAVIGATE <span>·</span> <kbd>F</kbd> FULLSCREEN
-            </span>
             <div>
               <button onClick={() => setOverlay("sources")}>
                 <BookOpen size={15} /> SOURCES
-              </button>
-              <button
-                aria-label="Edit presentation"
-                onClick={() => setOverlay("settings")}
-              >
-                <Settings2 size={17} />
               </button>
             </div>
           </div>
