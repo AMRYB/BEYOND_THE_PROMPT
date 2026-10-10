@@ -180,9 +180,6 @@ export function Scene(p: SceneProps) {
                   src={`${import.meta.env.BASE_URL}images/early-aviation.jpg`}
                   alt="The Wright brothers' first flight, Kitty Hawk, 1903"
                 />
-                <div className="archive-tag mono">
-                  ARCHIVE / EARLY AVIATION · 1903
-                </div>
                 <div className="era">
                   <strong data-reveal>1912–14</strong>
                   <p data-reveal>AUTOMATION BEGINS.</p>
@@ -190,9 +187,6 @@ export function Scene(p: SceneProps) {
               </div>
               <div className="modern-panel">
                 <Video name="aviation" paused={p.paused} />
-                <div className="archive-tag mono">
-                  MODERN COMMERCIAL AVIATION
-                </div>
                 <div className="era">
                   <strong data-reveal>2026</strong>
                   <p data-reveal>PILOTS STILL MATTER.</p>
@@ -340,7 +334,11 @@ export function Scene(p: SceneProps) {
                 <div className="timer-track">
                   <i style={{ width: `${(p.seconds / 9) * 100}%` }} />
                 </div>
-                <p className="incident-sub" data-reveal>
+                <p
+                  className={`incident-sub ${p.seconds === 0 ? "revealed" : ""}`}
+                  aria-hidden={p.seconds !== 0}
+                  data-reveal
+                >
                   ONE AI AGENT.
                   <br />
                   ONE DESTRUCTIVE ACTION.
@@ -367,9 +365,6 @@ export function Scene(p: SceneProps) {
                     <RotateCcw size={24} />
                   </button>
                 </div>
-                <span className="caption">
-                  Presenter-triggered reconstruction · reset with R
-                </span>
               </div>
               <div
                 className={`incident-detail ${p.seconds === 0 ? "revealed" : ""}`}
@@ -400,7 +395,7 @@ export function Scene(p: SceneProps) {
                   <span>
                     CURSOR + CLAUDE OPUS 4.6
                     <br />
-                    APRIL 2026 / FOUNDER-REPORTED
+                    APRIL 2026
                   </span>
                 </div>
               </div>
@@ -412,10 +407,6 @@ export function Scene(p: SceneProps) {
               <br />
               <strong>IT WAS THE ACCESS WE GAVE IT.</strong>
             </div>
-            <p className="incident-disclaimer">
-              Illustrative server footage. Reported by Jeremy Crane; not an
-              independently reproduced incident. Recovery followed.
-            </p>
           </div>
         </>
       );

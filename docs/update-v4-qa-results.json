@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "name": "PUBG duration after exact3s trim",
+      "pass": true
+    },
+    {
+      "name": "Removed gyro labels",
+      "pass": true
+    },
+    {
+      "name": "Removed decorative dot",
+      "pass": true
+    },
+    {
+      "name": "Reserved readout space",
+      "pass": true
+    },
+    {
+      "name": "Empty readout",
+      "pass": true
+    },
+    {
+      "name": "Phone still responds to input",
+      "pass": true
+    },
+    {
+      "name": "Phone arrows do not navigate",
+      "pass": true
+    },
+    {
+      "name": "Removed aviation labels",
+      "pass": true
+    },
+    {
+      "name": "Subtitle blurred while idle",
+      "pass": true
+    },
+    {
+      "name": "Subtitle hidden from assistive reading before reveal",
+      "pass": true
+    },
+    {
+      "name": "Removed incident labels",
+      "pass": true
+    },
+    {
+      "name": "Subtitle remains blurred during countdown",
+      "pass": true
+    },
+    {
+      "name": "Subtitle revealed at zero",
+      "pass": true
+    },
+    {
+      "name": "Subtitle accessible at zero",
+      "pass": true
+    },
+    {
+      "name": "Reset immediately restores blur",
+      "pass": true
+    },
+    {
+      "name": "Zero external requests",
+      "pass": true
+    },
+    {
+      "name": "No page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "externalRequests": 0
+}

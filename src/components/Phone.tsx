@@ -200,10 +200,7 @@ export default function Phone() {
       aria-label="Gyroscope aiming simulation"
     >
       <div className="gyro-head">
-        <span>
-          <i /> INTERACTIVE SIMULATION
-        </span>
-        <span>01 / ROTATION → AIM</span>
+        <span>INTERACTIVE SIMULATION</span>
       </div>
       <div
         className="phone-canvas"
@@ -268,15 +265,7 @@ export default function Phone() {
           </div>
         ) : null}
       </div>
-      <div className="gyro-readout">
-        <span>
-          YAW <b>{(values.x * 25).toFixed(1)}°</b>
-        </span>
-        <span>
-          PITCH <b>{(values.y * 20).toFixed(1)}°</b>
-        </span>
-        <span>MOVE POINTER TO AIM ↗</span>
-      </div>
+      <div className="gyro-readout" aria-hidden="true" />
     </div>
   );
 }

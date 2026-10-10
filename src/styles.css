@@ -738,6 +738,7 @@ kbd {
 .gyro-readout {
   border-top: 1px solid #284552;
   padding: 15px 0;
+  height: 45px;
 }
 .gyro-readout b {
   font-weight: 400;
@@ -1025,6 +1026,13 @@ kbd {
   line-height: 1.5;
   letter-spacing: 1px;
   margin: 24px 0 22px;
+  filter: blur(12px);
+  user-select: none;
+}
+.incident-sub.revealed {
+  filter: blur(0);
+  user-select: auto;
+  transition: filter 0.5s ease;
 }
 .timer-actions {
   display: flex;

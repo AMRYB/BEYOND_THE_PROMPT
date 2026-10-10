@@ -35,3 +35,8 @@ Screenshots of all eight scenes were captured at 1920×1080. Scenes 2–8, the o
 ## Limits
 
 This is a single-window presenter-notes implementation, deliberately opened with N; it is visible in the projection window if opened there. Close it before speaking to the audience. The physical university projector, dual-window operation and low-end device frame rate were not measured. No unsupported claim of guaranteed 60 FPS is made. Three.js is lazy-loaded; Vite reports its chunk above 500 KB (about 181 KB compressed), kept outside the opening bundle. Five licensed personal-use videos are 720p rather than 1080p. The original PocketOS X post was identified but automated retrieval returned 403; details remain attributed to the founder's reported account.
+
+
+## Revision4 offline verification
+
+Focused checks in update-v4-qa-results.json verify95-second trimmed footage, removed labels, retained45px spacing, phone input, idle/running/completed/reset blur states, accessibility state, and offline operation with no external requests. Updated screenshots show scenes3/4 and incident before/after.

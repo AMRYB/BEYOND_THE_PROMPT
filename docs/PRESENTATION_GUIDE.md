@@ -95,3 +95,6 @@ Opening cleanup: branding header, live label, chapter heading, team credit, side
 ## Latest update
 
 The presenter is Amr Yasser. Scene 2 uses a 95.124349-second montage of eight distinct real programmer shots; YES/NO choices have no numeric prefixes or response caption. Scene 3 has a full-stage 98-second official PUBG cinematic background with no gameplay HUD; the removed footage disclaimer is replaced by source credits in the Sources overlay and docs/PUBG_SOURCE.md. Scene 4 is unchanged. Scene 5 now covers automation/accountability and scene 6 covers Yes and No. Notes, titles, overview thumbnails and media preloading follow that order. Older browser settings are migrated to the new name/order; subsequent edits use a new browser storage key.
+
+
+Revision4: PUBG footage now starts3seconds later and lasts95seconds. Gyroscope numeric readouts, aim caption and decorative dot are removed; their vertical space is retained. Aviation footage/archive labels are removed. The incident subtitle stays blurred until the nine-second countdown completes; Reset re-blurs it. Reconstruction/disclaimer text and the founder-reported date suffix are removed from the projected scene. Factual source attribution remains in Sources and research documentation.

@@ -39,7 +39,7 @@ The Free/Restricted distinction was checked on the individual item pages, not in
 - Official source: [PUBG: BATTLEGROUNDS 2022 Cinematic Trailer](https://www.youtube.com/watch?v=u1oqfdh4xBY).
 - Publisher/copyright: PUBG: BATTLEGROUNDS / © KRAFTON, Inc.
 - Content policy: https://pubg.com/en/clause/content_creation_guideline
-- Continuous excerpt: source 1–99 seconds; output 98.000 seconds, 1920×1080, H264, muted, 24fps, 19,784,667 bytes. No repeated footage or artificial duration padding.
+- Continuous excerpt: source 4–99 seconds; output 95.000 seconds, 1920×1080, H264, muted, 24fps, 22,180,602 bytes. No repeated footage or artificial duration padding.
 - Real game cinematic footage without in-game HUD/buttons; background for this independent educational presentation. The interactive phone remains a separate sensor simulation. No official partnership is implied.
 - Local video/poster: public/videos/gaming.mp4 and public/posters/gaming.jpg.
 - Detailed provenance and full decode verification: docs/PUBG_SOURCE.md, pubg-source.json, pubg-probe.json.
