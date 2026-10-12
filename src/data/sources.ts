@@ -1,5 +1,23 @@
 export const sources = [
   {
+    title: "Figma: what went wrong with Make Designs",
+    publisher: "Figma · Noah Levin · 17 July 2024",
+    url: "https://www.figma.com/blog/inside-figma-a-retrospective-on-make-designs/",
+    note: "Figma attributed the similarity to insufficiently reviewed design-system assets. The feature was paused, then returned as First Draft.",
+  },
+  {
+    title: "Original weather-app comparison",
+    publisher: "Andy Allen · 1 July 2024",
+    url: "https://x.com/asallen/status/1807675146020454808",
+    note: "Original public comparison: Apple Weather on the left; generated Figma layouts on the right.",
+  },
+  {
+    title: "Moltbook: exposure and responsible disclosure",
+    publisher: "Wiz · Gal Nagli · 2 February 2026",
+    url: "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+    note: "Researchers verified missing database access controls. A publishable key in a frontend is not itself a secret leak; permissions determine what it can access. The issue was patched.",
+  },
+  {
     title: "PUBG cinematic footage and creator guidelines",
     publisher: "PUBG: BATTLEGROUNDS · © KRAFTON, Inc.",
     url: "https://pubg.com/en/clause/content_creation_guideline",

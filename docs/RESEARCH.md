@@ -29,3 +29,10 @@ Research date: 10 October 2026.
 The slide incident chain is a paraphrased narrative reconstruction, not a forensic trace. The real lesson is the blast radius made possible by credentials, environment isolation and deletion/backup controls. The employment comparison avoids predictions that humans or AI will permanently own any particular category of task.
 
 See MEDIA_SOURCES.md for media candidates, downloads, licenses, exact dimensions and known limitations.
+
+
+## Added stories
+
+Figma: company retrospective, 17 July 2024: https://www.figma.com/blog/inside-figma-a-retrospective-on-make-designs/ ; original comparison by Andy Allen, 1 July 2024: https://x.com/asallen/status/1807675146020454808 . Cause is attributed to Figma's review of its design-system assets. No lawsuit or permanent feature closure is asserted.
+
+Moltbook: primary responsible-disclosure report, 2 February 2026: https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys . The presentation distinguishes agent tokens from human victims, exposure from confirmed theft, and publishable keys from missing access controls. The founder's AI development claim is attributed in notes.

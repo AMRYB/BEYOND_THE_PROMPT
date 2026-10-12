@@ -1,6 +1,6 @@
 # Beyond the Prompt
 
-An eight-scene presenter-controlled presentation. React, TypeScript, Vite, GSAP, Three.js and local HTML5 footage. No runtime CDN, external API, generated video, sound or automatic slide advancement.
+A ten-scene presenter-controlled presentation. React, TypeScript, Vite, GSAP, Three.js and local HTML5 footage. No runtime CDN, external API, generated video, sound or automatic slide advancement.
 
 ## Run
 
@@ -35,7 +35,7 @@ The website opens directly in presentation mode. Press F for fullscreen, or maxi
 | N | Open speaker notes |
 | E | Edit presentation |
 | R | Replay animation; reset incident countdown |
-| C | Start nine-second countdown in scene 7 |
+| C | Start nine-second countdown in scene 9 |
 | Y / B | Select Yes / No in scene 2 |
 | Escape | Close overlay; exit fullscreen |
 
@@ -76,7 +76,7 @@ Some supplied clips are native 720p. They are not advertised as 1080p. See `MEDI
 
 1. Copy this project or the offline ZIP to the classroom computer; extract it.
 2. Ensure Node.js is installed before disconnecting. The prebuilt app needs no npm installation to run with `node serve.cjs`.
-3. Disconnect internet, start `START-OFFLINE.cmd`, and visit all eight scenes once.
+3. Disconnect internet, start `START-OFFLINE.cmd`, and visit all ten scenes once.
 4. Check the videos, choose fullscreen and rehearse the countdown.
 5. Set your name/team and save. Close notes before the audience sees the screen.
 
@@ -98,3 +98,19 @@ The presenter is Amr Yasser. Scene 2 uses a 95.124349-second montage of eight di
 
 
 Revision4: PUBG footage now starts3seconds later and lasts95seconds. Gyroscope numeric readouts, aim caption and decorative dot are removed; their vertical space is retained. Aviation footage/archive labels are removed. The incident subtitle stays blurred until the nine-second countdown completes; Reset re-blurs it. Reconstruction/disclaimer text and the founder-reported date suffix are removed from the projected scene. Factual source attribution remains in Sources and research documentation.
+
+
+## Current story order
+
+1. Hello
+2. AI replacement question
+3. Gyroscope
+4. Aviation
+5. Automation/accountability
+6. Yes and No
+7. Figma
+8. Moltbook
+9. PocketOS / manual nine-second countdown
+10. Handoff / agenda
+
+Older eight-scene settings are migrated by inserting the new stories before PocketOS. Custom names, agenda, titles and notes remain associated with their original scenes. Notes include Egyptian Arabic narration for both new stories. C starts the countdown only on scene 9. Home/End, arrows, overview, progress and next-scene preview all follow the ten-scene order.

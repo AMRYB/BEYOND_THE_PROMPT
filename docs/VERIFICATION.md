@@ -1,5 +1,11 @@
 # Verification report
 
+## Ten-scene update — 12 October 2026
+
+38 checks passed on the built presentation with all external runtime requests blocked. Evidence: `update-v5-qa-results.json`. All ten scenes played local footage. Each new story background exceeds 90 seconds. Documentary images loaded; story diagrams stayed above the footer. Overview and progress use ten scenes. End reaches scene 10. C triggers the manual countdown in scene 9; its subtitle blur clears at zero and resets. New Egyptian Arabic notes and older eight-scene browser settings were checked for correct ordering and preservation of custom fields. No browser errors were recorded. Screenshots show all ten scenes, the incident reveal, the overview and Figma at 1280×720.
+
+The new stock-video masters passed complete ffmpeg decode checks. Their sources, licenses and exact probes are in `STORY_VIDEO_SOURCES.md` and `story-video-provenance.json`. Original documentary image attribution is in `STORY_IMAGE_SOURCES.md`.
+
 ## Update checked 11 October 2026
 
 34 focused browser checks passed on the updated production build, including real media duration and playback beyond 90 seconds, full-stage question/PUBG footage, clean choices, requested text removal, all eight scenes, scene 5/6 content and notes order, unchanged scene 4 source, overview order, keyboard gyroscope input, manual countdown, migration of older saved names/titles/notes, preservation of custom agenda, save/reset behavior, zero external requests in the blocked-network context, and zero browser errors. Raw evidence: `update-v3-qa-results.json`. Both new MP4 files passed complete ffmpeg decode checks. Exact media probes and provenance are retained alongside this report. A final brightness-only CSS adjustment was visually checked on scene 3 after this run.

@@ -39,36 +39,32 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
+const STORAGE_KEY = "beyond-the-prompt-v5";
+const LAST_SCENE = presentation.scenes.length - 1;
+const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.section === "THE CONSEQUENCE");
 function loadConfig() {
   try {
-    const current = localStorage.getItem("beyond-the-prompt-v3");
-    const saved = JSON.parse(
-      current || localStorage.getItem("beyond-the-prompt-v1") || "null",
-    );
-    if (
-      saved &&
-      typeof saved.presenter === "string" &&
-      typeof saved.team === "string" &&
-      typeof saved.title === "string" &&
-      Array.isArray(saved.agenda) &&
-      saved.agenda.every((x: unknown) => typeof x === "string") &&
-      saved.titles?.length === 8 &&
-      saved.notes?.length === 8 &&
-      [...saved.titles, ...saved.notes].every(
-        (x: unknown) => typeof x === "string",
-      )
-    ) {
+    const current = localStorage.getItem(STORAGE_KEY);
+    const previous = localStorage.getItem("beyond-the-prompt-v3");
+    const saved = JSON.parse(current || previous || localStorage.getItem("beyond-the-prompt-v1") || "null");
+    const length = current ? presentation.scenes.length : 8;
+    if (saved && typeof saved.presenter === "string" && typeof saved.team === "string" && typeof saved.title === "string" && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === "string") && saved.titles?.length === length && saved.notes?.length === length && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === "string")) {
       if (!current) {
-        saved.presenter = "Amr Yasser";
-        saved.notes[0] = saved.notes[0].replace("أنا [اسمي]", "أنا عمرو ياسر");
-        [saved.titles[4], saved.titles[5]] = [saved.titles[5], saved.titles[4]];
-        [saved.notes[4], saved.notes[5]] = [saved.notes[5], saved.notes[4]];
+        if (!previous) {
+          saved.presenter = "Amr Yasser";
+          saved.notes[0] = saved.notes[0].replace("أنا [اسمي]", "أنا عمرو ياسر");
+          [saved.titles[4], saved.titles[5]] = [saved.titles[5], saved.titles[4]];
+          [saved.notes[4], saved.notes[5]] = [saved.notes[5], saved.notes[4]];
+        }
+        saved.titles.splice(6, 0, ...original.titles.slice(6, 8));
+        saved.notes.splice(6, 0, ...original.notes.slice(6, 8));
       }
       return saved as Config;
     }
   } catch {}
   return original;
 }
+
 type Overlay = "overview" | "notes" | "sources" | "settings" | null;
 export default function App() {
   const [config, setConfig] = useState(loadConfig);
@@ -116,7 +112,7 @@ export default function App() {
   }, []);
   const go = useCallback(
     (index: number) => {
-      const next = Math.max(0, Math.min(7, index));
+      const next = Math.max(0, Math.min(LAST_SCENE, index));
       setDirection(next >= slide ? 1 : -1);
       setSlide(next);
       setOverlay(null);
@@ -196,7 +192,7 @@ export default function App() {
           break;
         case "end":
           e.preventDefault();
-          go(7);
+          go(LAST_SCENE);
           break;
         case "f":
           void fullscreen();
@@ -214,7 +210,7 @@ export default function App() {
           reset();
           break;
         case "c":
-          if (slide === 6) start();
+          if (slide === INCIDENT_SCENE) start();
           break;
         case "y":
           if (slide === 1) setChoice("YES");
@@ -311,7 +307,7 @@ export default function App() {
   }, [notice]);
   const save = () => {
     try {
-      localStorage.setItem("beyond-the-prompt-v3", JSON.stringify(config));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       setSaved(true);
       setTimeout(() => setSaved(false), 1800);
     } catch {
@@ -403,7 +399,7 @@ export default function App() {
               <button
                 className="nav-arrow next"
                 aria-label="Next scene"
-                disabled={slide === 7}
+                disabled={slide === LAST_SCENE}
                 onClick={() => go(slide + 1)}
               >
                 <ArrowRight />
@@ -412,7 +408,7 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span className="mono">
-              {String(slide + 1).padStart(2, "0")} <span>/ 08</span>
+              {String(slide + 1).padStart(2, "0")} <span>/ {String(presentation.scenes.length).padStart(2, "0")}</span>
             </span>
             <div>
               <button onClick={() => setOverlay("sources")}>
@@ -421,7 +417,7 @@ export default function App() {
             </div>
           </div>
           <div className="progress-line">
-            <i style={{ width: `${(slide + 1) * 12.5}%` }} />
+            <i style={{ width: `${((slide + 1) / presentation.scenes.length) * 100}%` }} />
           </div>
         </footer>
         {notice ? (
@@ -511,17 +507,17 @@ export default function App() {
                     <p>{speakerNotes[slide].reminder}</p>
                     <div className="next-preview">
                       <span className="small-label">
-                        {slide < 7 ? "UP NEXT" : "FINAL SCENE"}
+                        {slide < LAST_SCENE ? "UP NEXT" : "FINAL SCENE"}
                       </span>
                       <strong>
-                        {slide < 7
+                        {slide < LAST_SCENE
                           ? config.titles[slide + 1]
                           : "Hand over to the team."}
                       </strong>
                     </div>
                     <button
                       className="primary"
-                      disabled={slide === 7}
+                      disabled={slide === LAST_SCENE}
                       onClick={() => go(slide + 1)}
                     >
                       NEXT CHAPTER <ArrowRight />
@@ -646,6 +642,7 @@ export default function App() {
                           try {
                             localStorage.removeItem("beyond-the-prompt-v1");
                             localStorage.removeItem("beyond-the-prompt-v3");
+                            localStorage.removeItem(STORAGE_KEY);
                           } catch {}
                         }}
                       >

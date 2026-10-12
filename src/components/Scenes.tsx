@@ -8,6 +8,7 @@ import {
   MoveUpRight,
 } from "lucide-react";
 import Video from "./Video";
+import { Story } from "./Stories";
 const Phone = lazy(() => import("./Phone"));
 export type SceneProps = {
   index: number;
@@ -45,7 +46,10 @@ const defaults = [
   "SO…\nWHAT’S NEXT?",
 ];
 export function Scene(p: SceneProps) {
-  const contentIndex = p.index === 4 ? 5 : p.index === 5 ? 4 : p.index;
+  if (p.index === 6 || p.index === 7) {
+    return <Story kind={p.index === 6 ? "figma" : "moltbook"} title={p.title} paused={p.paused} />;
+  }
+  const contentIndex = p.index === 4 ? 5 : p.index === 5 ? 4 : p.index >= 8 ? p.index - 2 : p.index;
   const title =
     p.title ===
     [
@@ -323,7 +327,7 @@ export function Scene(p: SceneProps) {
           <Video name="server" className="incident-film" paused={p.paused} />
           <div className="scene-body incident">
             <div className="eyebrow danger" data-reveal>
-              <i /> 06 / THE CONSEQUENCE
+              <i /> 08 / THE CONSEQUENCE
             </div>
             <div className="incident-layout">
               <div className="countdown-side">
@@ -416,7 +420,7 @@ export function Scene(p: SceneProps) {
           <Video name="future" className="future-film" paused={p.paused} />
           <div className="scene-body future">
             <div className="eyebrow" data-reveal>
-              07 / THE NEXT CHAPTER
+              09 / THE NEXT CHAPTER
             </div>
             <Title text={title} />
             <div className="future-layout">

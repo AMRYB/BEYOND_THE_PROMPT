@@ -48,6 +48,18 @@ export const presentation = {
       duration: "01:00",
     },
     {
+      label: "Figma: the familiar UI",
+      title: "FIRST DRAFT. FAMILIAR UI.",
+      section: "THE DESIGN STORY",
+      duration: "01:30",
+    },
+    {
+      label: "Moltbook: exposed data",
+      title: "BUILT FAST. EXPOSED FAST.",
+      section: "THE DATA STORY",
+      duration: "01:30",
+    },
+    {
       label: "Nine seconds",
       title: "09 SECONDS.",
       section: "THE CONSEQUENCE",

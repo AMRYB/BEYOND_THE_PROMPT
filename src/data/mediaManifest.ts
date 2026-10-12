@@ -11,6 +11,8 @@ export const media = {
   },
   server: { src: "/videos/server.mp4", poster: "/posters/server.jpg" },
   future: { src: "/videos/server.mp4", poster: "/posters/server.jpg" },
+  figma: { src: "/videos/figma-background.mp4", poster: "/posters/figma-background.jpg" },
+  moltbook: { src: "/videos/moltbook-background.mp4", poster: "/posters/moltbook-background.jpg" },
 };
 export type MediaKey = keyof typeof media;
 export const sceneMedia: MediaKey[][] = [
@@ -20,6 +22,8 @@ export const sceneMedia: MediaKey[][] = [
   ["aviation"],
   ["cockpit", "developer"],
   ["collaboration"],
+  ["figma"],
+  ["moltbook"],
   ["server"],
   ["future"],
 ];

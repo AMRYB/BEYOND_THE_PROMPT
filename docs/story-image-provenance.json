@@ -1,0 +1,93 @@
+[
+  {
+    "filename": "figma-weather-original.jpg",
+    "title": "Andy Allen screenshot comparison",
+    "sourcePage": "https://x.com/asallen/status/1807675146020454808",
+    "downloadUrl": "https://pbs.twimg.com/media/GRYj1uvaoAEDaiK?format=jpg&name=orig",
+    "published": "2024-07-01",
+    "retrieved": "2026-10-12",
+    "width": 2054,
+    "height": 2712,
+    "bytes": 511383,
+    "context": "Apple Weather left; three Make Designs outputs on the right. Authentic original published by Andy Allen; retains existing AI-generated mockup imagery as historical evidence, not generated for this presentation.",
+    "copyrightContext": "Andy Allen; Apple/Figma interfaces remain their owners copyrights. Publicly posted evidence image for attributed educational discussion; not licensed stock or public domain."
+  },
+  {
+    "filename": "figma-weather-comparison.jpg",
+    "title": "Andy Allen comparison as cropped by 9to5Mac",
+    "sourcePage": "https://9to5mac.com/2024/07/02/figma-ai-weather-app/",
+    "downloadUrl": "https://9to5mac.com/wp-content/uploads/sites/6/2024/07/Figma-AI-just-copies-Apples-Weather-app.jpeg",
+    "published": "2024-07-02",
+    "retrieved": "2026-10-12",
+    "width": 2000,
+    "height": 1000,
+    "bytes": 221265,
+    "context": "Secondary-hosted crop of the Andy Allen comparison, credited in publisher article. Original image available separately; prefer original.",
+    "copyrightContext": "Andy Allen; 9to5Mac crop; Apple/Figma interfaces remain owner copyrights. Not licensed stock."
+  },
+  {
+    "filename": "figma-components.png",
+    "title": "Figma official handmade design-system components",
+    "sourcePage": "https://www.figma.com/blog/inside-figma-a-retrospective-on-make-designs/",
+    "downloadUrl": "https://cdn.sanity.io/images/599r6htc/regionalized/bc914df5f6c3cf556c2b4a4f6ba92fb175f58e3d-1920x1080.png",
+    "published": "2024-07-17",
+    "retrieved": "2026-10-12",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 130737,
+    "context": "Official explanatory screenshot of handmade components. Not the Apple Weather similarity comparison.",
+    "copyrightContext": "Figma. Public blog illustration for attributed educational discussion; not licensed stock or public domain."
+  },
+  {
+    "filename": "figma-workflow.png",
+    "title": "Figma official Make Designs workflow illustration",
+    "sourcePage": "https://www.figma.com/blog/inside-figma-a-retrospective-on-make-designs/",
+    "downloadUrl": "https://cdn.sanity.io/images/599r6htc/regionalized/aa0b045ceb4c0085b348b56fbcfdfc32bd9e8c4a-2396x1602.png",
+    "published": "2024-07-17",
+    "retrieved": "2026-10-12",
+    "width": 2396,
+    "height": 1602,
+    "bytes": 560891,
+    "context": "Official explanatory illustration of metadata, prompt, and generated UI workflow.",
+    "copyrightContext": "Figma. Public blog illustration for attributed educational discussion; not licensed stock or public domain."
+  },
+  {
+    "filename": "moltbook-homepage.png",
+    "title": "Moltbook homepage captured in Wiz research",
+    "sourcePage": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+    "downloadUrl": "https://www.datocms-assets.com/75231/1769995299-image3.png",
+    "published": "2026-02-02",
+    "retrieved": "2026-10-12",
+    "width": 1999,
+    "height": 1299,
+    "bytes": 558833,
+    "context": "Historical Moltbook homepage screenshot supplied in Gal Nagli/Wiz original disclosure report. No private data.",
+    "copyrightContext": "Wiz/Moltbook. Public research evidence screenshot for attributed educational discussion; not licensed stock or public domain."
+  },
+  {
+    "filename": "moltbook-redacted-keys.png",
+    "title": "Wiz redacted API response screenshot",
+    "sourcePage": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+    "downloadUrl": "https://www.datocms-assets.com/75231/1769995852-image4.png",
+    "published": "2026-02-02",
+    "retrieved": "2026-10-12",
+    "width": 1080,
+    "height": 508,
+    "bytes": 38942,
+    "context": "Primary report labels this Redacted API keys of the Platforms top AI Agents. Redaction is in original image. Full secret values not visible; no personal emails. Do not unredact or reconstruct.",
+    "copyrightContext": "Wiz. Public research evidence screenshot for attributed educational discussion; not licensed stock or public domain."
+  },
+  {
+    "filename": "moltbook-disclosure.png",
+    "title": "Wiz responsible disclosure modified-post screenshot",
+    "sourcePage": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+    "downloadUrl": "https://www.datocms-assets.com/75231/1769996340-image13.png",
+    "published": "2026-02-02",
+    "retrieved": "2026-10-12",
+    "width": 1999,
+    "height": 1727,
+    "bytes": 548754,
+    "context": "Original report screenshot demonstrating post changed to @galnagli responsible disclosure test. Public display names are visible. No private secret values.",
+    "copyrightContext": "Wiz/Moltbook. Public research evidence screenshot for attributed educational discussion; not licensed stock or public domain."
+  }
+]

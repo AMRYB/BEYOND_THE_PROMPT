@@ -1,6 +1,6 @@
 # Media sources and licenses
 
-Updated 11 October 2026. The eight installed MP4 files exist in public/videos. No AI video was generated. Original downloads were trimmed, muted and encoded to H.264 at 24 fps with faststart. Posters were extracted from the corresponding clips.
+Updated 11 October 2026. The ten installed MP4 files exist in public/videos. No AI video was generated. Original downloads were trimmed, muted and encoded to H.264 at 24 fps with faststart. Posters were extracted from the corresponding clips.
 
 ## Usage scope
 
@@ -135,3 +135,14 @@ Candidates were screened through source/item/category pages for subject, framing
 ## Constraints and honesty
 
 Five selected clips are native 1280×720 because their appropriate free personal-use downloads were available at that resolution. No upscaling is claimed to restore lost detail. Hardware and engineering are native 1920×1080. The phone clip is real gaming but does not clearly show tilt-based aiming; the labeled 3D simulation explains that mechanism. Original stock footage contains occasional equipment branding; the design does not imply product sponsorship. All scene footage is muted. No AI-generated video, artificial background presented as video, paywall bypass or watermark removal was used.
+
+
+## New stories — 12 October 2026
+
+Scene 7 (Figma) and scene 8 (Moltbook) each use a different 95-second 1080p background montage of genuine stock shots. Every source item was checked for the Mixkit Stock Video Free License. Each clip contains distinct shots without artificial padding. These backgrounds illustrate design/development work; they are not incident recordings.
+
+Video sources, timelines, licenses and technical probes: docs/STORY_VIDEO_SOURCES.md and story-video-provenance.json.
+
+Documentary images: docs/STORY_IMAGE_SOURCES.md and story-image-provenance.json.
+
+Story sequence: Figma → Moltbook → PocketOS (nine seconds). The incident is now scene 9; the final handoff is scene 10.
