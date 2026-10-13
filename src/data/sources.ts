@@ -1,4 +1,5 @@
-export const sources = [
+import {talkContent} from './talkContent';
+const originalSources = [
   {
     title: "Figma: what went wrong with Make Designs",
     publisher: "Figma · Noah Levin · 17 July 2024",
@@ -48,3 +49,5 @@ export const sources = [
     note: "Secondary reporting of the founder’s account. No claim that PocketOS permanently ceased operating.",
   },
 ];
+
+export const sources=[...originalSources,...Array.from(new Set(talkContent.flatMap(c=>c.links))).filter(url=>!originalSources.some(s=>s.url===url)).map(url=>({title:new URL(url).hostname.replace(/^www\./,''),publisher:'Five-track research',url,note:'Source retained from the supplied presentation or verified during adaptation. See the relevant speaker notes for context.'}))];

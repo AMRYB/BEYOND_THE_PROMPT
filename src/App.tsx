@@ -39,25 +39,34 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v5";
+const STORAGE_KEY = "beyond-the-prompt-v6";
 const LAST_SCENE = presentation.scenes.length - 1;
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.section === "THE CONSEQUENCE");
 function loadConfig() {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
+    const previousV5 = localStorage.getItem("beyond-the-prompt-v5");
     const previous = localStorage.getItem("beyond-the-prompt-v3");
-    const saved = JSON.parse(current || previous || localStorage.getItem("beyond-the-prompt-v1") || "null");
-    const length = current ? presentation.scenes.length : 8;
+    const saved = JSON.parse(current || previousV5 || previous || localStorage.getItem("beyond-the-prompt-v1") || "null");
+    const length = current ? presentation.scenes.length : previousV5 ? 10 : 8;
     if (saved && typeof saved.presenter === "string" && typeof saved.team === "string" && typeof saved.title === "string" && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === "string") && saved.titles?.length === length && saved.notes?.length === length && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === "string")) {
       if (!current) {
-        if (!previous) {
+        if (!previousV5 && !previous) {
           saved.presenter = "Amr Yasser";
           saved.notes[0] = saved.notes[0].replace("أنا [اسمي]", "أنا عمرو ياسر");
           [saved.titles[4], saved.titles[5]] = [saved.titles[5], saved.titles[4]];
           [saved.notes[4], saved.notes[5]] = [saved.notes[5], saved.notes[4]];
         }
-        saved.titles.splice(6, 0, ...original.titles.slice(6, 8));
-        saved.notes.splice(6, 0, ...original.notes.slice(6, 8));
+        const oldStory = previousV5 ? [6,7,8] : [null,null,6];
+        const titles = [...original.titles], notes = [...original.notes];
+        for (let i=0;i<6;i++) { titles[i]=saved.titles[i]; notes[i]=saved.notes[i]; }
+        for (let i=0;i<3;i++) {
+          const old=oldStory[i];
+          if(old!==null) { titles[20+i]=saved.titles[old]; notes[20+i]=saved.notes[old]; }
+        }
+        saved.titles=titles; saved.notes=notes;
+        const oldAgenda=["Frontend Development","Backend Development","Cybersecurity","Software Testing","AI Agents"];
+        if(JSON.stringify(saved.agenda)===JSON.stringify(oldAgenda)) saved.agenda=original.agenda;
       }
       return saved as Config;
     }
@@ -355,7 +364,7 @@ export default function App() {
         <footer className="presentation-footer">
           <div className="footer-top">
             <div className="chapter-nav">
-              {presentation.scenes.map((s, i) => (
+              {presentation.scenes.map((s, i) => Math.abs(i-slide)<=3 || i===0 || i===LAST_SCENE ? (
                 <button
                   key={s.label}
                   aria-label={`Scene ${i + 1}: ${s.label}`}
@@ -370,7 +379,7 @@ export default function App() {
                     <span className="nav-label">{s.label}</span>
                   ) : null}
                 </button>
-              ))}
+              ) : null)}
             </div>
             <div className="footer-actions">
               <button
@@ -470,7 +479,7 @@ export default function App() {
                       }}
                     >
                       <span className="mono">
-                        {String(i + 1).padStart(2, "0")} / {s.duration}
+                        {String(i + 1).padStart(2, "0")} / {s.section}
                       </span>
                       <strong>{s.label}</strong>
                       <ArrowUpRight />
@@ -642,6 +651,7 @@ export default function App() {
                           try {
                             localStorage.removeItem("beyond-the-prompt-v1");
                             localStorage.removeItem("beyond-the-prompt-v3");
+                            localStorage.removeItem("beyond-the-prompt-v5");
                             localStorage.removeItem(STORAGE_KEY);
                           } catch {}
                         }}

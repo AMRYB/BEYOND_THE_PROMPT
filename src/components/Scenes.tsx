@@ -9,6 +9,9 @@ import {
 } from "lucide-react";
 import Video from "./Video";
 import { Story } from "./Stories";
+import { Talk } from "./Talk";
+import { presentation } from "../data/presentation";
+import { talkContent } from "../data/talkContent";
 const Phone = lazy(() => import("./Phone"));
 export type SceneProps = {
   index: number;
@@ -46,10 +49,10 @@ const defaults = [
   "SO…\nWHAT’S NEXT?",
 ];
 export function Scene(p: SceneProps) {
-  if (p.index === 6 || p.index === 7) {
-    return <Story kind={p.index === 6 ? "figma" : "moltbook"} title={p.title} paused={p.paused} />;
-  }
-  const contentIndex = p.index === 4 ? 5 : p.index === 5 ? 4 : p.index >= 8 ? p.index - 2 : p.index;
+  const info=presentation.scenes[p.index];
+  if(info.kind==='figma'||info.kind==='moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused}/>;
+  if(info.kind==='talk') return <Talk content={talkContent.find(c=>c.sourceSlide===info.sourceSlide)!} title={p.title} paused={p.paused}/>;
+  const contentIndex=info.legacyIndex!;
   const title =
     p.title ===
     [
@@ -327,7 +330,7 @@ export function Scene(p: SceneProps) {
           <Video name="server" className="incident-film" paused={p.paused} />
           <div className="scene-body incident">
             <div className="eyebrow danger" data-reveal>
-              <i /> 08 / THE CONSEQUENCE
+              <i /> TRACK 03 / WEB DEVELOPMENT
             </div>
             <div className="incident-layout">
               <div className="countdown-side">

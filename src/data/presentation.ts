@@ -1,4 +1,5 @@
-export const presentation = {
+import {talkContent} from './talkContent';
+const previousPresentation = {
   title: "BEYOND THE PROMPT",
   subtitle: "THE RISKS OF AI",
   presenter: "Amr Yasser",
@@ -73,3 +74,17 @@ export const presentation = {
     },
   ],
 };
+
+export type SceneInfo={label:string;title:string;section:string;duration:string;kind:'opening'|'talk'|'figma'|'moltbook'|'incident';legacyIndex?:number;sourceSlide?:number};
+const added=(slides:number[]):SceneInfo[]=>slides.map(sourceSlide=>{
+ const c=talkContent.find(c=>c.sourceSlide===sourceSlide)!;
+ return {label:c.heading.replace(/\n/g,' ').replace(/\./g,''),title:c.heading,section:c.section,duration:'00:35',kind:'talk',sourceSlide};
+});
+export const presentation={...previousPresentation,agenda:['Customer Service','Data Analysis','Web Development','Cybersecurity','Translation / Transcription'],scenes:[
+...previousPresentation.scenes.slice(0,6).map((s,i)=>({...s,kind:'opening' as const,legacyIndex:i===4?5:i===5?4:i})),
+...added(Array.from({length:14},(_,i)=>i+3)),
+{...previousPresentation.scenes[6],kind:'figma' as const,section:'TRACK 03 / WEB DEVELOPMENT'},
+{...previousPresentation.scenes[7],kind:'moltbook' as const,section:'TRACK 03 / WEB DEVELOPMENT'},
+{...previousPresentation.scenes[8],kind:'incident' as const,legacyIndex:6},
+...added(Array.from({length:15},(_,i)=>i+21))
+] as SceneInfo[]};

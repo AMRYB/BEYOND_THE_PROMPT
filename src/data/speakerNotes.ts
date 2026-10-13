@@ -1,4 +1,6 @@
-export const speakerNotes = [
+import {presentation} from './presentation';
+import {talkContent} from './talkContent';
+const previousNotes = [
   {
     text: "Hello everyone!\n\nأنا عمرو ياسر، ومعايا النهارده التيم بتاعي.\n\nوهنكلمكم عن موضوع تقريبًا كلنا بقينا بنسمع عنه كل يوم، وهو الـArtificial Intelligence.\n\nبس قبل ما نبدأ، أنا عايز أسألكم سؤال صغير.",
     reminder: "Greet the audience. Pause before the question.",
@@ -23,7 +25,7 @@ export const speakerNotes = [
       "Task execution and responsibility are distinct. Next: return to the original AI question.",
   },
   {
-    text: "نرجع بقى للسؤال الأول.\n\nهل الـAI هياخد مكاننا؟\n\nفي الحقيقة، الإجابة مش مجرد Yes أو No.\n\nالإجابة الأقرب هي Yes and No.\n\nآه، الـAI ممكن يعمل مهام كتير إحنا بنعملها النهارده، وممكن يغير أو يستبدل بعض الوظائف.\n\nبس في نفس الوقت، فيه فرق كبير بين إنك تعمل Task واحدة، وبين إنك تتحمل مسؤولية Project كامل.\n\nوده بالظبط اللي المقارنة دي بتوضحه.\n\nوعشان نفهم خطورة إننا نسيب المسؤولية والصلاحيات للنظام لوحده، خلوني أحكيلكم عن قصتين، وبعدهم نرجع لقصة الـ9 ثواني.",
+    text: "نرجع بقى للسؤال الأول.\n\nهل الـAI هياخد مكاننا؟\n\nفي الحقيقة، الإجابة مش مجرد Yes أو No.\n\nالإجابة الأقرب هي Yes and No.\n\nآه، الـAI ممكن يعمل مهام كتير إحنا بنعملها النهارده، وممكن يغير أو يستبدل بعض الوظائف.\n\nبس في نفس الوقت، فيه فرق كبير بين إنك تعمل Task واحدة، وبين إنك تتحمل مسؤولية Project كامل.\n\nوده بالظبط اللي المقارنة دي بتوضحه.\n\nخلونا نشوف اختلاف التوقعات، وبعدها نختبر الكلام ده في خمس مجالات فعلية.",
     reminder:
       "Do not promise that any task is permanently immune to automation.",
   },
@@ -45,3 +47,12 @@ export const speakerNotes = [
     reminder: "Hand over to the next speaker. Agenda is configurable.",
   },
 ];
+
+export const speakerNotes=presentation.scenes.map(s=>{
+ if(s.kind==='talk'){
+  const c=talkContent.find(c=>c.sourceSlide===s.sourceSlide)!;
+  return {text:c.note+(c.links.length?'\n\nالمصادر:\n'+c.links.join('\n'):''),reminder:c.foot||'Pause for the audience.'};
+ }
+ const i=s.kind==='figma'?6:s.kind==='moltbook'?7:s.kind==='incident'?8:s.legacyIndex===5?4:s.legacyIndex===4?5:s.legacyIndex!;
+ return previousNotes[i];
+});

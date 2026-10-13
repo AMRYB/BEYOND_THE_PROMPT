@@ -1,3 +1,5 @@
+import {presentation} from './presentation';
+import {talkContent} from './talkContent';
 export const media = {
   hardware: { src: "/videos/hardware.mp4", poster: "/posters/hardware.jpg" },
   developer: { src: "/videos/developer.mp4", poster: "/posters/developer.jpg" },
@@ -15,15 +17,6 @@ export const media = {
   moltbook: { src: "/videos/moltbook-background.mp4", poster: "/posters/moltbook-background.jpg" },
 };
 export type MediaKey = keyof typeof media;
-export const sceneMedia: MediaKey[][] = [
-  ["hardware"],
-  ["question"],
-  ["gaming"],
-  ["aviation"],
-  ["cockpit", "developer"],
-  ["collaboration"],
-  ["figma"],
-  ["moltbook"],
-  ["server"],
-  ["future"],
-];
+
+const openingMedia:MediaKey[][]=[['hardware'],['question'],['gaming'],['aviation'],['collaboration'],['cockpit','developer']];
+export const sceneMedia:MediaKey[][]=presentation.scenes.map(s=>s.kind==='talk'?[talkContent.find(c=>c.sourceSlide===s.sourceSlide)!.video]:s.kind==='figma'?['figma']:s.kind==='moltbook'?['moltbook']:s.kind==='incident'?['server']:openingMedia[s.legacyIndex!]);
