@@ -1,4 +1,5 @@
 import Video from "./Video";
+import {Xbow} from "./Xbow";
 import type { TalkContent } from "../data/talkContent";
 
 const portraits = [
@@ -12,99 +13,13 @@ const portraits = [
 export function Talk({ content: c, title, paused }: {
   content: TalkContent; title: string; paused: boolean;
 }) {
+  if(c.sourceSlide===21) return <Xbow title={title} content={c} paused={paused}/>;
   return (
     <>
       <Video name={c.video} className="talk-film" paused={paused} />
-      <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "") + (c.sourceSlide === 21 ? " talk-has-xbow" : "")}>
+      <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "")}>
         {c.section ?
           <div className="eyebrow" data-reveal>{c.section}</div> : null}
-        {c.sourceSlide === 21 && (
-          <div className="talk-xbow-card" data-reveal>
-            <div className="xbow-card-header">
-              <div className="xbow-card-tag">
-                <span className="xbow-live-dot" />
-                <span>HACKERONE U.S. LEADERBOARD</span>
-              </div>
-              <span className="xbow-card-period">JUNE 2025</span>
-            </div>
-            <div className="xbow-podium">
-              <div className="xbow-player xbow-player-runnerup">
-                <div className="xbow-avatar-wrap">
-                  <img
-                    src={import.meta.env.BASE_URL + "images/r3aper-avatar.png"}
-                    alt="r3aper___"
-                    className="xbow-avatar-img"
-                  />
-                </div>
-                <div className="xbow-player-name">r3aper___</div>
-                <div className="xbow-stats">
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Reputation</span>
-                    <span className="xbow-stat-val">1927</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Signal</span>
-                    <span className="xbow-stat-val">7.00</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Impact</span>
-                    <span className="xbow-stat-val">35.16</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="xbow-player xbow-player-winner">
-                <div className="xbow-avatar-wrap xbow-avatar-winner">
-                  <img
-                    src={import.meta.env.BASE_URL + "images/xbow-avatar.png"}
-                    alt="xbow"
-                    className="xbow-avatar-img"
-                  />
-                </div>
-                <div className="xbow-player-name xbow-winner-name">xbow</div>
-                <div className="xbow-stats xbow-winner-stats">
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Reputation</span>
-                    <span className="xbow-stat-val xbow-highlight-val">3999</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Signal</span>
-                    <span className="xbow-stat-val">6.73</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Impact</span>
-                    <span className="xbow-stat-val">17.32</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="xbow-player xbow-player-runnerup">
-                <div className="xbow-avatar-wrap">
-                  <img
-                    src={import.meta.env.BASE_URL + "images/n3rd-avatar.png"}
-                    alt="n3rdnymph"
-                    className="xbow-avatar-img"
-                  />
-                </div>
-                <div className="xbow-player-name">n3rdnymph</div>
-                <div className="xbow-stats">
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Reputation</span>
-                    <span className="xbow-stat-val">1901</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Signal</span>
-                    <span className="xbow-stat-val">7.00</span>
-                  </div>
-                  <div className="xbow-stat-row">
-                    <span className="xbow-stat-label">Impact</span>
-                    <span className="xbow-stat-val">15.00</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
         <h1>{title.split("\n").map((line, i) =>
           <span className="title-line" key={i}><span data-reveal>{line}</span></span>
         )}</h1>

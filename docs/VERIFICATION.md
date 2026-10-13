@@ -1,5 +1,9 @@
 # Verification report
 
+## Final XBOW redesign — 14 October 2026
+
+Production build passed. 19 focused checks passed with external runtime requests blocked. Slide 19 emphasizes rank #1 and uses the original site's vector wordmark; all three leaderboard ranks and nine metric values match the published snapshot. Historical U.S. context and human review are visible. Official report and local original evidence are linked. Headline editing, notes, next/previous navigation, keyboard 5, local continuous footage and layout at 1920×1080 and 1280×720 passed. Text/scoreboard do not overlap and remain above the footer. Screenshots visually reviewed. No missing assets, external requests or runtime errors. Evidence: xbow-final-qa-results.json.
+
 ## Cybersecurity and Customer Service scenarios — 14 October 2026
 
 Production build passed. 21 focused browser checks passed: each scenario mounts distinct graphics with no browser/device/shield art; the attack packet travels, pauses with notes, is revoked and isolated before the core, and the safe route activates; the customer request and wrong automated reply lead to a visible human handoff and refund confirmation. Both entries automatically reveal their destination slides. The Web scene, keyboard 5 and reduced-motion handoff remain working. No external runtime requests, missing local files or page errors. Timed screenshots reviewed for attack/containment and automated/human conversation phases. Evidence: workspace work/track-stories-qa/report.json.

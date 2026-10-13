@@ -48,6 +48,8 @@ For a private repository, media downloads require GitHub access. The downloader 
 
 ## Current offline presentation
 
+Slide 19 presents XBOW's June 2025 U.S. leaderboard result with a large #1, the original vector wordmark, and a native comparison table. All original values and the unchanged evidence image are retained. See docs/XBOW_SOURCE.md.
+
 33 scenes, four tracks: Customer Service (01), Web Development (02), Cybersecurity (03), Translation / Transcription (04). Former Data Analysis scenes 15–18 are removed. Each of the four tracks has an automatic motion-graphics entrance when entered from another track. These entrances are transitions, not extra scenes. Web Development examples are scenes 15–18.
 
 The first scene has no header control. From scene 2, the original overview grid button is visible. Press G to open the overview. Footer pause and replay buttons are removed. R resets the countdown on scene 17. Keyboard 5 jumps directly to scene 28.

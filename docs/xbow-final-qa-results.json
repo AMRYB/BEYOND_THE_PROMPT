@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "name": "Xbow still slide19",
+      "ok": true
+    },
+    {
+      "name": "Rank1 emphasized",
+      "ok": true
+    },
+    {
+      "name": "Original vector wordmark loaded",
+      "ok": true
+    },
+    {
+      "name": "All snapshot rankings and stats preserved",
+      "ok": true,
+      "detail": [
+        [
+          "01",
+          "xbow",
+          "3,999",
+          "6.73",
+          "17.32"
+        ],
+        [
+          "02",
+          "r3aper___",
+          "1,927",
+          "7.00",
+          "35.16"
+        ],
+        [
+          "03",
+          "n3rdnymph",
+          "1,901",
+          "7.00",
+          "15.00"
+        ]
+      ]
+    },
+    {
+      "name": "Historical U.S. context visible",
+      "ok": true
+    },
+    {
+      "name": "Human review visible",
+      "ok": true
+    },
+    {
+      "name": "Official report link retained",
+      "ok": true
+    },
+    {
+      "name": "Slide content above footer",
+      "ok": true
+    },
+    {
+      "name": "Text and scoreboard columns separated",
+      "ok": true
+    },
+    {
+      "name": "Local continuous video ready",
+      "ok": true,
+      "detail": {
+        "ready": 4,
+        "rate": 0.6,
+        "error": false
+      }
+    },
+    {
+      "name": "Speaker notes retain scope and review",
+      "ok": true
+    },
+    {
+      "name": "Next cybersecurity scene skips intro",
+      "ok": true
+    },
+    {
+      "name": "Smaller viewport keeps ranking above footer",
+      "ok": true
+    },
+    {
+      "name": "Edited headline supported",
+      "ok": true
+    },
+    {
+      "name": "Offline original image offered in Sources",
+      "ok": true
+    },
+    {
+      "name": "Keyboard5 still reaches28",
+      "ok": true
+    },
+    {
+      "name": "No external runtime requests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No missing local assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No runtime errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "external": [],
+  "failed": [],
+  "errors": []
+}
