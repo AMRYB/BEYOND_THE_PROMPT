@@ -196,12 +196,6 @@ export function Scene(p: SceneProps) {
                 </div>
               </div>
             </div>
-            <div className="history-axis">
-              <span>GYROSCOPIC STABILIZATION</span>
-              <i />
-              <ArrowRight />
-              <span>SUPERVISION & RESPONSIBILITY</span>
-            </div>
             <p className="fact-note" data-reveal>
               After decades of technological advances, why hasn’t autopilot replaced pilots?
               Some certified systems can land automatically; pilots retain oversight.
