@@ -13,6 +13,7 @@ import { Talk } from "./Talk";
 import { presentation } from "../data/presentation";
 import { talkContent } from "../data/talkContent";
 import { Presenters } from "./Presenters";
+import { Denim } from "./Denim";
 const Phone = lazy(() => import("./Phone"));
 export type SceneProps = {
   index: number;
@@ -51,8 +52,9 @@ const defaults = [
 ];
 export function Scene(p: SceneProps) {
   const info = presentation.scenes[p.index];
+  if (info.kind === 'denim') return <Denim paused={p.paused} title={p.title}/>;
   if (info.kind === 'presenters') return <Presenters title={p.title} paused={p.paused} />;
-  if (info.kind === 'figma' || info.kind === 'moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused} />;
+  if (info.kind === 'figma' || info.kind === 'moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused} trackLabel={info.section} />;
   if (info.kind === 'talk') return <Talk content={talkContent.find(c => c.sourceSlide === info.sourceSlide)!} title={p.title} paused={p.paused} />;
   const contentIndex = info.legacyIndex!;
   const title =
@@ -79,9 +81,6 @@ export function Scene(p: SceneProps) {
             40° 44′ 55.1″ N<br />A NEW PERSPECTIVE
           </div>
           <div className="scene-body hello">
-            <div className="eyebrow" data-reveal>
-              <i /> A CONVERSATION ABOUT OUR FUTURE
-            </div>
             <Title text={title} />
             <div className="hello-bottom">
               <div data-reveal>
@@ -103,9 +102,6 @@ export function Scene(p: SceneProps) {
         <>
           <Video name="question" className="question-film" paused={p.paused} />
           <div className="scene-body question">
-            <div className="eyebrow" data-reveal>
-              01 / THE QUESTION EVERYONE IS ASKING
-            </div>
             <Title text={title} />
             <p className="support" data-reveal>
               Let’s start with what you think.
@@ -173,9 +169,6 @@ export function Scene(p: SceneProps) {
       return (
         <>
           <div className="scene-body aviation">
-            <div className="eyebrow" data-reveal>
-              03 / THE LONG VIEW
-            </div>
             <Title text={title} />
             <div className="aviation-comparison">
               <div className="archive-panel">
@@ -319,7 +312,7 @@ export function Scene(p: SceneProps) {
           <Video name="server" className="incident-film" paused={p.paused} />
           <div className="scene-body incident">
             <div className="eyebrow danger" data-reveal>
-              <i /> TRACK 03 / WEB DEVELOPMENT
+              <i /> {info.section}
             </div>
             <div className="incident-layout">
               <div className="countdown-side">

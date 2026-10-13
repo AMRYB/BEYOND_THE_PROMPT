@@ -1,5 +1,8 @@
 import {talkContent} from './talkContent';
 const originalSources = [
+  {title:'Offline adaptation: matching source and GPL license',publisher:'Local source archive',url:import.meta.env.BASE_URL+'demos/denim-source.zip',note:'Full modified source, original GPL-3.0 license, bundled assets and font licenses for the offline demo.'},
+  {title:'Break That Denim: original project and source',publisher:'Scott / scottstts',url:'https://github.com/scottstts/Break-That-Denim',note:'The original GPL-3.0 WebGPU simulation. An adapted standalone offline build and matching source archive are included.'},
+  {title:'Creator post supplied with the presentation',publisher:'Scott / @scottstts',url:import.meta.env.BASE_URL+'images/denim-creator-post.png',note:'User-supplied screenshot: the creator reports 5 billion Opus 5.5 tokens. This is a reported usage figure; no cost or token-category breakdown was supplied.'},
   {
     title: "Figma: what went wrong with Make Designs",
     publisher: "Figma · Noah Levin · 17 July 2024",

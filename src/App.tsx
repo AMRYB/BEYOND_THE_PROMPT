@@ -10,19 +10,19 @@ import {
   ArrowLeft,
   ArrowRight,
   Grid2X2,
-  RotateCcw,
   BookOpen,
   X,
   ArrowUpRight,
   Check,
-  Pause,
-  Play,
 } from "lucide-react";
 import { Scene } from "./components/Scenes";
+import { TrackIntro } from "./components/TrackIntro";
+import {trackForScene,type Track} from './data/tracks';
 import { presentation } from "./data/presentation";
 import { speakerNotes } from "./data/speakerNotes";
 import { sources } from "./data/sources";
 import { media, sceneMedia } from "./data/mediaManifest";
+import { preloadVideo } from "./components/Video";
 type Config = {
   presenter: string;
   team: string;
@@ -39,19 +39,27 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v10";
+const STORAGE_KEY = "beyond-the-prompt-v14";
 const LAST_SCENE = presentation.scenes.length - 1;
-const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.section === "THE CONSEQUENCE");
+const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.kind === "incident");
 function loadConfig() {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
+    const previousV13 = localStorage.getItem('beyond-the-prompt-v13');
+    const previousV12 = localStorage.getItem('beyond-the-prompt-v12');
+    const previousV11 = localStorage.getItem('beyond-the-prompt-v11');
+    const previousV10 = localStorage.getItem('beyond-the-prompt-v10');
     const previousV9 = localStorage.getItem('beyond-the-prompt-v9');
     const previousV8 = localStorage.getItem('beyond-the-prompt-v8');
-    const previous = previousV9 || previousV8 || localStorage.getItem('beyond-the-prompt-v6');
+    const previous = previousV13 || previousV12 || previousV11 || previousV10 || previousV9 || previousV8 || localStorage.getItem('beyond-the-prompt-v6');
     const saved = JSON.parse(current || previous || 'null');
-    const expected = current ? presentation.scenes.length : previousV9 ? presentation.scenes.length : previousV8 ? 39 : 38;
+    const expected = current ? presentation.scenes.length : previousV13 ? 34 : previousV12 ? 33 : previousV11 ? 32 : previousV10 || previousV9 ? 36 : previousV8 ? 39 : 38;
     if (saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === 'string') && saved.titles?.length === expected && saved.notes?.length === expected && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === 'string')) {
-      if (!current && !previousV9) {
+      if (!current && previousV13) {
+        saved.titles.splice(14,1);
+        saved.notes.splice(14,1);
+      }
+      if (!current && !previousV13 && !previousV12 && !previousV11 && !previousV10 && !previousV9) {
         const removed = previousV8 ? [3,5,6] : [2,4,5];
         saved.titles = saved.titles.filter((_: string, i: number) => !removed.includes(i));
         saved.notes = saved.notes.filter((_: string, i: number) => !removed.includes(i));
@@ -61,6 +69,24 @@ function loadConfig() {
         }
       }
       const aviationIndex = presentation.scenes.findIndex(scene => scene.kind === 'opening' && scene.legacyIndex === 3);
+      if (!current && !previousV13 && !previousV12 && !previousV11) {
+        // Remove the former Data Analysis scenes while preserving surviving edits.
+        saved.titles = saved.titles.filter((_: string, i: number) => i < 14 || i > 17);
+        saved.notes = saved.notes.filter((_: string, i: number) => i < 14 || i > 17);
+        saved.agenda = saved.agenda.filter((t: string) => t.trim().toLowerCase() !== 'data analysis');
+      }
+      if (!current) {
+        if (!previousV13 && !previousV12) {
+          const denimIndex = presentation.scenes.findIndex(s => s.kind === 'denim');
+          saved.titles.splice(17, 0, original.titles[denimIndex]);
+          saved.notes.splice(17, 0, original.notes[denimIndex]);
+        }
+        const summary = presentation.scenes.findIndex(s => s.sourceSlide === 30);
+        if (saved.titles[summary] === 'FIVE TRACKS.\nDIFFERENT EVIDENCE.') {
+          saved.titles[summary] = original.titles[summary];
+          saved.notes[summary] = original.notes[summary];
+        }
+      }
       if (aviationIndex !== -1 && saved.titles[aviationIndex] === 'OVER 110 YEARS OF AUTOMATION.') {
         saved.titles[aviationIndex] = original.titles[aviationIndex];
       }
@@ -78,8 +104,16 @@ function loadConfig() {
 type Overlay = "overview" | "notes" | "sources" | "settings" | null;
 export default function App() {
   const [config, setConfig] = useState(loadConfig);
-  const [slide, setSlide] = useState(0);
+  const [slide, setSlide] = useState(() => {
+    const number=Number(new URL(location.href).searchParams.get("slide"));
+    return Number.isInteger(number)&&number>=1&&number<=presentation.scenes.length ? number-1 : 0;
+  });
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [trackEntry,setTrackEntry]=useState<{track:Track}|null>(()=>{
+    const track=trackForScene(presentation.scenes[slide]);
+    return track?{track}:null;
+  });
+  const completeTrack=useCallback(()=>setTrackEntry(null),[]);
   const [replay, setReplay] = useState(0);
   const [direction, setDirection] = useState(1);
   const [choice, setChoice] = useState<string | null>(null);
@@ -123,6 +157,9 @@ export default function App() {
   const go = useCallback(
     (index: number) => {
       const next = Math.max(0, Math.min(LAST_SCENE, index));
+      const nextTrack=trackForScene(presentation.scenes[next]);
+      const currentTrack=trackForScene(presentation.scenes[slide]);
+      setTrackEntry(nextTrack&&nextTrack.id!==currentTrack?.id?{track:nextTrack}:null);
       setDirection(next >= slide ? 1 : -1);
       setSlide(next);
       setOverlay(null);
@@ -169,6 +206,7 @@ export default function App() {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (overlay) setOverlay(null);
+        else if (trackEntry) completeTrack();
         else if (document.fullscreenElement) void document.exitFullscreen();
         return;
       }
@@ -187,10 +225,15 @@ export default function App() {
       }
       if (overlay) return;
       switch (e.key.toLowerCase()) {
+        case "5":
+          e.preventDefault();
+          go(27);
+          break;
         case "arrowright":
         case " ":
           e.preventDefault();
-          go(slide + 1);
+          if(trackEntry) completeTrack();
+          else go(slide + 1);
           break;
         case "arrowleft":
           e.preventDefault();
@@ -230,12 +273,22 @@ export default function App() {
           break;
       }
     };
+    const message = (event: MessageEvent) => {
+      const frame = root.current?.querySelector('iframe');
+      if (event.origin !== location.origin || event.source !== frame?.contentWindow || event.data?.type !== 'denim-navigation') return;
+      if (!['ArrowLeft','ArrowRight','Home','End','g','G','n','N','f','F','5'].includes(event.data.key)) return;
+      key(new KeyboardEvent('keydown', {key:event.data.key}));
+    };
+    window.addEventListener('message', message);
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [slide, overlay, go, fullscreen, reset, start]);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener('message', message);
+    };
+  }, [slide, overlay, trackEntry, completeTrack, go, fullscreen, reset, start]);
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      if (reduced.current) return;
+      if (reduced.current || trackEntry) return;
       gsap.fromTo(
         scene.current,
         {
@@ -263,7 +316,7 @@ export default function App() {
       );
     }, scene);
     return () => ctx.revert();
-  }, [slide, replay, direction]);
+  }, [slide, replay, direction, trackEntry]);
   useEffect(() => {
     if (!overlay) {
       savedFocus.current?.focus();
@@ -294,22 +347,9 @@ export default function App() {
     return () => window.removeEventListener("keydown", trap);
   }, [overlay]);
   useEffect(() => {
-    const next = sceneMedia[slide + 1] || [];
-    const preload = next.map((k) => {
-      const v = document.createElement("video");
-      v.muted = true;
-      v.preload = "auto";
-      v.src = `${import.meta.env.BASE_URL}${media[k].src.slice(1)}`;
-      v.load();
-      return v;
-    });
-    return () =>
-      preload.forEach((v) => {
-        v.pause();
-        v.removeAttribute("src");
-        v.load();
-      });
-  }, [slide]);
+    const next = sceneMedia[slide + (trackEntry?0:1)] || [];
+    next.forEach(preloadVideo);
+  }, [slide,trackEntry]);
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(""), 5000);
@@ -330,11 +370,11 @@ export default function App() {
   return (
     <div className="viewport" ref={root}>
       <div
-        className={`stage scene-${slide}`}
+        className={`stage scene-${slide} ${trackEntry ? "track-transitioning" : ""} ${presentation.scenes[slide].kind === "incident" ? "incident-stage" : ""}`}
         style={{ transform: `translate(-50%,-50%) scale(${scale})` }}
       >
-        <div className="scene" ref={scene} key={`${slide}-${replay}`}>
-          <Scene
+        <div className="scene" ref={scene} key={`${slide}-${replay}-${trackEntry?'intro':'content'}`}>
+          {trackEntry ? <TrackIntro track={trackEntry.track} paused={paused||!!overlay} onComplete={completeTrack}/> : <Scene
             index={slide}
             title={config.titles[slide]}
             presenter={config.presenter}
@@ -347,21 +387,18 @@ export default function App() {
             start={start}
             reset={reset}
             paused={paused || !!overlay}
-          />
+          />}
         </div>
         <div className="texture" />
-        <header className="topbar">
+        {slide > 0 ? <header className="topbar">
           <div className="top-right">
-            <button
-              className="icon-button"
-              aria-label="Slide overview (G)"
-              title="Slide overview · G"
-              onClick={() => setOverlay("overview")}
-            >
+            <button className="icon-button"
+              aria-label="Slide overview (G)" title="Slide overview · G"
+              onClick={() => setOverlay("overview")}>
               <Grid2X2 />
             </button>
           </div>
-        </header>
+        </header> : null}
         <footer className="presentation-footer">
           <div className="footer-top">
             <div className="chapter-nav">
@@ -383,21 +420,6 @@ export default function App() {
               ) : null)}
             </div>
             <div className="footer-actions">
-              <button
-                className="icon-button"
-                aria-label={paused ? "Resume footage" : "Pause footage"}
-                onClick={() => setPaused((p) => !p)}
-              >
-                {paused ? <Play size={19} /> : <Pause size={19} />}
-              </button>
-              <button
-                className="icon-button"
-                aria-label="Replay scene (R)"
-                title="Replay · R"
-                onClick={reset}
-              >
-                <RotateCcw size={21} />
-              </button>
               <button
                 className="nav-arrow"
                 aria-label="Previous scene"
@@ -653,6 +675,13 @@ export default function App() {
                             localStorage.removeItem("beyond-the-prompt-v1");
                             localStorage.removeItem("beyond-the-prompt-v3");
                             localStorage.removeItem("beyond-the-prompt-v5");
+                            localStorage.removeItem("beyond-the-prompt-v6");
+                            localStorage.removeItem("beyond-the-prompt-v8");
+                            localStorage.removeItem("beyond-the-prompt-v9");
+                            localStorage.removeItem("beyond-the-prompt-v10");
+                            localStorage.removeItem("beyond-the-prompt-v11");
+                            localStorage.removeItem("beyond-the-prompt-v12");
+                            localStorage.removeItem("beyond-the-prompt-v13");
                             localStorage.removeItem(STORAGE_KEY);
                           } catch {}
                         }}

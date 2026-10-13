@@ -16,7 +16,8 @@ export function Talk({ content: c, title, paused }: {
     <>
       <Video name={c.video} className="talk-film" paused={paused} />
       <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "") + (c.sourceSlide === 21 ? " talk-has-xbow" : "")}>
-        <div className="eyebrow" data-reveal>{c.section}</div>
+        {c.section ?
+          <div className="eyebrow" data-reveal>{c.section}</div> : null}
         {c.sourceSlide === 21 && (
           <div className="talk-xbow-card" data-reveal>
             <div className="xbow-card-header">

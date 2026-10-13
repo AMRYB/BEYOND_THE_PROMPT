@@ -3,10 +3,11 @@ import Video from "./Video";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 
-export function Story({ kind, title, paused }: {
+export function Story({ kind, title, paused, trackLabel }: {
   kind: "figma" | "moltbook";
   title: string;
   paused: boolean;
+  trackLabel: string;
 }) {
   const figma = kind === "figma";
   const text = title === "FIRST DRAFT. FAMILIAR UI."
@@ -19,8 +20,8 @@ export function Story({ kind, title, paused }: {
       <Video name={kind} className={`story-film ${kind}-film`} paused={paused} />
       <div className={`scene-body story-body ${kind}-story`}>
         <div className="story-heading eyebrow" data-reveal>
-          <span>{figma ? "FIGMA" : "MOLTBOOK"}</span>
-          <span>{figma ? "JULY 2024 / UI DESIGN" : "FEBRUARY 2026 / DATA ACCESS"}</span>
+          <span className="story-track-label">{trackLabel}</span>
+          <span className="story-case-name">{figma ? "FIGMA" : "MOLTBOOK"}</span>
         </div>
         <div className="story-layout">
           <div className="story-copy">
@@ -51,7 +52,7 @@ export function Story({ kind, title, paused }: {
             <figure className="evidence figma-evidence" data-reveal>
               <div className="evidence-labels"><span>APPLE WEATHER</span><span>FIGMA AI OUTPUTS <ArrowUpRight size={17} /></span></div>
               <div className="evidence-window"><img src={asset("figma-weather-original.jpg")} alt="Andy Allen's original comparison: Apple Weather on the left and three generated Figma weather layouts on the right" /></div>
-              <figcaption>Original comparison · Andy Allen · 1 July 2024</figcaption>
+              <figcaption>Original comparison · Andy Allen</figcaption>
             </figure>
           ) : (
             <div className="moltbook-evidence">
@@ -62,7 +63,7 @@ export function Story({ kind, title, paused }: {
               <figure className="evidence keys-evidence" data-reveal>
                 <div className="evidence-labels"><span>THE RESEARCH FINDING</span><span>REDACTED</span></div>
                 <img src={asset("moltbook-redacted-keys.png")} alt="Wiz's evidence of accessible agent authentication tokens, with key values redacted by the researchers" />
-                <figcaption>Wiz investigation · published 2 February 2026</figcaption>
+                <figcaption>Wiz investigation</figcaption>
               </figure>
             </div>
           )}

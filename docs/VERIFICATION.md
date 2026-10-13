@@ -1,5 +1,22 @@
 # Verification report
 
+## Cybersecurity and Customer Service scenarios — 14 October 2026
+
+Production build passed. 21 focused browser checks passed: each scenario mounts distinct graphics with no browser/device/shield art; the attack packet travels, pauses with notes, is revoked and isolated before the core, and the safe route activates; the customer request and wrong automated reply lead to a visible human handoff and refund confirmation. Both entries automatically reveal their destination slides. The Web scene, keyboard 5 and reduced-motion handoff remain working. No external runtime requests, missing local files or page errors. Timed screenshots reviewed for attack/containment and automated/human conversation phases. Evidence: workspace work/track-stories-qa/report.json.
+
+## Automatic track entrances — 14 October 2026
+
+Production build passed. 48 focused browser checks passed with external runtime requests blocked. The overview contains 33 content scenes and no separate intro chapter. All four tracks display their matching entrance, hide header/footer controls, then automatically reveal the exact destination scene. Internal navigation does not replay the entrance. Overlays pause it; skipping, R replay, cancellation without a late callback, direct links and reduced-motion handoff work. Keyboard 5 still selects scene 28. Saved v13/v12/v11 titles and notes migrate to v14 with 33 scenes. No external runtime requests, missing local files or page errors. All track graphic variants visually reviewed. Evidence: workspace work/track-transitions-qa/report.json.
+
+## Motion graphics revision — 14 October 2026
+
+The earlier title effect was replaced with a sequenced graphic ident. Production build passed; 18 focused browser checks passed. Code glyph, assembled browser, responsive devices and camera depth were observed at separate moments; screenshot states were visually reviewed. The sequence pauses and resumes with notes, completes with a centered readable title, and replays on revisiting or R. Figma still follows it, and keyboard 5 still reaches slide 28. Reduced-motion mode shows a stable title. No external runtime requests or page errors. Evidence: workspace work/motion-ident-qa/report.json and timed screenshots.
+
+
+## Web Development intro and Denim cleanup — 14 October 2026
+
+Production build passed. 31 focused browser checks passed with external runtime requests blocked: centered intro immediately after scene 14, readable animated title, overlay animation pause and reduced-motion behavior, the same background video continuing into Figma, 34-scene ordering, requested Denim labels removed, both QR assets retained, the enlarged local WebGPU demo rendering, original post tab retained, source archive accessible in Sources, and keyboard 5 selecting scene 28 from both the presentation and the focused iframe. Saved v11/v12 titles and notes migrated correctly to v13 with the inserted scenes. No missing local assets or runtime errors. Visual screenshots checked for intro and Denim layout. Evidence: workspace work/web-intro-qa/report.json.
+
 ## Ten-scene update — 12 October 2026
 
 38 checks passed on the built presentation with all external runtime requests blocked. Evidence: `update-v5-qa-results.json`. All ten scenes played local footage. Each new story background exceeds 90 seconds. Documentary images loaded; story diagrams stayed above the footer. Overview and progress use ten scenes. End reaches scene 10. C triggers the manual countdown in scene 9; its subtitle blur clears at zero and resets. New Egyptian Arabic notes and older eight-scene browser settings were checked for correct ordering and preservation of custom fields. No browser errors were recorded. Screenshots show all ten scenes, the incident reveal, the overview and Figma at 1280×720.

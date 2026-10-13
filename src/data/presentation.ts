@@ -75,17 +75,18 @@ const previousPresentation = {
   ],
 };
 
-export type SceneInfo={label:string;title:string;section:string;duration:string;kind:'presenters'|'opening'|'talk'|'figma'|'moltbook'|'incident';legacyIndex?:number;sourceSlide?:number};
+export type SceneInfo={label:string;title:string;section:string;duration:string;kind:'presenters'|'opening'|'talk'|'figma'|'moltbook'|'incident'|'denim';legacyIndex?:number;sourceSlide?:number};
 const added=(slides:number[]):SceneInfo[]=>slides.map(sourceSlide=>{
  const c=talkContent.find(c=>c.sourceSlide===sourceSlide)!;
  return {label:c.heading.replace(/\n/g,' ').replace(/\./g,''),title:c.heading,section:c.section,duration:'00:35',kind:'talk',sourceSlide};
 });
-export const presentation={...previousPresentation,agenda:['Customer Service','Data Analysis','Web Development','Cybersecurity','Translation / Transcription'],scenes:[
+export const presentation={...previousPresentation,agenda:['Customer Service','Web Development','Cybersecurity','Translation / Transcription'],scenes:[
 {label:'The presenters',title:'MEET THE PRESENTERS.',section:'HELWAN NATIONAL UNIVERSITY',duration:'00:30',kind:'presenters'},
 ...previousPresentation.scenes.slice(0,6).map((s,i)=>({...s,kind:'opening' as const,legacyIndex:i===4?5:i===5?4:i})).filter(s=>![2,4,5].includes(s.legacyIndex)),
-...added(Array.from({length:14},(_,i)=>i+3)),
-{...previousPresentation.scenes[6],kind:'figma' as const,section:'TRACK 03 / WEB DEVELOPMENT'},
-{...previousPresentation.scenes[7],kind:'moltbook' as const,section:'TRACK 03 / WEB DEVELOPMENT'},
-{...previousPresentation.scenes[8],kind:'incident' as const,legacyIndex:6},
+...added(Array.from({length:10},(_,i)=>i+3)),
+{...previousPresentation.scenes[6],kind:'figma' as const,section:'TRACK 02 / WEB DEVELOPMENT'},
+{...previousPresentation.scenes[7],kind:'moltbook' as const,section:'TRACK 02 / WEB DEVELOPMENT'},
+{...previousPresentation.scenes[8],kind:'incident' as const,section:'TRACK 02 / WEB DEVELOPMENT',legacyIndex:6},
+{label:'Denim: five billion tokens',title:'5 BILLION TOKENS',section:'TRACK 02 / WEB DEVELOPMENT',duration:'02:00',kind:'denim'},
 ...added(Array.from({length:15},(_,i)=>i+21))
 ] as SceneInfo[]};

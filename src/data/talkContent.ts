@@ -23,7 +23,7 @@ export const talkContent:TalkContent[]=[
       "Mustafa Suleyman",
       "Andrew Ng"
     ],
-    "section": "THE WIDER QUESTION",
+    "section": "",
     "video": "question",
     "links": [
       "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54349800104)_(cropped).jpg",
@@ -69,7 +69,7 @@ export const talkContent:TalkContent[]=[
       ]
     ],
     "foot": "Dated predictions with different scopes. These are not measured job losses.",
-    "section": "THE WIDER QUESTION",
+    "section": "",
     "video": "question",
     "links": [
       "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
@@ -100,7 +100,7 @@ export const talkContent:TalkContent[]=[
       ]
     ],
     "foot": "Subjective personal estimates. Outcomes and time horizons differ. These percentages cannot be combined.",
-    "section": "THE WIDER QUESTION",
+    "section": "",
     "video": "question",
     "links": [
       "https://www.elonmuskarchive.org/video/abundance360-summit-2024-03-25",
@@ -127,12 +127,12 @@ export const talkContent:TalkContent[]=[
     ],
     "lead": "World Economic Forum. Future of Jobs 2025.",
     "foot": "Employer intentions in a survey. These figures do not measure workers already replaced.",
-    "section": "THE WIDER QUESTION",
+    "section": "",
     "video": "question",
     "links": [
       "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
     ],
-    "note": "41% من أصحاب العمل في تقرير WEF متوقعين يقللوا العمالة لما AI يقدر يأتمت الشغل، و77% ناويين يعيدوا تدريب الموظفين. دي خطط شركات، مش عدد الناس اللي اتسرحت بالفعل. هنشوف بقى خمس مجالات مختلفة."
+    "note": "41% من أصحاب العمل في تقرير WEF متوقعين يقللوا العمالة لما AI يقدر يأتمت الشغل، و77% ناويين يعيدوا تدريب الموظفين. دي خطط شركات، مش عدد الناس اللي اتسرحت بالفعل. هنشوف بقى أربع مجالات مختلفة."
   },
   {
     "sourceSlide": 7,
@@ -304,89 +304,6 @@ export const talkContent:TalkContent[]=[
     "note": "لو AI شال المحادثات الروتينية، الموظف ممكن يتبقى له الحالات الأصعب. 85% من القادة في استطلاع قالوا إنهم بيوسّعوا مسؤوليات الموظفين. ده مش ضمان للأمان الوظيفي، لأن المسؤوليات ممكن تزيد حتى لو عدد الموظفين قل."
   },
   {
-    "sourceSlide": 13,
-    "heading": "THE DATA.\nTHE BUSINESS.",
-    "layout": "question",
-    "body": [],
-    "lead": "AI agents can query data, compute results and draft an interpretation.",
-    "question": "If the report is correct, is its recommendation correct?",
-    "section": "TRACK 02 / DATA ANALYSIS",
-    "video": "figma",
-    "links": [],
-    "note": "ننتقل من العميل للأرقام. لو AI طلع تقرير مظبوط، هل التوصية التجارية اللي فيه مظبوطة تلقائيًا؟"
-  },
-  {
-    "sourceSlide": 14,
-    "heading": "A QUESTION.\nA DASHBOARD.",
-    "layout": "pipeline",
-    "body": [
-      [
-        "ASK",
-        "Why is revenue down?"
-      ],
-      [
-        "QUERY",
-        "SQL and warehouse"
-      ],
-      [
-        "PROCESS",
-        "Clean and transform"
-      ],
-      [
-        "ANALYZE",
-        "Statistics and plots"
-      ],
-      [
-        "EXPLAIN",
-        "Draft interpretation"
-      ]
-    ],
-    "foot": "Schema, data quality and hidden assumptions can introduce errors at every tool transition.",
-    "section": "TRACK 02 / DATA ANALYSIS",
-    "video": "figma",
-    "links": [],
-    "note": "السؤال بيتحوّل لاستعلام SQL، وبعده تنظيف بيانات وتحليل وتفسير. أي افتراض غلط في خطوة ممكن ينقل الغلطة للقرار النهائي."
-  },
-  {
-    "sourceSlide": 15,
-    "heading": "A CORRECT CHART.\nA WRONG CONCLUSION.",
-    "layout": "comparison",
-    "body": [
-      [
-        "OVERALL PATTERN",
-        "Treatment A can appear worse across all observations."
-      ],
-      [
-        "WITHIN GROUPS",
-        "Treatment A can perform better in each group once the grouping is considered."
-      ]
-    ],
-    "lead": "Simpson’s paradox. An illustrative example of aggregation.",
-    "question": "Which comparison should drive the decision?",
-    "foot": "Group sizes, confounders and causal assumptions can change the recommendation.",
-    "section": "TRACK 02 / DATA ANALYSIS",
-    "video": "figma",
-    "links": [],
-    "note": "في Simpson’s paradox، النتيجة الإجمالية ممكن تكون عكس النتيجة داخل كل مجموعة. الرسم ممكن يبقى صحيح حسابيًا، بس المقارنة اللي اخترناها مضللة. لازم نفهم حجم المجموعات والعوامل المؤثرة."
-  },
-  {
-    "sourceSlide": 16,
-    "heading": "WHO OWNS\nTHE DECISION?",
-    "layout": "question",
-    "body": [],
-    "lead": "A model can flag Campaign B’s lower conversion rate. The decision may also depend on customer lifetime value and strategy.",
-    "question": "Should the model automatically cancel Campaign B?",
-    "tags": [
-      "ANALYSIS",
-      "RECOMMENDATION",
-      "BUSINESS CONSEQUENCE"
-    ],
-    "section": "TRACK 02 / DATA ANALYSIS",
-    "video": "figma",
-    "links": [],
-    "note": "لو Campaign B تحويلاته أقل، ده مش بالضرورة سبب كفاية لإلغائه. يمكن بيجيب عملاء قيمتهم أعلى على المدى الطويل. مين هيملك القرار لو النموذج لغاه؟"
-  },
-  {
     "sourceSlide": 21,
     "heading": "XBOW.\nAUTONOMOUS TESTING.",
     "layout": "pipeline",
@@ -406,7 +323,7 @@ export const talkContent:TalkContent[]=[
     ],
     "lead": "XBOW reported first place on the HackerOne U.S. leaderboard in June 2025.",
     "foot": "One leaderboard demonstrates capability in a defined setting. It does not measure replacement of the whole profession.",
-    "section": "TRACK 04 / CYBERSECURITY",
+    "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [
       "https://xbow.com/blog/top-1-how-xbow-did-it"
@@ -436,7 +353,7 @@ export const talkContent:TalkContent[]=[
     ],
     "lead": "DARPA AI Cyber Challenge. Aggregate finalist results, August 2025.",
     "foot": "Results combine competing teams. They do not describe a single model or the whole cybersecurity profession.",
-    "section": "TRACK 04 / CYBERSECURITY",
+    "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [
       "https://www.darpa.mil/news/2025/aixcc-results"
@@ -463,7 +380,7 @@ export const talkContent:TalkContent[]=[
     ],
     "question": "Less repetition. More verification. Higher skill requirements.",
     "foot": "A change in tasks alone does not establish whether overall hiring rises or falls.",
-    "section": "TRACK 04 / CYBERSECURITY",
+    "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [],
     "note": "في الـSOC، AI يساعد في فرز التنبيهات وتحليل اللوجز. وفي الـpentesting يساعد في اكتشاف الثغرات والاختبار داخل النطاق المسموح. المراجعة والتحقق جزء من الشغل، وأثر ده على التوظيف محتاج دليل منفصل."
@@ -486,7 +403,7 @@ export const talkContent:TalkContent[]=[
       "AI RED TEAMER"
     ],
     "foot": "\"The more technology grows, the more cybersecurity grows with it.\"",
-    "section": "TRACK 04 / CYBERSECURITY",
+    "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [],
     "note": "الذكاء الاصطناعي مش بس أداة بتساعدنا في الشغل — ده كمان تكنولوجيا محتاجة حماية. لما الـAI يدخل في أنظمتنا، الأنظمة دي بتحتاج حماية وأمن، وده بيخلق أدوار جديدة زي AI Security Engineer وAI Red Teamer. كل ما التكنولوجيا بتكبر، الأمن السيبراني بيكبر معاها."
@@ -505,7 +422,7 @@ export const talkContent:TalkContent[]=[
       "AUDIT AND ROLLBACK"
     ],
     "foot": "Illustrative authorization scenario. Capability does not grant permission to act.",
-    "section": "TRACK 04 / CYBERSECURITY",
+    "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [],
     "note": "تخيل agent لقى ثغرة في بنك شغال. هو قادر يجربها، بس التجربة ممكن توقف معاملات. مين سمح؟ إيه النطاق؟ وإزاي هنعرف ونرجّع اللي حصل؟ القدرة مش معناها إذن."
@@ -517,7 +434,7 @@ export const talkContent:TalkContent[]=[
     "body": [],
     "lead": "Speech recognition, translation, interpreting and localization serve different needs.",
     "question": "Does removing the language barrier remove the profession?",
-    "section": "TRACK 05 / TRANSLATION",
+    "section": "TRACK 04 / TRANSLATION",
     "video": "collaboration",
     "links": [],
     "note": "لو اللغة بقت أرخص وأسرع، هل ده معناه كل شغل المترجمين هيتأثر بنفس الشكل؟ التفريغ والترجمة الفورية والتوطين مش نفس المهمة."
@@ -550,7 +467,7 @@ export const talkContent:TalkContent[]=[
     ],
     "lead": "Live translation examples include Apple AirPods and Ray-Ban Meta AI glasses.",
     "foot": "Supported languages and regional availability vary. Errors and latency can propagate through the pipeline.",
-    "section": "TRACK 05 / TRANSLATION",
+    "section": "TRACK 04 / TRANSLATION",
     "video": "collaboration",
     "links": [
       "https://www.apple.com/newsroom/2025/09/introducing-airpods-pro-3-the-ultimate-audio-experience/",
@@ -590,7 +507,7 @@ export const talkContent:TalkContent[]=[
       ]
     ],
     "foot": "Task context and the cost of an error differ across these activities.",
-    "section": "TRACK 05 / TRANSLATION",
+    "section": "TRACK 04 / TRANSLATION",
     "video": "collaboration",
     "links": [],
     "note": "تفريغ محاضرة مختلف عن ترجمة عقد، ومختلف عن مترجم فوري أو توطين حملة. تكلفة الغلط والسياق والوقت مش واحد، فمش هنحطهم في درجة تهديد واحدة."
@@ -602,25 +519,20 @@ export const talkContent:TalkContent[]=[
     "body": [],
     "lead": "Routine content and specialist interpretation face different price pressures and quality requirements.",
     "question": "Will the market preserve the profession, or split it into different jobs?",
-    "section": "TRACK 05 / TRANSLATION",
+    "section": "TRACK 04 / TRANSLATION",
     "video": "collaboration",
     "links": [],
     "note": "ممكن أعمال الترجمة الروتينية يقل سعرها أو تختفي. وفي أعمال تخصصية ظروفها مختلفة. السؤال عن شكل السوق، مش إجابة مطمئنة لكل وظيفة."
   },
   {
     "sourceSlide": 30,
-    "heading": "FIVE TRACKS.\nDIFFERENT EVIDENCE.",
+    "heading": "FOUR TRACKS.\nDIFFERENT EVIDENCE.",
     "layout": "table",
     "body": [
       [
         "CUSTOMER SERVICE",
         "High-volume chats and actions",
         "Usage does not count layoffs"
-      ],
-      [
-        "DATA ANALYSIS",
-        "Query, compute and explain",
-        "Tests do not establish business understanding"
       ],
       [
         "WEB DEVELOPMENT",
@@ -642,7 +554,7 @@ export const talkContent:TalkContent[]=[
     "section": "THE ANSWERS",
     "video": "question",
     "links": [],
-    "note": "دلوقتي نقدر نجمع الخمس تراكات. عندنا دليل على تنفيذ مهام، بس نوع الدليل مختلف. استخدام AI في محادثات مش عدد تسريحات، والـprototype مش منتج عليه مسؤولية."
+    "note": "دلوقتي نقدر نجمع الأربع تراكات. عندنا دليل على تنفيذ مهام، بس نوع الدليل مختلف. استخدام AI في محادثات مش عدد تسريحات، والـprototype مش منتج عليه مسؤولية."
   },
   {
     "sourceSlide": 31,

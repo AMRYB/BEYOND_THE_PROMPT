@@ -49,6 +49,10 @@ const previousNotes = [
 ];
 
 export const speakerNotes=presentation.scenes.map(s=>{
+ if(s.kind==='denim') return {
+  text:'خلّونا ناخد مثال مختلف: Break That Denim. دي محاكاة لتمزيق قماش الجينز، شغّالة جوه المتصفح. Scott، صاحب المشروع، قال في البوست اللي معانا إنه استهلك 5 مليار توكن من Opus 5.5 عشان يعمل التأثير ده، وإن التعقيد كان أكبر بكتير من اللي توقعه.\n\nالرقم هنا تصريح منه عن الاستخدام، ومش معانا تقسيم للتوكنز أو فاتورة علشان نحوله لتكلفة مالية.\n\n[افتح LIVE DEMO واسحب القماش]\n\nالكود فيه محاكاة وخيوط وإضاءة وصوت، وبيشتغل محليًا على كارت الشاشة. فالنتيجة اللي شكلها بسيطة قدامنا وراها شغل وتعقيد كبير.\n\nالكيو آر الأول للتجربة الأصلية، والتاني للكود على GitHub. ننتقل بقى للأمن السيبراني.',
+  reminder:'Creator-reported 5B token figure from the supplied screenshot. Live local WebGPU simulation. Original GPL source and licenses are bundled.'
+ };
  if(s.kind==='presenters') return {text:'Welcome to Beyond the Prompt. Our presenters are Amr Yasser Badr Hussein (931250656), Amira Magdy Saad Abou El-Azaim (931230070), Ali Abdo Ali Abdo (931230186), and Zainab Mahmoud Saleh (931250580), from Helwan National University.',reminder:'Introduce all four presenters before advancing to the opening.'};
  if(s.kind==='talk'){
   const c=talkContent.find(c=>c.sourceSlide===s.sourceSlide)!;
