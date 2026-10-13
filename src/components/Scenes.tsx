@@ -50,23 +50,23 @@ const defaults = [
   "SO…\nWHAT’S NEXT?",
 ];
 export function Scene(p: SceneProps) {
-  const info=presentation.scenes[p.index];
-  if(info.kind==='presenters') return <Presenters title={p.title} paused={p.paused}/>;
-  if(info.kind==='figma'||info.kind==='moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused}/>;
-  if(info.kind==='talk') return <Talk content={talkContent.find(c=>c.sourceSlide===info.sourceSlide)!} title={p.title} paused={p.paused}/>;
-  const contentIndex=info.legacyIndex!;
+  const info = presentation.scenes[p.index];
+  if (info.kind === 'presenters') return <Presenters title={p.title} paused={p.paused} />;
+  if (info.kind === 'figma' || info.kind === 'moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused} />;
+  if (info.kind === 'talk') return <Talk content={talkContent.find(c => c.sourceSlide === info.sourceSlide)!} title={p.title} paused={p.paused} />;
+  const contentIndex = info.legacyIndex!;
   const title =
     p.title ===
-    [
-      "HELLO.",
-      "WILL AI REPLACE US?",
-      "DO YOU KNOW THE GYROSCOPE?",
-      "AUTOPILOT HAS HAD DECADES. WHY ARE PILOTS STILL HERE?",
-      "YES. AND NO.",
-      "AUTOMATION IS NOT ACCOUNTABILITY.",
-      "09 SECONDS.",
-      "SO… WHAT’S NEXT?",
-    ][contentIndex]
+      [
+        "HELLO.",
+        "WILL AI REPLACE US?",
+        "DO YOU KNOW THE GYROSCOPE?",
+        "AUTOPILOT HAS HAD DECADES. WHY ARE PILOTS STILL HERE?",
+        "YES. AND NO.",
+        "AUTOMATION IS NOT ACCOUNTABILITY.",
+        "09 SECONDS.",
+        "SO… WHAT’S NEXT?",
+      ][contentIndex]
       ? defaults[contentIndex]
       : p.title;
   switch (contentIndex) {
@@ -192,7 +192,7 @@ export function Scene(p: SceneProps) {
                 <Video name="aviation" paused={p.paused} />
                 <div className="era">
                   <strong data-reveal>2026</strong>
-                  <p data-reveal>ADVANCED TECH. PILOTS STILL HERE.</p>
+                  <p data-reveal>AUTOMATION HAS ADVANCED. PILOTS STILL HERE.</p>
                 </div>
               </div>
             </div>
