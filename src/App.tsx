@@ -39,34 +39,29 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v6";
+const STORAGE_KEY = "beyond-the-prompt-v9";
 const LAST_SCENE = presentation.scenes.length - 1;
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.section === "THE CONSEQUENCE");
 function loadConfig() {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
-    const previousV5 = localStorage.getItem("beyond-the-prompt-v5");
-    const previous = localStorage.getItem("beyond-the-prompt-v3");
-    const saved = JSON.parse(current || previousV5 || previous || localStorage.getItem("beyond-the-prompt-v1") || "null");
-    const length = current ? presentation.scenes.length : previousV5 ? 10 : 8;
-    if (saved && typeof saved.presenter === "string" && typeof saved.team === "string" && typeof saved.title === "string" && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === "string") && saved.titles?.length === length && saved.notes?.length === length && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === "string")) {
+    const previousV8 = localStorage.getItem('beyond-the-prompt-v8');
+    const previous = previousV8 || localStorage.getItem('beyond-the-prompt-v6');
+    const saved = JSON.parse(current || previous || 'null');
+    const expected = current ? presentation.scenes.length : previousV8 ? 39 : 38;
+    if (saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === 'string') && saved.titles?.length === expected && saved.notes?.length === expected && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === 'string')) {
       if (!current) {
-        if (!previousV5 && !previous) {
-          saved.presenter = "Amr Yasser";
-          saved.notes[0] = saved.notes[0].replace("أنا [اسمي]", "أنا عمرو ياسر");
-          [saved.titles[4], saved.titles[5]] = [saved.titles[5], saved.titles[4]];
-          [saved.notes[4], saved.notes[5]] = [saved.notes[5], saved.notes[4]];
+        const removed = previousV8 ? [3,5,6] : [2,4,5];
+        saved.titles = saved.titles.filter((_: string, i: number) => !removed.includes(i));
+        saved.notes = saved.notes.filter((_: string, i: number) => !removed.includes(i));
+        if (!previousV8) {
+          saved.titles = [original.titles[0], ...saved.titles];
+          saved.notes = [original.notes[0], ...saved.notes];
         }
-        const oldStory = previousV5 ? [6,7,8] : [null,null,6];
-        const titles = [...original.titles], notes = [...original.notes];
-        for (let i=0;i<6;i++) { titles[i]=saved.titles[i]; notes[i]=saved.notes[i]; }
-        for (let i=0;i<3;i++) {
-          const old=oldStory[i];
-          if(old!==null) { titles[20+i]=saved.titles[old]; notes[20+i]=saved.notes[old]; }
-        }
-        saved.titles=titles; saved.notes=notes;
-        const oldAgenda=["Frontend Development","Backend Development","Cybersecurity","Software Testing","AI Agents"];
-        if(JSON.stringify(saved.agenda)===JSON.stringify(oldAgenda)) saved.agenda=original.agenda;
+      }
+      const aviationIndex = presentation.scenes.findIndex(scene => scene.kind === 'opening' && scene.legacyIndex === 3);
+      if (saved.titles[aviationIndex] === 'OVER 110 YEARS OF AUTOMATION.') {
+        saved.titles[aviationIndex] = original.titles[aviationIndex];
       }
       return saved as Config;
     }
@@ -222,10 +217,10 @@ export default function App() {
           if (slide === INCIDENT_SCENE) start();
           break;
         case "y":
-          if (slide === 1) setChoice("YES");
+          if (presentation.scenes[slide].kind === 'opening' && presentation.scenes[slide].legacyIndex === 1) setChoice("YES");
           break;
         case "b":
-          if (slide === 1) setChoice("NO");
+          if (presentation.scenes[slide].kind === 'opening' && presentation.scenes[slide].legacyIndex === 1) setChoice("NO");
           break;
       }
     };

@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.tsbuildinfo
 .sites-local/
+public/videos/
+docs/*.png

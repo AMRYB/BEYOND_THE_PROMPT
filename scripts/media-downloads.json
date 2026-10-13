@@ -1,0 +1,75 @@
+{
+  "revision": "367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+  "assets": [
+    {
+      "path": "public/videos/aviation.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/aviation.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 1398522,
+      "sha256": "ca95886860fcf923007a1c5f9d277bd0cac5d9947b576eab8876a0b399bf5390",
+      "active": true
+    },
+    {
+      "path": "public/videos/cockpit.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/cockpit.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 2759977,
+      "sha256": "8ed5847f80a78c11a3e8c416729d7a72bf197b281b37c10c2bb9046e6e6e564b",
+      "active": true
+    },
+    {
+      "path": "public/videos/collaboration.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/collaboration.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 2632789,
+      "sha256": "edee4b2b729fad4620298009fb67767557810fefabce31760891489d61e945e1",
+      "active": true
+    },
+    {
+      "path": "public/videos/developer.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/developer.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 3912956,
+      "sha256": "473abad3c2e9e607fb0c11099bfe79d27c92690421d2e86c1920d905c5a23d59",
+      "active": false
+    },
+    {
+      "path": "public/videos/figma-background.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/figma-background.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 12213531,
+      "sha256": "f62f1bf23487502a16c464087869518e9f52635dfdbc56a0f76c5fc304be3f85",
+      "active": true
+    },
+    {
+      "path": "public/videos/gaming.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/gaming.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 22180602,
+      "sha256": "7f7b7c925365b337f14954ead313a9d3478b1cdc65f69f1c48e6f0c7571f455b",
+      "active": false
+    },
+    {
+      "path": "public/videos/hardware.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/hardware.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 2416646,
+      "sha256": "8c4979c738c351db8e9126569c55595cc2c32a109f5ac6d5814fbf4a2f5c7f01",
+      "active": true
+    },
+    {
+      "path": "public/videos/moltbook-background.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/moltbook-background.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 11235984,
+      "sha256": "37d90cf4d93b04cc3f99f4a2348471430c131427bb403a6bcf79095e04b38e71",
+      "active": true
+    },
+    {
+      "path": "public/videos/server.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/server.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 4189123,
+      "sha256": "a33dcd63d028cc2fcb44515f7280b04a4263540d9a730703a7b7f6ef09563b20",
+      "active": true
+    },
+    {
+      "path": "public/videos/workplace-95.mp4",
+      "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/workplace-95.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
+      "bytes": 12678074,
+      "sha256": "8cbe5193a7440dec68407f374d74b9f1d6215797ad0d6004c1c870140e2c4b97",
+      "active": true
+    }
+  ]
+}

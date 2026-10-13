@@ -12,6 +12,7 @@ import { Story } from "./Stories";
 import { Talk } from "./Talk";
 import { presentation } from "../data/presentation";
 import { talkContent } from "../data/talkContent";
+import { Presenters } from "./Presenters";
 const Phone = lazy(() => import("./Phone"));
 export type SceneProps = {
   index: number;
@@ -42,7 +43,7 @@ const defaults = [
   "HELLO.",
   "WILL AI\nREPLACE US?",
   "DO YOU KNOW\nTHE GYROSCOPE?",
-  "OVER 110 YEARS\nOF AUTOMATION.",
+  "AUTOPILOT HAS HAD DECADES.\nWHY ARE PILOTS STILL HERE?",
   "YES.\nAND NO.",
   "AUTOMATION\nIS NOT\nACCOUNTABILITY.",
   "09\nSECONDS.",
@@ -50,6 +51,7 @@ const defaults = [
 ];
 export function Scene(p: SceneProps) {
   const info=presentation.scenes[p.index];
+  if(info.kind==='presenters') return <Presenters title={p.title} paused={p.paused}/>;
   if(info.kind==='figma'||info.kind==='moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused}/>;
   if(info.kind==='talk') return <Talk content={talkContent.find(c=>c.sourceSlide===info.sourceSlide)!} title={p.title} paused={p.paused}/>;
   const contentIndex=info.legacyIndex!;
@@ -59,7 +61,7 @@ export function Scene(p: SceneProps) {
       "HELLO.",
       "WILL AI REPLACE US?",
       "DO YOU KNOW THE GYROSCOPE?",
-      "OVER 110 YEARS OF AUTOMATION.",
+      "AUTOPILOT HAS HAD DECADES. WHY ARE PILOTS STILL HERE?",
       "YES. AND NO.",
       "AUTOMATION IS NOT ACCOUNTABILITY.",
       "09 SECONDS.",
@@ -91,12 +93,6 @@ export function Scene(p: SceneProps) {
                 <p className="small-label">
                   THE RISKS OF ARTIFICIAL INTELLIGENCE
                 </p>
-              </div>
-              <div className="hello-credits" data-reveal>
-                <div>
-                  <span className="small-label">PRESENTED BY</span>
-                  <p>{p.presenter}</p>
-                </div>
               </div>
             </div>
           </div>
@@ -188,15 +184,15 @@ export function Scene(p: SceneProps) {
                   alt="The Wright brothers' first flight, Kitty Hawk, 1903"
                 />
                 <div className="era">
-                  <strong data-reveal>1912–14</strong>
-                  <p data-reveal>AUTOMATION BEGINS.</p>
+                  <strong data-reveal>1912</strong>
+                  <p data-reveal>FIRST AUTOPILOT DEVELOPED.</p>
                 </div>
               </div>
               <div className="modern-panel">
                 <Video name="aviation" paused={p.paused} />
                 <div className="era">
                   <strong data-reveal>2026</strong>
-                  <p data-reveal>PILOTS STILL MATTER.</p>
+                  <p data-reveal>ADVANCED TECH. PILOTS STILL HERE.</p>
                 </div>
               </div>
             </div>
@@ -207,9 +203,8 @@ export function Scene(p: SceneProps) {
               <span>SUPERVISION & RESPONSIBILITY</span>
             </div>
             <p className="fact-note" data-reveal>
-              Sperry stabilization: developed in 1913, demonstrated in 1914.
-              Some certified systems can land automatically; pilots retain
-              oversight.
+              After decades of technological advances, why hasn’t autopilot replaced pilots?
+              Some certified systems can land automatically; pilots retain oversight.
             </p>
           </div>
         </>

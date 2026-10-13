@@ -1886,6 +1886,11 @@ kbd {
 .talk-number { display:block; font-size:132px; letter-spacing:-7px; line-height:1.1; font-weight:500; }
 .talk-metrics .talk-item { border-top:1px solid #7897ae44; padding-top:20px; }
 .talk-metrics .talk-item p { max-width:470px; font-size:24px; color:#aebfd0; }
+.talk-metric-portraits h1 { font-size:76px; }
+.talk-metric-portraits .talk-content { margin-top:12px; }
+.talk-metric-portrait { display:block; width:170px; height:170px; object-fit:cover; object-position:center 30%; margin-bottom:18px; border-radius:50%; border:1px solid #4ad7ff44; filter:grayscale(1); }
+.talk-metric-portraits .talk-number { font-size:108px; }
+.talk-metric-portraits .talk-item h2 { margin:12px 0; }
 .talk-question { font-size:37px; line-height:1.35; color:#f1f5fa; max-width:1550px; margin:35px 0 15px; }
 .talk-question.talk-body .talk-question { font-size:54px; margin-top:64px; max-width:1300px; }
 .talk-foot { margin:auto 0 0; padding-top:25px; font-size:20px; line-height:1.45; letter-spacing:0; color:#9eafc2; max-width:1630px; }
@@ -1929,3 +1934,18 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 .talk-metrics:has(.talk-question) .talk-content { margin-top:18px; }
 .talk-metrics:has(.talk-question) .talk-question { margin-top:25px; }
 .talk-metrics:has(.talk-question) .talk-foot { padding-top:15px; }
+
+/* Standalone presenter introduction with an integrated glass university seal. */
+.presenters-film { opacity:.2; }
+.presenters-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 25%,#4ad7ff12,transparent 55%),linear-gradient(180deg,#080a0f55,#080a0fcc); }
+.presenters-body { top:70px; bottom:180px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.presenters-logo { width:250px; height:250px; object-fit:contain; opacity:.84; filter:drop-shadow(0 0 25px #4ad7ff22); }
+.presenters-university { margin-top:18px; font-size:16px; letter-spacing:5px; color:var(--muted); }
+.presenters-body h1 { font-size:76px; letter-spacing:-3px; margin:28px 0 16px; }
+.presenters-subtitle { font-size:18px; letter-spacing:3px; color:#becbd5; }
+.presenters-subtitle span { color:var(--cyan); margin:0 15px; }
+.presenters-grid { width:1280px; max-width:100%; display:grid; grid-template-columns:1fr 1fr; gap:32px 70px; margin-top:58px; text-align:left; }
+.presenters-person { display:flex; align-items:center; gap:26px; padding:24px 0; border-top:1px solid #4ad7ff30; }
+.presenters-number { color:var(--cyan); font-size:17px; }
+.presenters-person h2 { font-size:29px; font-weight:500; letter-spacing:-.4px; }
+.presenters-person p { font-size:19px; letter-spacing:2px; color:var(--muted); margin-top:10px; }

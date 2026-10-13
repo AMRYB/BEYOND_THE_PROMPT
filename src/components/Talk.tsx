@@ -15,7 +15,7 @@ export function Talk({ content: c, title, paused }: {
   return (
     <>
       <Video name={c.video} className="talk-film" paused={paused} />
-      <div className={"scene-body talk-body talk-" + c.layout}>
+      <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "")}>
         <div className="eyebrow" data-reveal>{c.section}</div>
         <h1>{title.split("\n").map((line, i) =>
           <span className="title-line" key={i}><span data-reveal>{line}</span></span>
@@ -39,6 +39,7 @@ export function Talk({ content: c, title, paused }: {
         ) : <div className="talk-content">
           {c.body.map((row, i) => <div className="talk-item" data-reveal key={i}>
             {c.layout === "metrics" ? <>
+              {c.sourceSlide === 5 && <img className="talk-metric-portrait" src={import.meta.env.BASE_URL + "images/" + portraits.find(([name]) => name === row[1])![1]} alt={row[1]} />}
               <strong className="talk-number">{row[0]}</strong>
               <h2>{row[1]}</h2><p>{row[2]}</p>
             </> : c.layout === "rows" ? <>

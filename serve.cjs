@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const { spawn } = require("node:child_process");
 const root = path.join(__dirname, "dist");
 const port = Number(process.env.PORT || 4173);
 const mime = {
@@ -15,7 +16,7 @@ const mime = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
 };
-http
+const server = http
   .createServer((req, res) => {
     let requested;
     try {
@@ -71,9 +72,21 @@ http
         else fs.createReadStream(file).pipe(res);
       }
     });
-  })
-  .listen(port, "127.0.0.1", () =>
-    console.log(
-      `Beyond the Prompt ready: http://127.0.0.1:${port}\nInternet is not required. Keep this terminal open.`,
-    ),
-  );
+  });
+server.on("error", (error) => {
+  if (error.code === "EADDRINUSE") {
+    // A previous presentation may still be running; use a free port for this build.
+    server.listen(0, "127.0.0.1");
+  } else {
+    console.error(error);
+    process.exitCode = 1;
+  }
+});
+server.on("listening", () => {
+  const url = `http://127.0.0.1:${server.address().port}`;
+  console.log(`Beyond the Prompt ready: ${url}\nServing: ${root}\nInternet is not required. Keep this terminal open.`);
+  if (process.env.OPEN_BROWSER === "1" && process.platform === "win32") {
+    spawn("cmd.exe", ["/c", "start", "", url], { windowsHide: true });
+  }
+});
+server.listen(port, "127.0.0.1");

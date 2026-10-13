@@ -49,6 +49,7 @@ const previousNotes = [
 ];
 
 export const speakerNotes=presentation.scenes.map(s=>{
+ if(s.kind==='presenters') return {text:'Welcome to Beyond the Prompt. Our presenters are Amr Yasser Badr Hussein (931250656), Amira Magdy Saad Abou El-Azaim (931230070), Ali Abdo Ali Abdo (931230186), and Zainab Mahmoud Saleh (931250580), from Helwan National University.',reminder:'Introduce all four presenters before advancing to the opening.'};
  if(s.kind==='talk'){
   const c=talkContent.find(c=>c.sourceSlide===s.sourceSlide)!;
   return {text:c.note+(c.links.length?'\n\nالمصادر:\n'+c.links.join('\n'):''),reminder:c.foot||'Pause for the audience.'};
