@@ -1,4 +1,6 @@
-# Beyond the Prompt — The Risks of AI
+# BEYOND_THE_PROMPT
+
+## Beyond the Prompt — The Risks of AI
 
 38 cinematic, interactive presentation scenes for a live university talk. Local real footage, Egyptian Arabic notes, GSAP animation, Three.js gyroscope simulation, manual nine-second countdown, editable browser settings and offline production build.
 
