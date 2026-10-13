@@ -15,8 +15,16 @@ export function Talk({ content: c, title, paused }: {
   return (
     <>
       <Video name={c.video} className="talk-film" paused={paused} />
-      <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "")}>
+      <div className={"scene-body talk-body talk-" + c.layout + (c.sourceSlide === 5 ? " talk-metric-portraits" : "") + (c.sourceSlide === 21 ? " talk-has-xbow" : "")}>
         <div className="eyebrow" data-reveal>{c.section}</div>
+        {c.sourceSlide === 21 && (
+          <div className="talk-xbow-card" data-reveal>
+            <img
+              src={import.meta.env.BASE_URL + "images/xbow-leaderboard.png"}
+              alt="HackerOne leaderboard showing XBOW in 1st place"
+            />
+          </div>
+        )}
         <h1>{title.split("\n").map((line, i) =>
           <span className="title-line" key={i}><span data-reveal>{line}</span></span>
         )}</h1>
@@ -36,6 +44,48 @@ export function Talk({ content: c, title, paused }: {
               j === 0 ? <th scope="row" key={j}>{t}</th> : <td key={j}>{t}</td>
             )}</tr>)}</tbody>
           </table>
+        ) : c.layout === "security-roles" ? (
+          <div className="talk-security-roles-body">
+            <div className="security-flow">
+              <div className="security-flow-box security-flow-bordered" data-reveal>
+                AI Becomes Part of Our Systems
+              </div>
+              <div className="security-flow-arrow" data-reveal>
+                <svg width="26" height="30" viewBox="0 0 26 30" fill="none">
+                  <line x1="13" y1="2" x2="13" y2="22" stroke="var(--cyan)" strokeWidth="2.5" />
+                  <polyline points="7,15 13,22 19,15" stroke="var(--cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div className="security-flow-box security-flow-bordered" data-reveal>
+                AI Systems Need Security
+              </div>
+              <div className="security-branch-connector" data-reveal>
+                <svg width="624" height="46" viewBox="0 0 624 46" fill="none">
+                  <line x1="312" y1="0" x2="312" y2="18" stroke="var(--cyan)" strokeWidth="2" />
+                  <line x1="145" y1="18" x2="479" y2="18" stroke="var(--cyan)" strokeWidth="2" />
+                  <line x1="145" y1="18" x2="145" y2="38" stroke="var(--cyan)" strokeWidth="2" />
+                  <polyline points="139,30 145,38 151,30" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <line x1="479" y1="18" x2="479" y2="38" stroke="var(--cyan)" strokeWidth="2" />
+                  <polyline points="473,30 479,38 485,30" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div className="security-roles-cards">
+                <div className="security-role-card" data-reveal>
+                  AI Security Engineer
+                </div>
+                <div className="security-role-card" data-reveal>
+                  AI Red Teamer
+                </div>
+              </div>
+            </div>
+
+            <div className="security-takeaway" data-reveal>
+              <div className="security-takeaway-label">KEY TAKEAWAY</div>
+              <div className="security-takeaway-quote">
+                &ldquo;The more technology grows, the more cybersecurity grows with it.&rdquo;
+              </div>
+            </div>
+          </div>
         ) : <div className="talk-content">
           {c.body.map((row, i) => <div className="talk-item" data-reveal key={i}>
             {c.layout === "metrics" ? <>
@@ -50,9 +100,9 @@ export function Talk({ content: c, title, paused }: {
             </>}
           </div>)}
         </div>}
-        {c.question ? <p className="talk-question" data-reveal>{c.question}</p> : null}
-        {c.tags ? <div className="talk-tags" data-reveal>{c.tags.map(t => <span key={t}>{t}</span>)}</div> : null}
-        {c.foot ? <p className="talk-foot" data-reveal>{c.foot}</p> : null}
+        {c.layout !== "security-roles" && c.question ? <p className="talk-question" data-reveal>{c.question}</p> : null}
+        {c.layout !== "security-roles" && c.tags ? <div className="talk-tags" data-reveal>{c.tags.map(t => <span key={t}>{t}</span>)}</div> : null}
+        {c.layout !== "security-roles" && c.foot ? <p className="talk-foot" data-reveal>{c.foot}</p> : null}
       </div>
     </>
   );

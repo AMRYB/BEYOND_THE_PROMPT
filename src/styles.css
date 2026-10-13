@@ -1935,6 +1935,154 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 .talk-metrics:has(.talk-question) .talk-question { margin-top:25px; }
 .talk-metrics:has(.talk-question) .talk-foot { padding-top:15px; }
 
+/* Security roles and flowchart layout for slide 25 */
+.talk-security-roles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  top: 130px;
+  bottom: 110px;
+}
+.talk-security-roles > .eyebrow {
+  margin-bottom: 22px;
+  align-self: flex-start;
+}
+.talk-security-roles h1 {
+  font-size: 68px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+.talk-security-roles h1 .title-line:last-child {
+  color: #ffffff;
+}
+.talk-security-roles .talk-lead {
+  font-size: 27px;
+  line-height: 1.4;
+  color: #94a3b8;
+  margin: 0 auto 34px;
+  max-width: 1320px;
+  text-align: center;
+}
+.talk-security-roles-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.security-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 38px;
+}
+.security-flow-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 44px;
+  min-width: 420px;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+}
+.security-flow-bordered {
+  background: rgba(9, 21, 37, 0.88);
+  border: 1.5px solid var(--cyan);
+  box-shadow: 0 4px 24px rgba(0, 210, 255, 0.1);
+}
+.security-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 7px 0;
+  color: var(--cyan);
+}
+.security-branch-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 624px;
+  height: 46px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+.security-roles-cards {
+  display: flex;
+  gap: 44px;
+  justify-content: center;
+  width: 624px;
+}
+.security-role-card {
+  width: 290px;
+  padding: 26px 24px;
+  border-radius: 10px;
+  background: #0d1829;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.security-takeaway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.security-takeaway-label {
+  font-family: Space, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #64748b;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.security-takeaway-quote {
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+/* XBOW Leaderboard card on slide 22 */
+.talk-has-xbow h1 {
+  max-width: 1040px;
+}
+.talk-has-xbow .talk-lead {
+  max-width: 1040px;
+}
+.talk-xbow-card {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 610px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(74, 215, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 210, 255, 0.08);
+  background: #ffffff;
+  z-index: 2;
+}
+.talk-xbow-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 /* Standalone presenter introduction with an integrated glass university seal. */
 .presenters-film { opacity:.2; }
 .presenters-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 25%,#4ad7ff12,transparent 55%),linear-gradient(180deg,#080a0f55,#080a0fcc); }

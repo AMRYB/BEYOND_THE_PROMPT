@@ -470,34 +470,26 @@ export const talkContent:TalkContent[]=[
   },
   {
     "sourceSlide": 24,
-    "heading": "SECURITY\nFOR AI.",
-    "layout": "rows",
+    "heading": "New Security Needs, Evolving Roles",
+    "layout": "security-roles",
     "body": [
       [
-        "PROMPT INJECTION",
-        "Untrusted input",
-        "Text redirects the agent’s behavior."
-      ],
-      [
-        "TOOL PRIVILEGES",
-        "System access",
-        "Excessive permissions increase the impact of errors."
-      ],
-      [
-        "DATA EXPOSURE",
-        "Sensitive information",
-        "Retrieval, tools or logs can disclose secrets."
+        "AI Becomes Part of Our Systems",
+        "AI Systems Need Security",
+        "AI Security Engineer",
+        "AI Red Teamer"
       ]
     ],
+    "lead": "AI is not just a tool that helps us work — it's also technology that needs protection.",
     "tags": [
       "AI SECURITY ENGINEER",
       "AI RED TEAMER"
     ],
-    "foot": "New roles protect models, integrations and data, and probe agent failure modes.",
+    "foot": "\"The more technology grows, the more cybersecurity grows with it.\"",
     "section": "TRACK 04 / CYBERSECURITY",
     "video": "moltbook",
     "links": [],
-    "note": "دلوقتي بقى عندنا أمن للـAI نفسه. نص غير موثوق ممكن يغيّر تعليمات الـagent، أو صلاحيات واسعة تضخّم غلطة، أو أدوات تسرّب معلومات. ده يفتح أدوار زي AI Security Engineer وAI Red Teamer."
+    "note": "الذكاء الاصطناعي مش بس أداة بتساعدنا في الشغل — ده كمان تكنولوجيا محتاجة حماية. لما الـAI يدخل في أنظمتنا، الأنظمة دي بتحتاج حماية وأمن، وده بيخلق أدوار جديدة زي AI Security Engineer وAI Red Teamer. كل ما التكنولوجيا بتكبر، الأمن السيبراني بيكبر معاها."
   },
   {
     "sourceSlide": 25,

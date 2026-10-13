@@ -39,18 +39,19 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v9";
+const STORAGE_KEY = "beyond-the-prompt-v10";
 const LAST_SCENE = presentation.scenes.length - 1;
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.section === "THE CONSEQUENCE");
 function loadConfig() {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
+    const previousV9 = localStorage.getItem('beyond-the-prompt-v9');
     const previousV8 = localStorage.getItem('beyond-the-prompt-v8');
-    const previous = previousV8 || localStorage.getItem('beyond-the-prompt-v6');
+    const previous = previousV9 || previousV8 || localStorage.getItem('beyond-the-prompt-v6');
     const saved = JSON.parse(current || previous || 'null');
-    const expected = current ? presentation.scenes.length : previousV8 ? 39 : 38;
+    const expected = current ? presentation.scenes.length : previousV9 ? presentation.scenes.length : previousV8 ? 39 : 38;
     if (saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x: unknown) => typeof x === 'string') && saved.titles?.length === expected && saved.notes?.length === expected && [...saved.titles, ...saved.notes].every((x: unknown) => typeof x === 'string')) {
-      if (!current) {
+      if (!current && !previousV9) {
         const removed = previousV8 ? [3,5,6] : [2,4,5];
         saved.titles = saved.titles.filter((_: string, i: number) => !removed.includes(i));
         saved.notes = saved.notes.filter((_: string, i: number) => !removed.includes(i));
@@ -60,8 +61,13 @@ function loadConfig() {
         }
       }
       const aviationIndex = presentation.scenes.findIndex(scene => scene.kind === 'opening' && scene.legacyIndex === 3);
-      if (saved.titles[aviationIndex] === 'OVER 110 YEARS OF AUTOMATION.') {
+      if (aviationIndex !== -1 && saved.titles[aviationIndex] === 'OVER 110 YEARS OF AUTOMATION.') {
         saved.titles[aviationIndex] = original.titles[aviationIndex];
+      }
+      const secRolesIndex = presentation.scenes.findIndex(scene => scene.sourceSlide === 24);
+      if (secRolesIndex !== -1 && (saved.titles[secRolesIndex] === 'SECURITY\nFOR AI.' || saved.titles[secRolesIndex] === 'SECURITY FOR AI.')) {
+        saved.titles[secRolesIndex] = original.titles[secRolesIndex];
+        saved.notes[secRolesIndex] = original.notes[secRolesIndex];
       }
       return saved as Config;
     }
