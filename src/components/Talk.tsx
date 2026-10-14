@@ -55,22 +55,22 @@ export function Talk({ content: c, title, paused,excludeTranslation=false }: {
                 AI Becomes Part of Our Systems
               </div>
               <div className="security-flow-arrow" data-reveal>
-                <svg width="26" height="30" viewBox="0 0 26 30" fill="none">
-                  <line x1="13" y1="2" x2="13" y2="22" stroke="var(--cyan)" strokeWidth="2.5" />
-                  <polyline points="7,15 13,22 19,15" stroke="var(--cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <svg width="26" height="36" viewBox="0 0 26 36" fill="none">
+                  <line x1="13" y1="2" x2="13" y2="28" stroke="var(--cyan)" strokeWidth="2.5" />
+                  <polyline points="6,20 13,28 20,20" stroke="var(--cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <div className="security-flow-box security-flow-bordered" data-reveal>
                 AI Systems Need Security
               </div>
               <div className="security-branch-connector" data-reveal>
-                <svg width="624" height="46" viewBox="0 0 624 46" fill="none">
-                  <line x1="312" y1="0" x2="312" y2="18" stroke="var(--cyan)" strokeWidth="2" />
-                  <line x1="145" y1="18" x2="479" y2="18" stroke="var(--cyan)" strokeWidth="2" />
-                  <line x1="145" y1="18" x2="145" y2="38" stroke="var(--cyan)" strokeWidth="2" />
-                  <polyline points="139,30 145,38 151,30" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <line x1="479" y1="18" x2="479" y2="38" stroke="var(--cyan)" strokeWidth="2" />
-                  <polyline points="473,30 479,38 485,30" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <svg width="680" height="54" viewBox="0 0 680 54" fill="none">
+                  <line x1="340" y1="0" x2="340" y2="22" stroke="var(--cyan)" strokeWidth="2" />
+                  <line x1="158" y1="22" x2="522" y2="22" stroke="var(--cyan)" strokeWidth="2" />
+                  <line x1="158" y1="22" x2="158" y2="46" stroke="var(--cyan)" strokeWidth="2" />
+                  <polyline points="151,37 158,46 165,37" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <line x1="522" y1="22" x2="522" y2="46" stroke="var(--cyan)" strokeWidth="2" />
+                  <polyline points="515,37 522,46 529,37" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <div className="security-roles-cards">

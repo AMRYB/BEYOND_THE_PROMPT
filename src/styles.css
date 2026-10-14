@@ -1935,17 +1935,17 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 .talk-metrics:has(.talk-question) .talk-question { margin-top:25px; }
 .talk-metrics:has(.talk-question) .talk-foot { padding-top:15px; }
 
-/* Security roles and flowchart layout for slide 25 */
+/* Security roles and flowchart layout for slide 22 */
 .talk-security-roles {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  top: 130px;
+  top: 135px;
   bottom: 110px;
 }
 .talk-security-roles > .eyebrow {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   align-self: flex-start;
 }
 .talk-security-roles h1 {
@@ -1962,9 +1962,9 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 }
 .talk-security-roles .talk-lead {
   font-size: 27px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #94a3b8;
-  margin: 0 auto 34px;
+  margin: 0 auto 42px;
   max-width: 1320px;
   text-align: center;
 }
@@ -1972,22 +1972,24 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
+  flex: 1;
 }
 .security-flow {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 38px;
+  margin-bottom: 0;
 }
 .security-flow-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 44px;
-  min-width: 420px;
-  border-radius: 10px;
-  font-size: 23px;
+  padding: 18px 52px;
+  min-width: 460px;
+  border-radius: 12px;
+  font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.2px;
   color: #ffffff;
@@ -1995,39 +1997,39 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 .security-flow-bordered {
   background: rgba(9, 21, 37, 0.88);
   border: 1.5px solid var(--cyan);
-  box-shadow: 0 4px 24px rgba(0, 210, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 210, 255, 0.12);
 }
 .security-flow-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 7px 0;
+  margin: 14px 0;
   color: var(--cyan);
 }
 .security-branch-connector {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 624px;
-  height: 46px;
-  margin-top: 1px;
-  margin-bottom: 1px;
+  width: 680px;
+  height: 54px;
+  margin-top: 6px;
+  margin-bottom: 6px;
 }
 .security-roles-cards {
   display: flex;
-  gap: 44px;
+  gap: 50px;
   justify-content: center;
-  width: 624px;
+  width: 680px;
 }
 .security-role-card {
-  width: 290px;
-  padding: 26px 24px;
-  border-radius: 10px;
+  width: 315px;
+  padding: 28px 24px;
+  border-radius: 12px;
   background: #0d1829;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
   color: #ffffff;
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 600;
   text-align: center;
   display: flex;
@@ -2039,22 +2041,24 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
   flex-direction: column;
   align-items: center;
   text-align: center;
+  padding-bottom: 10px;
 }
 .security-takeaway-label {
   font-family: Space, Arial, sans-serif;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 3px;
+  letter-spacing: 3.5px;
   color: #64748b;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   text-transform: uppercase;
 }
 .security-takeaway-quote {
-  font-size: 35px;
+  font-size: 38px;
   font-weight: 700;
   color: var(--cyan);
   letter-spacing: -0.5px;
-  line-height: 1.3;
+  line-height: 1.35;
+  max-width: 1300px;
 }
 
 /* Solo dramatic question layout for slide 22 */
