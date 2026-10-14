@@ -1,3 +1,13 @@
+# Supervision and team opening — current version
+
+The presentation opens with two unnumbered introduction screens followed by **32 numbered content slides**. The university seal starts at 500 px in the exact screen centre, holds for one second, then settles at 360 px above “UNDER THE SUPERVISION OF / Dr. Aya Hesham”. Advancing keeps the same image element and moves it to the top before revealing the four presenters and IDs. The former presentation subtitle and the top borders above Amr and Amira are removed; the lower row borders remain.
+
+Neither introduction has a chapter bar, slide counter or progress line. Navigation arrows remain available. HELLO starts at 01 / 32. Overview and notes identify the two introductions as INTRO and TEAM. Reduced motion skips the emblem movement. Existing v14 and older saved edits are migrated to v15 with the new supervision entry prepended.
+
+Content numbering: opening/question/aviation 1–3; public views 4–7; Customer Service 8–13; Web Development 14–17; Cybersecurity 18–22; Translation 23–26; synthesis 27–32. Keyboard 5 still opens the temporary THREE TRACKS summary (now numbered 27). Direct URL positions include both introductions: `?slide=1` supervision, `?slide=2` team, `?slide=3` HELLO, `?slide=16` Figma, `?slide=18` PocketOS, `?slide=19` Denim, `?slide=25` Translation and `?slide=29` summary.
+
+The following sections document earlier revisions and are superseded by this section.
+
 # Automatic track entrances and Denim addition
 
 Current total: 33 content scenes. Every track has an automatic motion-graphics entrance, without an extra scene. Figma, Moltbook, PocketOS and Denim are 15–18. Cybersecurity is 19–23, Translation is 24–27, and synthesis is 28–33. Keyboard 5 jumps to scene 28 in a temporary three-track summary case, hiding Translation and showing THREE TRACKS. Normal navigation shows four tracks. Open ?slide=15 to watch Web Development enter Figma automatically, or ?slide=18 for Denim. Earlier maps below describe prior revisions.

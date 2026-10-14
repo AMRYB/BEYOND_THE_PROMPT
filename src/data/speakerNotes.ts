@@ -49,6 +49,7 @@ const previousNotes = [
 ];
 
 export const speakerNotes=presentation.scenes.map(s=>{
+ if(s.kind==='supervision') return {text:'نرحّب بيكم في العرض، تحت إشراف الدكتورة Aya Hesham، من جامعة حلوان الوطنية. وبعدها نعرّفكم بالتيم.',reminder:'Acknowledge Dr. Aya Hesham, then advance to the presenters. The shared university emblem moves upward before the team appears.'};
  if(s.kind==='denim') return {
   text:'خلّونا ناخد مثال مختلف: Break That Denim. دي محاكاة لتمزيق قماش الجينز، شغّالة جوه المتصفح. Scott، صاحب المشروع، قال في البوست اللي معانا إنه استهلك 5 مليار توكن من Opus 5.5 عشان يعمل التأثير ده، وإن التعقيد كان أكبر بكتير من اللي توقعه.\n\nالرقم هنا تصريح منه عن الاستخدام، ومش معانا تقسيم للتوكنز أو فاتورة علشان نحوله لتكلفة مالية.\n\n[افتح LIVE DEMO واسحب القماش]\n\nالكود فيه محاكاة وخيوط وإضاءة وصوت، وبيشتغل محليًا على كارت الشاشة. فالنتيجة اللي شكلها بسيطة قدامنا وراها شغل وتعقيد كبير.\n\nالكيو آر الأول للتجربة الأصلية، والتاني للكود على GitHub. ننتقل بقى للأمن السيبراني.',
   reminder:'Creator-reported 5B token figure from the supplied screenshot. Live local WebGPU simulation. Original GPL source and licenses are bundled.'

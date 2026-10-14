@@ -16,6 +16,7 @@ import {
   Check,
 } from "lucide-react";
 import { Scene } from "./components/Scenes";
+import { UniversityLogo } from "./components/Presenters";
 import { TrackIntro } from "./components/TrackIntro";
 import {trackForScene,type Track} from './data/tracks';
 import { presentation } from "./data/presentation";
@@ -39,13 +40,20 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v14";
+const STORAGE_KEY = "beyond-the-prompt-v15";
+const legacyScenes=presentation.scenes.slice(1);
+const legacyOriginal={...original,titles:original.titles.slice(1),notes:original.notes.slice(1)};
 const LAST_SCENE = presentation.scenes.length - 1;
+const INTRO_SCENES=2;
+const CONTENT_SCENES=presentation.scenes.length-INTRO_SCENES;
+const sceneNumber=(index:number)=>index<INTRO_SCENES?(index===0?'INTRO':'TEAM'):String(index-INTRO_SCENES+1).padStart(2,'0');
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.kind === "incident");
 const SUMMARY_SCENE = presentation.scenes.findIndex((scene) => scene.sourceSlide === 30);
-function loadConfig() {
+function loadLegacyConfig() {
+  const presentation={scenes:legacyScenes};
+  const original=legacyOriginal;
   try {
-    const current = localStorage.getItem(STORAGE_KEY);
+    const current = localStorage.getItem('beyond-the-prompt-v14');
     const previousV13 = localStorage.getItem('beyond-the-prompt-v13');
     const previousV12 = localStorage.getItem('beyond-the-prompt-v12');
     const previousV11 = localStorage.getItem('beyond-the-prompt-v11');
@@ -100,6 +108,14 @@ function loadConfig() {
     }
   } catch {}
   return original;
+}
+function loadConfig():Config {
+  try {
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(saved&&typeof saved.presenter==='string'&&typeof saved.team==='string'&&typeof saved.title==='string'&&Array.isArray(saved.agenda)&&saved.agenda.every((x:unknown)=>typeof x==='string')&&saved.titles?.length===presentation.scenes.length&&saved.notes?.length===presentation.scenes.length&&[...saved.titles,...saved.notes].every((x:unknown)=>typeof x==='string'))return saved;
+  } catch {}
+  const legacy=loadLegacyConfig();
+  return {...legacy,titles:[original.titles[0],...legacy.titles],notes:[original.notes[0],...legacy.notes]};
 }
 
 type Overlay = "overview" | "notes" | "sources" | "settings" | null;
@@ -305,7 +321,8 @@ export default function App() {
           ease: "power3.out",
         },
       );
-      const timeline = gsap.timeline({ delay: 0.08 });
+      const kind=presentation.scenes[slide].kind;
+      const timeline = gsap.timeline({ delay: kind==='supervision'?2.15:kind==='presenters'?0.85:0.08 });
       timeline.fromTo(
         "[data-reveal]",
         { y: 65, opacity: 0 },
@@ -396,8 +413,9 @@ export default function App() {
             excludeTranslation={excludeTranslation}
           />}
         </div>
+        {(presentation.scenes[slide].kind==='supervision'||presentation.scenes[slide].kind==='presenters')&&<UniversityLogo centered={presentation.scenes[slide].kind==='supervision'} replay={replay}/>}
         <div className="texture" />
-        {slide > 0 ? <header className="topbar">
+        {slide >= INTRO_SCENES ? <header className="topbar">
           <div className="top-right">
             <button className="icon-button"
               aria-label="Slide overview (G)" title="Slide overview · G"
@@ -406,26 +424,26 @@ export default function App() {
             </button>
           </div>
         </header> : null}
-        <footer className="presentation-footer">
+        <footer className={`presentation-footer ${slide<INTRO_SCENES?'intro-navigation':''}`}>
           <div className="footer-top">
-            <div className="chapter-nav">
-              {presentation.scenes.map((s, i) => Math.abs(i-slide)<=3 || i===0 || i===LAST_SCENE ? (
+            {slide>=INTRO_SCENES&&<div className="chapter-nav">
+              {presentation.scenes.map((s, i) => i>=INTRO_SCENES&&(Math.abs(i-slide)<=3 || i===INTRO_SCENES || i===LAST_SCENE) ? (
                 <button
                   key={s.label}
-                  aria-label={`Scene ${i + 1}: ${sceneLabel(i)}`}
+                  aria-label={`Scene ${sceneNumber(i)}: ${sceneLabel(i)}`}
                   aria-current={i === slide ? "step" : undefined}
                   className={
                     i === slide ? "active" : i < slide ? "visited" : ""
                   }
                   onClick={() => go(i)}
                 >
-                  <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mono">{sceneNumber(i)}</span>
                   {i === slide ? (
                     <span className="nav-label">{sceneLabel(i)}</span>
                   ) : null}
                 </button>
               ) : null)}
-            </div>
+            </div>}
             <div className="footer-actions">
               <button
                 className="nav-arrow"
@@ -445,19 +463,19 @@ export default function App() {
               </button>
             </div>
           </div>
-          <div className="footer-bottom">
+          {slide>=INTRO_SCENES&&<div className="footer-bottom">
             <span className="mono">
-              {String(slide + 1).padStart(2, "0")} <span>/ {String(presentation.scenes.length).padStart(2, "0")}</span>
+              {sceneNumber(slide)} <span>/ {String(CONTENT_SCENES).padStart(2, "0")}</span>
             </span>
             <div>
               <button onClick={() => setOverlay("sources")}>
                 <BookOpen size={15} /> SOURCES
               </button>
             </div>
-          </div>
-          <div className="progress-line">
-            <i style={{ width: `${((slide + 1) / presentation.scenes.length) * 100}%` }} />
-          </div>
+          </div>}
+          {slide>=INTRO_SCENES&&<div className="progress-line">
+            <i style={{ width: `${((slide-INTRO_SCENES+1) / CONTENT_SCENES) * 100}%` }} />
+          </div>}
         </footer>
         {notice ? (
           <div role="status" className="toast">
@@ -509,7 +527,7 @@ export default function App() {
                       }}
                     >
                       <span className="mono">
-                        {String(i + 1).padStart(2, "0")} / {s.section}
+                        {sceneNumber(i)} / {s.section}
                       </span>
                       <strong>{sceneLabel(i)}</strong>
                       <ArrowUpRight />
@@ -522,7 +540,7 @@ export default function App() {
                   <div className="notes-copy">
                     <div className="notes-meta">
                       <span>
-                        {String(slide + 1).padStart(2, "0")} /{" "}
+                        {sceneNumber(slide)} /{" "}
                         {shownTitle}
                       </span>
                       <span className="mono">ELAPSED {time}</span>
