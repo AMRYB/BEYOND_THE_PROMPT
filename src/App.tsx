@@ -39,7 +39,7 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v17";
+const STORAGE_KEY = "beyond-the-prompt-v19";
 const legacyScenes=presentation.scenes.slice(2);
 const legacyOriginal={...original,titles:original.titles.slice(2),notes:original.notes.slice(2)};
 const LAST_SCENE = presentation.scenes.length - 1;
@@ -103,6 +103,11 @@ function loadLegacyConfig() {
         saved.titles[secRolesIndex] = original.titles[secRolesIndex];
         saved.notes[secRolesIndex] = original.notes[secRolesIndex];
       }
+      const secShiftIndex = presentation.scenes.findIndex(scene => scene.sourceSlide === 23);
+      if (secShiftIndex !== -1 && (saved.titles[secShiftIndex] === 'SECURITY WORK\nIS SHIFTING.' || saved.titles[secShiftIndex] === 'SECURITY WORK IS SHIFTING.')) {
+        saved.titles[secShiftIndex] = original.titles[secShiftIndex];
+        saved.notes[secShiftIndex] = original.notes[secShiftIndex];
+      }
       return saved as Config;
     }
   } catch {}
@@ -110,25 +115,34 @@ function loadLegacyConfig() {
 }
 function loadConfig():Config {
   try {
-    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
+    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v18', 'beyond-the-prompt-v17', 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
       const saved = JSON.parse(localStorage.getItem(key) || 'null');
-      const expected = presentation.scenes.length + (key === STORAGE_KEY ? 0 : key.endsWith('v15') ? 3 : 4);
-      if (saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x:unknown) => typeof x === 'string') && saved.titles?.length === expected && saved.notes?.length === expected && [...saved.titles,...saved.notes].every((x:unknown) => typeof x === 'string')) {
-        if (key !== STORAGE_KEY) {
-          if (key.endsWith('v15')) {
-            saved.titles.unshift(original.titles[0]);
-            saved.notes.unshift(original.notes[0]);
-          }
-          const removedStart = SUMMARY_SCENE;
-          saved.titles = saved.titles.filter((_:string,i:number) => i < removedStart || i >= removedStart + 4);
-          saved.notes = saved.notes.filter((_:string,i:number) => i < removedStart || i >= removedStart + 4);
-          saved.agenda = saved.agenda.filter((item:string) => !/translation|transcription/i.test(item));
-          saved.titles[SUMMARY_SCENE] = original.titles[SUMMARY_SCENE];
-          saved.notes[SUMMARY_SCENE] = original.notes[SUMMARY_SCENE];
-          saved.notes = saved.notes.map((note:string) => note.replaceAll('أربع مجالات','ثلاث مجالات'));
+      if (!(saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x:unknown) => typeof x === 'string') && Array.isArray(saved.titles) && Array.isArray(saved.notes) && saved.titles.length === saved.notes.length && [...saved.titles,...saved.notes].every((x:unknown) => typeof x === 'string'))) continue;
+      if (key !== STORAGE_KEY) {
+        // v17 exists on both branches, with and without the four Translation slides.
+        if (key.endsWith('v15') && saved.titles.length === presentation.scenes.length + 3) {
+          saved.titles.unshift(original.titles[0]);
+          saved.notes.unshift(original.notes[0]);
         }
-        return saved as Config;
+        if (saved.titles.length === presentation.scenes.length + 4) {
+          saved.titles.splice(SUMMARY_SCENE, 4);
+          saved.notes.splice(SUMMARY_SCENE, 4);
+        }
+        if (saved.titles.length !== presentation.scenes.length) continue;
+        saved.agenda = saved.agenda.filter((item:string) => !/translation|transcription/i.test(item));
+        saved.titles[SUMMARY_SCENE] = original.titles[SUMMARY_SCENE];
+        saved.notes[SUMMARY_SCENE] = original.notes[SUMMARY_SCENE];
+        saved.notes = saved.notes.map((note:string) => note.replaceAll('أربع مجالات','ثلاث مجالات'));
+        // These slides have revised content and order in the merged presentation.
+        for (const sourceSlide of [23,24,25]) {
+          const index = presentation.scenes.findIndex(scene => scene.sourceSlide === sourceSlide);
+          if (index !== -1) {
+            saved.titles[index] = original.titles[index];
+            saved.notes[index] = original.notes[index];
+          }
+        }
       }
+      if (saved.titles.length === presentation.scenes.length) return saved as Config;
     }
   } catch {}
   const legacy = loadLegacyConfig();

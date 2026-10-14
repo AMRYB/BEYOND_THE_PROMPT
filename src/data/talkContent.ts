@@ -362,7 +362,7 @@ export const talkContent:TalkContent[]=[
   },
   {
     "sourceSlide": 23,
-    "heading": "SECURITY WORK\nIS SHIFTING.",
+    "heading": "AI Is Changing Cybersecurity,\nNot Replacing It",
     "layout": "comparison",
     "body": [
       [
@@ -410,22 +410,13 @@ export const talkContent:TalkContent[]=[
   },
   {
     "sourceSlide": 25,
-    "heading": "A LIVE BANK.\nAN AI PENTESTER.",
-    "layout": "question",
+    "heading": "WOULD YOU TRUST AI TO MAKE 100%\nOF THE SECURITY DECISIONS\nWITHOUT HUMAN OVERSIGHT?",
+    "layout": "solo-question",
     "body": [],
-    "lead": "The agent finds a serious vulnerability. A proof-of-concept exploit could interrupt real transactions.",
-    "question": "Who authorizes the next action?",
-    "tags": [
-      "SCOPE",
-      "BLAST RADIUS",
-      "APPROVAL BOUNDARIES",
-      "AUDIT AND ROLLBACK"
-    ],
-    "foot": "Illustrative authorization scenario. Capability does not grant permission to act.",
     "section": "TRACK 03 / CYBERSECURITY",
     "video": "moltbook",
     "links": [],
-    "note": "تخيل agent لقى ثغرة في بنك شغال. هو قادر يجربها، بس التجربة ممكن توقف معاملات. مين سمح؟ إيه النطاق؟ وإزاي هنعرف ونرجّع اللي حصل؟ القدرة مش معناها إذن."
+    "note": "سؤال محوري للنقاش مع الجمهور: هل تثق في الذكاء الاصطناعي لاتخاذ 100% من القرارات الأمنية بدون إشراف بشري؟ القدرة على اكتشاف الثغرات واختبار الأنظمة لا تعني أبداً الاستغناء عن الرقابة البشرية والمسؤولية."
   },
   {
     "sourceSlide": 30,
