@@ -75,12 +75,13 @@ const previousPresentation = {
   ],
 };
 
-export type SceneInfo={label:string;title:string;section:string;duration:string;kind:'supervision'|'presenters'|'opening'|'talk'|'figma'|'moltbook'|'incident'|'denim';legacyIndex?:number;sourceSlide?:number};
+export type SceneInfo={label:string;title:string;section:string;duration:string;kind:'logo'|'supervision'|'presenters'|'opening'|'talk'|'figma'|'moltbook'|'incident'|'denim';legacyIndex?:number;sourceSlide?:number};
 const added=(slides:number[]):SceneInfo[]=>slides.map(sourceSlide=>{
  const c=talkContent.find(c=>c.sourceSlide===sourceSlide)!;
  return {label:c.heading.replace(/\n/g,' ').replace(/\./g,''),title:c.heading,section:c.section,duration:'00:35',kind:'talk',sourceSlide};
 });
 export const presentation={...previousPresentation,agenda:['Customer Service','Web Development','Cybersecurity','Translation / Transcription'],scenes:[
+{label:'University emblem',title:'HELWAN NATIONAL UNIVERSITY',section:'INTRODUCTION',duration:'00:10',kind:'logo'},
 {label:'Supervision',title:'Dr. Aya Hesham',section:'HELWAN NATIONAL UNIVERSITY',duration:'00:15',kind:'supervision'},
 {label:'The presenters',title:'MEET THE PRESENTERS.',section:'HELWAN NATIONAL UNIVERSITY',duration:'00:30',kind:'presenters'},
 ...previousPresentation.scenes.slice(0,6).map((s,i)=>({...s,kind:'opening' as const,legacyIndex:i===4?5:i===5?4:i})).filter(s=>![2,4,5].includes(s.legacyIndex)),

@@ -1,21 +1,16 @@
 import Video from './Video';
-import {useEffect,useState} from 'react';
 const presenters = [
   ['Amr Yasser Badr Hussein', '931250656'],
   ['Amira Magdy Saad Abou El-Azaim', '931230070'],
   ['Ali Abdo Ali Abdo', '931230186'],
   ['Zainab Mahmoud Saleh', '931250580'],
 ];
-export function UniversityLogo({centered,replay}:{centered:boolean;replay:number}) {
-  const [holding,setHolding]=useState(()=>centered&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(()=>{
-    if(!centered)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){setHolding(false);return;}
-    setHolding(true);
-    const timer=setTimeout(()=>setHolding(false),1000);
-    return ()=>clearTimeout(timer);
-  },[centered,replay]);
-  return <img className={`presenters-logo shared-university-logo ${centered?(holding?'supervision-logo-hold':'supervision-logo'):'team-logo'}`} src={import.meta.env.BASE_URL+'images/university-glass.png'} alt="Helwan National University glass emblem"/>;
+export function UniversityLogo({position}:{position:'center'|'supervision'|'top'}) {
+  const placement=position==='center'?'supervision-logo-hold':position==='supervision'?'supervision-logo':'team-logo';
+  return <img className={`presenters-logo shared-university-logo ${placement}`} src={import.meta.env.BASE_URL+'images/university-glass.png'} alt="Helwan National University glass emblem"/>;
+}
+export function LogoCover({paused}:{paused:boolean}) {
+  return <><Video name="hardware" className="presenters-film" paused={paused}/><div className="presenters-glow"/></>;
 }
 export function Supervision({title,paused}:{title:string;paused:boolean}) {
   return <>
