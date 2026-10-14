@@ -10,10 +10,10 @@ const portraits = [
   ["Bill Gates", "bill-gates.jpg"],
 ];
 
-export function Talk({ content: c, title, paused,excludeTranslation=false }: {
-  content: TalkContent; title: string; paused: boolean;excludeTranslation?:boolean;
+export function Talk({ content: c, title, paused }: {
+  content: TalkContent; title: string; paused: boolean;
 }) {
-  const tableRows=c.sourceSlide===30&&excludeTranslation?c.body.filter(row=>row[0]!=='TRANSLATION'):c.body;
+  const tableRows=c.body;
   if(c.sourceSlide===21) return <Xbow title={title} content={c} paused={paused}/>;
   return (
     <>

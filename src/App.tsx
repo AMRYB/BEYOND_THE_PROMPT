@@ -39,7 +39,7 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v16";
+const STORAGE_KEY = "beyond-the-prompt-v17";
 const legacyScenes=presentation.scenes.slice(2);
 const legacyOriginal={...original,titles:original.titles.slice(2),notes:original.notes.slice(2)};
 const LAST_SCENE = presentation.scenes.length - 1;
@@ -110,14 +110,30 @@ function loadLegacyConfig() {
 }
 function loadConfig():Config {
   try {
-    for(const key of [STORAGE_KEY,'beyond-the-prompt-v15']){
-      const saved=JSON.parse(localStorage.getItem(key)||'null');
-      const expected=presentation.scenes.length-(key===STORAGE_KEY?0:1);
-      if(saved&&typeof saved.presenter==='string'&&typeof saved.team==='string'&&typeof saved.title==='string'&&Array.isArray(saved.agenda)&&saved.agenda.every((x:unknown)=>typeof x==='string')&&saved.titles?.length===expected&&saved.notes?.length===expected&&[...saved.titles,...saved.notes].every((x:unknown)=>typeof x==='string'))return key===STORAGE_KEY?saved:{...saved,titles:[original.titles[0],...saved.titles],notes:[original.notes[0],...saved.notes]};
+    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      const expected = presentation.scenes.length + (key === STORAGE_KEY ? 0 : key.endsWith('v15') ? 3 : 4);
+      if (saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x:unknown) => typeof x === 'string') && saved.titles?.length === expected && saved.notes?.length === expected && [...saved.titles,...saved.notes].every((x:unknown) => typeof x === 'string')) {
+        if (key !== STORAGE_KEY) {
+          if (key.endsWith('v15')) {
+            saved.titles.unshift(original.titles[0]);
+            saved.notes.unshift(original.notes[0]);
+          }
+          const removedStart = SUMMARY_SCENE;
+          saved.titles = saved.titles.filter((_:string,i:number) => i < removedStart || i >= removedStart + 4);
+          saved.notes = saved.notes.filter((_:string,i:number) => i < removedStart || i >= removedStart + 4);
+          saved.agenda = saved.agenda.filter((item:string) => !/translation|transcription/i.test(item));
+          saved.titles[SUMMARY_SCENE] = original.titles[SUMMARY_SCENE];
+          saved.notes[SUMMARY_SCENE] = original.notes[SUMMARY_SCENE];
+          saved.notes = saved.notes.map((note:string) => note.replaceAll('أربع مجالات','ثلاث مجالات'));
+        }
+        return saved as Config;
+      }
     }
   } catch {}
-  const legacy=loadLegacyConfig();
-  return {...legacy,titles:[...original.titles.slice(0,2),...legacy.titles],notes:[...original.notes.slice(0,2),...legacy.notes]};
+  const legacy = loadLegacyConfig();
+  const migrated = {...legacy,titles:[...original.titles.slice(0,2),...legacy.titles],notes:[...original.notes.slice(0,2),...legacy.notes]};
+  return migrated.titles.length === original.titles.length && migrated.notes.length === original.notes.length ? migrated : original;
 }
 
 type Overlay = "overview" | "notes" | "sources" | "settings" | null;
@@ -137,7 +153,6 @@ export default function App() {
   const [replay, setReplay] = useState(0);
   const [direction, setDirection] = useState(1);
   const [choice, setChoice] = useState<string | null>(null);
-  const [excludeTranslation,setExcludeTranslation]=useState(false);
   const [scale, setScale] = useState(1);
   const [seconds, setSeconds] = useState(9);
   const [running, setRunning] = useState(false);
@@ -176,14 +191,13 @@ export default function App() {
     };
   }, []);
   const go = useCallback(
-    (index: number, threeTrackSummary=false) => {
+    (index: number) => {
       const next = Math.max(0, Math.min(LAST_SCENE, index));
       const nextTrack=trackForScene(presentation.scenes[next]);
       const currentTrack=trackForScene(presentation.scenes[slide]);
       setTrackEntry(nextTrack&&nextTrack.id!==currentTrack?.id?{track:nextTrack}:null);
       setDirection(next >= slide ? 1 : -1);
       setSlide(next);
-      setExcludeTranslation(next===SUMMARY_SCENE&&threeTrackSummary);
       setOverlay(null);
       setRunning(false);
       setSeconds(9);
@@ -252,7 +266,7 @@ export default function App() {
       switch (e.key.toLowerCase()) {
         case "5":
           e.preventDefault();
-          go(SUMMARY_SCENE,true);
+          go(SUMMARY_SCENE);
           break;
         case "arrowright":
         case " ":
@@ -393,9 +407,9 @@ export default function App() {
     }
   };
   const time = `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
-  const shownTitle=excludeTranslation&&slide===SUMMARY_SCENE?'THREE TRACKS.\nDIFFERENT EVIDENCE.':config.titles[slide];
-  const sceneLabel=(index:number)=>excludeTranslation&&index===SUMMARY_SCENE?'THREE TRACKS. DIFFERENT EVIDENCE.':presentation.scenes[index].label;
-  const shownNotes=excludeTranslation&&slide===SUMMARY_SCENE?config.notes[slide].replace('الأربع تراكات','الثلاث تراكات'):config.notes[slide];
+  const shownTitle=config.titles[slide];
+  const sceneLabel=(index:number)=>presentation.scenes[index].label;
+  const shownNotes=config.notes[slide];
   return (
     <div className="viewport" ref={root}>
       <div
@@ -416,7 +430,6 @@ export default function App() {
             start={start}
             reset={reset}
             paused={paused || !!overlay}
-            excludeTranslation={excludeTranslation}
           />}
         </div>
         {slide<INTRO_SCENES&&<UniversityLogo position={presentation.scenes[slide].kind==='logo'?'center':presentation.scenes[slide].kind==='supervision'?'supervision':'top'}/>}
@@ -658,7 +671,6 @@ export default function App() {
                       <button
                         onClick={() => {
                           setConfig(original);
-                          setExcludeTranslation(false);
                           try {
                             localStorage.removeItem("beyond-the-prompt-v1");
                             localStorage.removeItem("beyond-the-prompt-v3");

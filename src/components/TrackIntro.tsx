@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef} from 'react';
 import gsap from 'gsap';
 import type {Track} from '../data/tracks';
-import {CyberStory,ServiceStory,TranslationStory,animateCyberStory,animateServiceStory,animateTranslationStory} from './TrackStories';
+import {CyberStory,ServiceStory,animateCyberStory,animateServiceStory} from './TrackStories';
 
 const sparks=Array.from({length:28},(_,i)=>{
   const angle=i*2.39996, radius=380+(i%5)*95;
@@ -10,7 +10,7 @@ const sparks=Array.from({length:28},(_,i)=>{
 
 export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean;onComplete:()=>void}) {
   const title=track.title;
-  const revealAt=track.theme==='security'?7.7:track.theme==='service'?7.65:track.theme==='translation'?7.75:5.75;
+  const revealAt=track.theme==='security'?7.7:track.theme==='service'?7.65:5.75;
   const root=useRef<HTMLDivElement>(null);
   const motion=useRef<gsap.core.Timeline|null>(null);
   const pausedNow=useRef(paused);
@@ -27,7 +27,6 @@ export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean
       }
       if(track.theme==='security') animateCyberStory(tl);
       else if(track.theme==='service') animateServiceStory(tl);
-      else if(track.theme==='translation') animateTranslationStory(tl);
       else {
       tl.fromTo('.mg-glyph',{autoAlpha:0,scale:.4,rotation:-18},{autoAlpha:1,scale:1,rotation:0,duration:.65,ease:'back.out(1.5)'},.1)
         .fromTo('.mg-glyph span:first-child',{x:-80},{x:0,duration:.7,ease:'power3.out'},.1)
@@ -76,7 +75,7 @@ export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean
   return <div ref={root} className="web-intro" data-paused={paused} data-track={track.id} data-theme={track.theme}>
     <div className="mg-atmosphere" aria-hidden="true"/>
     <div className="mg-construction" aria-hidden="true">
-      {track.theme==='security'?<CyberStory/>:track.theme==='service'?<ServiceStory/>:track.theme==='translation'?<TranslationStory/>:<>
+      {track.theme==='security'?<CyberStory/>:track.theme==='service'?<ServiceStory/>:<>
       <div className="mg-glyph"><span>&lt;</span><i>/</i><span>&gt;</span></div>
       <svg className="mg-wire" viewBox="0 0 1920 1080" fill="none">
         <path d="M340 320V210H650 M1270 210H1580V320 M1580 760V870H1270 M650 870H340V760 M0 540H340 M1580 540H1920"/>

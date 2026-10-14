@@ -80,7 +80,7 @@ const added=(slides:number[]):SceneInfo[]=>slides.map(sourceSlide=>{
  const c=talkContent.find(c=>c.sourceSlide===sourceSlide)!;
  return {label:c.heading.replace(/\n/g,' ').replace(/\./g,''),title:c.heading,section:c.section,duration:'00:35',kind:'talk',sourceSlide};
 });
-export const presentation={...previousPresentation,agenda:['Customer Service','Web Development','Cybersecurity','Translation / Transcription'],scenes:[
+export const presentation={...previousPresentation,agenda:['Customer Service','Web Development','Cybersecurity'],scenes:[
 {label:'University emblem',title:'HELWAN NATIONAL UNIVERSITY',section:'INTRODUCTION',duration:'00:10',kind:'logo'},
 {label:'Supervision',title:'Dr. Aya Hesham',section:'HELWAN NATIONAL UNIVERSITY',duration:'00:15',kind:'supervision'},
 {label:'The presenters',title:'MEET THE PRESENTERS.',section:'HELWAN NATIONAL UNIVERSITY',duration:'00:30',kind:'presenters'},
@@ -90,5 +90,5 @@ export const presentation={...previousPresentation,agenda:['Customer Service','W
 {...previousPresentation.scenes[7],kind:'moltbook' as const,section:'TRACK 02 / WEB DEVELOPMENT'},
 {...previousPresentation.scenes[8],kind:'incident' as const,section:'TRACK 02 / WEB DEVELOPMENT',legacyIndex:6},
 {label:'Denim: five billion tokens',title:'5 BILLION TOKENS',section:'TRACK 02 / WEB DEVELOPMENT',duration:'02:00',kind:'denim'},
-...added(Array.from({length:15},(_,i)=>i+21))
+...added([21,22,23,24,25,30,31,32,33,34,35])
 ] as SceneInfo[]};

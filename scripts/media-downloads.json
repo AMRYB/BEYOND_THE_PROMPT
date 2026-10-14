@@ -20,7 +20,7 @@
       "url": "https://api.github.com/repos/AMRYB/BEYOND_THE_PROMPT/contents/public/videos/collaboration.mp4?ref=367dd2aa1b1603e863461f1f18c6ec9aa1287f03",
       "bytes": 2632789,
       "sha256": "edee4b2b729fad4620298009fb67767557810fefabce31760891489d61e945e1",
-      "active": true
+      "active": false
     },
     {
       "path": "public/videos/developer.mp4",

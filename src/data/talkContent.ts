@@ -132,7 +132,7 @@ export const talkContent:TalkContent[]=[
     "links": [
       "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
     ],
-    "note": "41% من أصحاب العمل في تقرير WEF متوقعين يقللوا العمالة لما AI يقدر يأتمت الشغل، و77% ناويين يعيدوا تدريب الموظفين. دي خطط شركات، مش عدد الناس اللي اتسرحت بالفعل. هنشوف بقى أربع مجالات مختلفة."
+    "note": "41% من أصحاب العمل في تقرير WEF متوقعين يقللوا العمالة لما AI يقدر يأتمت الشغل، و77% ناويين يعيدوا تدريب الموظفين. دي خطط شركات، مش عدد الناس اللي اتسرحت بالفعل. هنشوف بقى ثلاث مجالات مختلفة."
   },
   {
     "sourceSlide": 7,
@@ -428,105 +428,8 @@ export const talkContent:TalkContent[]=[
     "note": "تخيل agent لقى ثغرة في بنك شغال. هو قادر يجربها، بس التجربة ممكن توقف معاملات. مين سمح؟ إيه النطاق؟ وإزاي هنعرف ونرجّع اللي حصل؟ القدرة مش معناها إذن."
   },
   {
-    "sourceSlide": 26,
-    "heading": "WHAT IF LANGUAGE\nBECOMES CHEAPER?",
-    "layout": "question",
-    "body": [],
-    "lead": "Speech recognition, translation, interpreting and localization serve different needs.",
-    "question": "Does removing the language barrier remove the profession?",
-    "section": "TRACK 04 / TRANSLATION",
-    "video": "collaboration",
-    "links": [],
-    "note": "لو اللغة بقت أرخص وأسرع، هل ده معناه كل شغل المترجمين هيتأثر بنفس الشكل؟ التفريغ والترجمة الفورية والتوطين مش نفس المهمة."
-  },
-  {
-    "sourceSlide": 27,
-    "heading": "LISTEN. TRANSLATE.\nSPEAK.",
-    "layout": "pipeline",
-    "body": [
-      [
-        "LISTEN",
-        "Microphone input"
-      ],
-      [
-        "TRANSCRIBE",
-        "Speech recognition"
-      ],
-      [
-        "TRANSLATE",
-        "Cross-language model"
-      ],
-      [
-        "SYNTHESIZE",
-        "Voice output"
-      ],
-      [
-        "VERIFY",
-        "Review meaning and context"
-      ]
-    ],
-    "lead": "Live translation examples include Apple AirPods and Ray-Ban Meta AI glasses.",
-    "foot": "Supported languages and regional availability vary. Errors and latency can propagate through the pipeline.",
-    "section": "TRACK 04 / TRANSLATION",
-    "video": "collaboration",
-    "links": [
-      "https://www.apple.com/newsroom/2025/09/introducing-airpods-pro-3-the-ultimate-audio-experience/",
-      "https://www.meta.com/ai-glasses/"
-    ],
-    "note": "الأجهزة زي AirPods ونظارات Ray-Ban Meta بتوضح السلسلة: سمع، تفريغ، ترجمة، صوت. اللغات والمناطق المدعومة بتختلف، والغلط والتأخير ممكن يتنقلوا من مرحلة للتانية."
-  },
-  {
-    "sourceSlide": 28,
-    "heading": "LANGUAGE WORK\nTAKES MANY FORMS.",
-    "layout": "table",
-    "body": [
-      [
-        "TRANSCRIPTION",
-        "Speech into written text",
-        "Noise, speakers and timestamps"
-      ],
-      [
-        "BASIC TRANSLATION",
-        "Text into another language",
-        "Meaning and terminology"
-      ],
-      [
-        "INTERPRETATION",
-        "Live spoken mediation",
-        "Timing and interactive repair"
-      ],
-      [
-        "LOCALIZATION",
-        "Adaptation for an audience",
-        "Culture, brand voice and humor"
-      ],
-      [
-        "SPECIALIST WORK",
-        "Medical or legal language",
-        "Domain expertise and validation"
-      ]
-    ],
-    "foot": "Task context and the cost of an error differ across these activities.",
-    "section": "TRACK 04 / TRANSLATION",
-    "video": "collaboration",
-    "links": [],
-    "note": "تفريغ محاضرة مختلف عن ترجمة عقد، ومختلف عن مترجم فوري أو توطين حملة. تكلفة الغلط والسياق والوقت مش واحد، فمش هنحطهم في درجة تهديد واحدة."
-  },
-  {
-    "sourceSlide": 29,
-    "heading": "CHEAPER TRANSLATION.\nDIFFERENT JOBS?",
-    "layout": "question",
-    "body": [],
-    "lead": "Routine content and specialist interpretation face different price pressures and quality requirements.",
-    "question": "Will the market preserve the profession, or split it into different jobs?",
-    "section": "TRACK 04 / TRANSLATION",
-    "video": "collaboration",
-    "links": [],
-    "note": "ممكن أعمال الترجمة الروتينية يقل سعرها أو تختفي. وفي أعمال تخصصية ظروفها مختلفة. السؤال عن شكل السوق، مش إجابة مطمئنة لكل وظيفة."
-  },
-  {
     "sourceSlide": 30,
-    "heading": "FOUR TRACKS.\nDIFFERENT EVIDENCE.",
+    "heading": "THREE TRACKS.\nDIFFERENT EVIDENCE.",
     "layout": "table",
     "body": [
       [
@@ -543,18 +446,13 @@ export const talkContent:TalkContent[]=[
         "CYBERSECURITY",
         "Discover and patch vulnerabilities",
         "Capability does not grant authorization"
-      ],
-      [
-        "TRANSLATION",
-        "Rapid text and speech translation",
-        "Quality depends on context"
       ]
     ],
     "foot": "The examples do not support one automation score for every profession.",
     "section": "THE ANSWERS",
     "video": "question",
     "links": [],
-    "note": "دلوقتي نقدر نجمع الأربع تراكات. عندنا دليل على تنفيذ مهام، بس نوع الدليل مختلف. استخدام AI في محادثات مش عدد تسريحات، والـprototype مش منتج عليه مسؤولية."
+    "note": "دلوقتي نقدر نجمع الثلاث تراكات. عندنا دليل على تنفيذ مهام، بس نوع الدليل مختلف. استخدام AI في محادثات مش عدد تسريحات، والـprototype مش منتج عليه مسؤولية."
   },
   {
     "sourceSlide": 31,
