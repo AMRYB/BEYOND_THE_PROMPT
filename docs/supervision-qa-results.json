@@ -1,46 +1,41 @@
 {
   "origin": "http://127.0.0.1:4173",
-  "held": {
+  "manualOpening": true,
+  "first": {
     "x": 710,
     "y": 290,
     "width": 500,
-    "height": 500,
-    "src": "http://127.0.0.1:4173/images/university-glass.png"
+    "height": 500
   },
-  "initial": {
+  "supervisor": {
     "x": 780,
     "y": 250,
     "width": 360,
-    "height": 360,
-    "src": "http://127.0.0.1:4173/images/university-glass.png"
+    "height": 360
   },
-  "during": {
-    "x": 819.5211791992188,
-    "y": 120.65800476074219,
-    "width": 280.95770263671875,
-    "height": 280.9576416015625,
-    "src": "http://127.0.0.1:4173/images/university-glass.png"
-  },
-  "final": {
+  "team": {
     "x": 835,
     "y": 70,
     "width": 250,
-    "height": 250,
-    "src": "http://127.0.0.1:4173/images/university-glass.png"
+    "height": 250
   },
-  "sameLogoElement": true,
-  "delayedNamesOpacity": "0",
-  "introsUnnumbered": true,
-  "firstContent": "01 / 32",
+  "sameLogo": true,
+  "contentCount": 32,
+  "totalNavigationStates": 35,
+  "footerNavigationRemoved": true,
+  "utilitiesHiddenByDefault": true,
+  "keyboard7": true,
+  "iframeKeyboard7": true,
   "borders": [
     "0px",
     "0px",
     "1px",
     "1px"
   ],
-  "summary": "THREE TRACKS.\nDIFFERENT EVIDENCE.",
-  "counter": "27 / 32\nSOURCES",
-  "legacyEditsPreserved": true,
+  "legacyEditsPreserved": [
+    "v14",
+    "v15"
+  ],
   "reducedMotion": true,
   "errors": []
 }

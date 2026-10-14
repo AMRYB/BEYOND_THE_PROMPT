@@ -1,6 +1,6 @@
 # Break That Denim integration
 
-Scene: 18, directly after PocketOS. Total: 33 scenes. Part of Web Development track 02.
+Content slide: 17, directly after PocketOS; URL position `?slide=20` includes the three unnumbered introductions. Total: 32 content slides. Part of Web Development track 02.
 
 Original website: https://denim.scottsun.io/
 Original repository: https://github.com/scottstts/Break-That-Denim
@@ -16,6 +16,6 @@ The 5B Opus 5.5 token claim comes from the user's attached creator-post screensh
 
 QR design: valid high-error-correction matrices, dotted dark modules with the logo silhouette expressed through module color, preserved finder patterns and quiet zones, and a central original project/GitHub mark. Both links are decoded with jsQR at 600, 260, 210 and 200 pixels. Original site icon: repository public/logo.png. GitHub mark: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png.
 
-Presentation controls: arrows, Home/End, G, N, F and 5 are forwarded from the embedded canvas to the parent presentation. The original application's reset and staged experience controls remain. Desktop Chrome with WebGPU is the intended environment.
+Presentation controls: arrows, Home/End, G, N, F, 5 and 7 are forwarded from the embedded canvas to the parent presentation. Key 7 toggles the otherwise hidden Sources and Overview buttons; holding it does not toggle repeatedly. The matching modified `src/main.ts` is included in the GPL source archive. The original application's reset and staged experience controls remain. Desktop Chrome with WebGPU is the intended environment.
 
-The tab footer and outer case/creator labels are removed. The source archive and license remain available in the Sources overlay. Keyboard 5 jumps to slide 28, including from inside the demo.
+The tab footer and outer case/creator labels are removed. The source archive and license remain available in the Sources overlay. Keyboard 5 jumps to the three-track summary (content slide 27), including from inside the demo.

@@ -437,7 +437,7 @@ p {
   bottom: 0;
   left: 96px;
   right: 96px;
-  height: 149px;
+  height: 64px;
 }
 .footer-top {
   height: 85px;
@@ -2066,7 +2066,8 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 .supervision-logo { transform:translateY(235px) scale(1.44); }
 .supervision-logo-hold { transform:translateY(345px) scale(2); }
 .team-logo { transform:translateY(0) scale(1); }
-.intro-navigation .footer-top { border-top:0; padding-top:0; justify-content:flex-end; }
+.presentation-utilities { position:absolute; right:96px; top:58px; z-index:12; display:flex; align-items:center; gap:22px; }
+.sources-button { display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:1px; color:var(--muted); }
 .supervision-body { top:655px; text-align:center; }
 .supervision-body p { font-size:21px; letter-spacing:4px; color:var(--muted); }
 .supervision-body h1 { font-size:58px; letter-spacing:-1.5px; margin-top:22px; color:#e2f4fa; }

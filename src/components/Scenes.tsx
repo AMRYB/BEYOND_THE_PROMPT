@@ -12,7 +12,7 @@ import { Story } from "./Stories";
 import { Talk } from "./Talk";
 import { presentation } from "../data/presentation";
 import { talkContent } from "../data/talkContent";
-import { Presenters, Supervision } from "./Presenters";
+import { LogoCover, Presenters, Supervision } from "./Presenters";
 import { Denim } from "./Denim";
 const Phone = lazy(() => import("./Phone"));
 export type SceneProps = {
@@ -53,6 +53,7 @@ const defaults = [
 ];
 export function Scene(p: SceneProps) {
   const info = presentation.scenes[p.index];
+  if (info.kind === 'logo') return <LogoCover paused={p.paused}/>;
   if (info.kind === 'supervision') return <Supervision title={p.title} paused={p.paused}/>;
   if (info.kind === 'denim') return <Denim paused={p.paused} title={p.title}/>;
   if (info.kind === 'presenters') return <Presenters title={p.title} paused={p.paused} />;
