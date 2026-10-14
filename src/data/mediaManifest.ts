@@ -18,5 +18,5 @@ export const media = {
 };
 export type MediaKey = keyof typeof media;
 
-const openingMedia:MediaKey[][]=[['hardware'],['question'],['gaming'],['aviation'],['collaboration'],['cockpit','developer']];
+const openingMedia:MediaKey[][]=[['hardware'],['question'],['gaming'],['cockpit','aviation'],['collaboration'],['cockpit','developer']];
 export const sceneMedia:MediaKey[][]=presentation.scenes.map(s=>s.kind==='denim'?['figma']:s.kind==='presenters'||s.kind==='supervision'?['hardware']:s.kind==='talk'?[talkContent.find(c=>c.sourceSlide===s.sourceSlide)!.video]:s.kind==='figma'?['figma']:s.kind==='moltbook'?['moltbook']:s.kind==='incident'?['server']:openingMedia[s.legacyIndex!]);

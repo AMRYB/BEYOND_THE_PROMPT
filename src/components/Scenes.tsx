@@ -170,6 +170,7 @@ export function Scene(p: SceneProps) {
     case 3:
       return (
         <>
+          <Video name="cockpit" className="talk-film" paused={p.paused} />
           <div className="scene-body aviation">
             <Title text={title} />
             <div className="aviation-comparison">
