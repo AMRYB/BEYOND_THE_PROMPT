@@ -2058,25 +2058,12 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
 }
 
 /* Solo dramatic question layout for slide 22 */
-.talk-solo-question {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  top: 130px;
-  bottom: 140px;
-}
-.talk-solo-question > .eyebrow {
-  margin-bottom: 50px;
-  font-size: 18px;
-  letter-spacing: 3px;
-  align-self: flex-start;
-}
 .talk-solo-question h1 {
   font-size: 78px;
   line-height: 1.12;
   letter-spacing: -3px;
   max-width: 1600px;
-  margin: 0;
+  margin: 0 0 24px;
   font-weight: 700;
 }
 .talk-solo-question h1 .title-line:last-child {
