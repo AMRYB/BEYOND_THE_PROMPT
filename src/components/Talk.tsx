@@ -22,7 +22,15 @@ export function Talk({ content: c, title, paused,excludeTranslation=false }: {
         {c.section ?
           <div className="eyebrow" data-reveal>{c.section}</div> : null}
         <h1>{title.split("\n").map((line, i) =>
-          <span className="title-line" key={i}><span data-reveal>{line}</span></span>
+          <span className="title-line" key={i}><span data-reveal>{
+            line.includes("100%") ? (
+              <>
+                {line.split("100%")[0]}
+                <span className="cyan">100%</span>
+                {line.split("100%")[1]}
+              </>
+            ) : line
+          }</span></span>
         )}</h1>
         {c.lead ? <p className="talk-lead" data-reveal>{c.lead}</p> : null}
         {c.layout === "portraits" ? <>

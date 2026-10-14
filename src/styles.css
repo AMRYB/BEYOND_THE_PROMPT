@@ -2057,6 +2057,32 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
   line-height: 1.3;
 }
 
+/* Solo dramatic question layout for slide 22 */
+.talk-solo-question {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  top: 130px;
+  bottom: 140px;
+}
+.talk-solo-question > .eyebrow {
+  margin-bottom: 50px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  align-self: flex-start;
+}
+.talk-solo-question h1 {
+  font-size: 78px;
+  line-height: 1.12;
+  letter-spacing: -3px;
+  max-width: 1600px;
+  margin: 0;
+  font-weight: 700;
+}
+.talk-solo-question h1 .title-line:last-child {
+  color: var(--cyan);
+}
+
 /* Standalone presenter introduction with an integrated glass university seal. */
 .presenters-film { opacity:.2; }
 .presenters-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 25%,#4ad7ff12,transparent 55%),linear-gradient(180deg,#080a0f55,#080a0fcc); }

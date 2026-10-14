@@ -39,7 +39,7 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v16";
+const STORAGE_KEY = "beyond-the-prompt-v17";
 const legacyScenes=presentation.scenes.slice(2);
 const legacyOriginal={...original,titles:original.titles.slice(2),notes:original.notes.slice(2)};
 const LAST_SCENE = presentation.scenes.length - 1;
@@ -110,10 +110,17 @@ function loadLegacyConfig() {
 }
 function loadConfig():Config {
   try {
-    for(const key of [STORAGE_KEY,'beyond-the-prompt-v15']){
+    for(const key of [STORAGE_KEY,'beyond-the-prompt-v16','beyond-the-prompt-v15']){
       const saved=JSON.parse(localStorage.getItem(key)||'null');
-      const expected=presentation.scenes.length-(key===STORAGE_KEY?0:1);
-      if(saved&&typeof saved.presenter==='string'&&typeof saved.team==='string'&&typeof saved.title==='string'&&Array.isArray(saved.agenda)&&saved.agenda.every((x:unknown)=>typeof x==='string')&&saved.titles?.length===expected&&saved.notes?.length===expected&&[...saved.titles,...saved.notes].every((x:unknown)=>typeof x==='string'))return key===STORAGE_KEY?saved:{...saved,titles:[original.titles[0],...saved.titles],notes:[original.notes[0],...saved.notes]};
+      const expected=presentation.scenes.length-(key===STORAGE_KEY||key==='beyond-the-prompt-v16'?0:1);
+      if(saved&&typeof saved.presenter==='string'&&typeof saved.team==='string'&&typeof saved.title==='string'&&Array.isArray(saved.agenda)&&saved.agenda.every((x:unknown)=>typeof x==='string')&&saved.titles?.length===expected&&saved.notes?.length===expected&&[...saved.titles,...saved.notes].every((x:unknown)=>typeof x==='string')){
+        const trustIndex = presentation.scenes.findIndex(scene => scene.sourceSlide === 25);
+        if (trustIndex !== -1 && saved.titles[trustIndex] && (saved.titles[trustIndex].includes('A LIVE BANK') || saved.titles[trustIndex] !== original.titles[trustIndex])) {
+          saved.titles[trustIndex] = original.titles[trustIndex];
+          saved.notes[trustIndex] = original.notes[trustIndex];
+        }
+        return (key===STORAGE_KEY||key==='beyond-the-prompt-v16')?saved:{...saved,titles:[original.titles[0],...saved.titles],notes:[original.notes[0],...saved.notes]};
+      }
     }
   } catch {}
   const legacy=loadLegacyConfig();
