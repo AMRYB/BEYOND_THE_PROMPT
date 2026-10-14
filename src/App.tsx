@@ -103,6 +103,11 @@ function loadLegacyConfig() {
         saved.titles[secRolesIndex] = original.titles[secRolesIndex];
         saved.notes[secRolesIndex] = original.notes[secRolesIndex];
       }
+      const secShiftIndex = presentation.scenes.findIndex(scene => scene.sourceSlide === 23);
+      if (secShiftIndex !== -1 && (saved.titles[secShiftIndex] === 'SECURITY WORK\nIS SHIFTING.' || saved.titles[secShiftIndex] === 'SECURITY WORK IS SHIFTING.')) {
+        saved.titles[secShiftIndex] = original.titles[secShiftIndex];
+        saved.notes[secShiftIndex] = original.notes[secShiftIndex];
+      }
       return saved as Config;
     }
   } catch {}
@@ -114,8 +119,13 @@ function loadConfig():Config {
       const saved=JSON.parse(localStorage.getItem(key)||'null');
       const expected=presentation.scenes.length-(key===STORAGE_KEY||key==='beyond-the-prompt-v17'||key==='beyond-the-prompt-v16'?0:1);
       if(saved&&typeof saved.presenter==='string'&&typeof saved.team==='string'&&typeof saved.title==='string'&&Array.isArray(saved.agenda)&&saved.agenda.every((x:unknown)=>typeof x==='string')&&saved.titles?.length===expected&&saved.notes?.length===expected&&[...saved.titles,...saved.notes].every((x:unknown)=>typeof x==='string')){
+        const idx23 = presentation.scenes.findIndex(scene => scene.sourceSlide === 23);
         const idx24 = presentation.scenes.findIndex(scene => scene.sourceSlide === 24);
         const idx25 = presentation.scenes.findIndex(scene => scene.sourceSlide === 25);
+        if (idx23 !== -1) {
+          saved.titles[idx23] = original.titles[idx23];
+          saved.notes[idx23] = original.notes[idx23];
+        }
         if (idx24 !== -1) {
           saved.titles[idx24] = original.titles[idx24];
           saved.notes[idx24] = original.notes[idx24];

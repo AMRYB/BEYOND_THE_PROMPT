@@ -362,7 +362,7 @@ export const talkContent:TalkContent[]=[
   },
   {
     "sourceSlide": 23,
-    "heading": "SECURITY WORK\nIS SHIFTING.",
+    "heading": "AI Is Changing Cybersecurity,\nNot Replacing It",
     "layout": "comparison",
     "body": [
       [
