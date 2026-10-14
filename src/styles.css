@@ -2063,7 +2063,9 @@ table.talk-table { width:100%; border-collapse:collapse; margin-top:10px; text-a
   line-height: 1.12;
   letter-spacing: -3px;
   max-width: 1600px;
-  margin: 0 0 24px;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-bottom: 30px;
   font-weight: 700;
 }
 .talk-solo-question h1 .title-line:last-child {
