@@ -1,5 +1,9 @@
 # Verification report
 
+## Translation story and shortcut summary case — 14 October 2026
+
+Production build passed. 26 focused browser checks passed with external runtime requests blocked. Translation has standalone text/speech graphics; its literal rendering changes to the intended meaning after context, pauses with notes and automatically reveals slide 24. Keyboard 5 selects slide 28 with THREE TRACKS and exactly the three non-Translation rows. Footer, overview and notes match; replay retains the case, ordinary navigation/reload restores the full four-track summary, and typing 5 in the editor does not navigate. The same case works from the focused Denim iframe. Reduced-motion handoff remains automatic. No external requests, missing assets or runtime errors. Translation and summary screenshots visually reviewed. Evidence: translation-case-qa-results.json.
+
 ## Final XBOW redesign — 14 October 2026
 
 Production build passed. 19 focused checks passed with external runtime requests blocked. Slide 19 emphasizes rank #1 and uses the original site's vector wordmark; all three leaderboard ranks and nine metric values match the published snapshot. Historical U.S. context and human review are visible. Official report and local original evidence are linked. Headline editing, notes, next/previous navigation, keyboard 5, local continuous footage and layout at 1920×1080 and 1280×720 passed. Text/scoreboard do not overlap and remain above the footer. Screenshots visually reviewed. No missing assets, external requests or runtime errors. Evidence: xbow-final-qa-results.json.

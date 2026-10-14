@@ -28,6 +28,7 @@ export type SceneProps = {
   start: () => void;
   reset: () => void;
   paused: boolean;
+  excludeTranslation?:boolean;
 };
 function Title({ text, className = "" }: { text: string; className?: string }) {
   return (
@@ -55,7 +56,7 @@ export function Scene(p: SceneProps) {
   if (info.kind === 'denim') return <Denim paused={p.paused} title={p.title}/>;
   if (info.kind === 'presenters') return <Presenters title={p.title} paused={p.paused} />;
   if (info.kind === 'figma' || info.kind === 'moltbook') return <Story kind={info.kind} title={p.title} paused={p.paused} trackLabel={info.section} />;
-  if (info.kind === 'talk') return <Talk content={talkContent.find(c => c.sourceSlide === info.sourceSlide)!} title={p.title} paused={p.paused} />;
+  if (info.kind === 'talk') return <Talk content={talkContent.find(c => c.sourceSlide === info.sourceSlide)!} title={p.title} paused={p.paused} excludeTranslation={p.excludeTranslation}/>;
   const contentIndex = info.legacyIndex!;
   const title =
     p.title ===

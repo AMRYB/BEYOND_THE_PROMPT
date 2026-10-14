@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "name": "Translation has its own story",
+      "ok": true
+    },
+    {
+      "name": "English source and Arabic literal render",
+      "ok": true
+    },
+    {
+      "name": "Translation pauses with notes",
+      "ok": true
+    },
+    {
+      "name": "Context added",
+      "ok": true
+    },
+    {
+      "name": "Correct intended meaning shown",
+      "ok": true
+    },
+    {
+      "name": "Translation enters slide24 automatically",
+      "ok": true
+    },
+    {
+      "name": "5 reaches summary28",
+      "ok": true
+    },
+    {
+      "name": "Summary says three tracks",
+      "ok": true
+    },
+    {
+      "name": "Exactly three summary rows",
+      "ok": true
+    },
+    {
+      "name": "Entire translation row absent",
+      "ok": true
+    },
+    {
+      "name": "Remaining tracks retained",
+      "ok": true
+    },
+    {
+      "name": "Footer reflects three tracks",
+      "ok": true
+    },
+    {
+      "name": "Notes match three tracks",
+      "ok": true
+    },
+    {
+      "name": "Overview keeps33 content scenes",
+      "ok": true
+    },
+    {
+      "name": "Overview summary matches",
+      "ok": true
+    },
+    {
+      "name": "Normal navigation restores four tracks",
+      "ok": true
+    },
+    {
+      "name": "5 works on summary itself",
+      "ok": true
+    },
+    {
+      "name": "Replay keeps chosen summary case",
+      "ok": true
+    },
+    {
+      "name": "Typing5 never navigates out of editor",
+      "ok": true
+    },
+    {
+      "name": "Case does not overwrite saved defaults",
+      "ok": true
+    },
+    {
+      "name": "5 from embedded Denim selects three-track case",
+      "ok": true
+    },
+    {
+      "name": "Reduced motion hides translation story",
+      "ok": true
+    },
+    {
+      "name": "Reduced-motion handoff stays automatic",
+      "ok": true
+    },
+    {
+      "name": "No external runtime requests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No missing files",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No runtime errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "external": [],
+  "failed": [],
+  "errors": []
+}

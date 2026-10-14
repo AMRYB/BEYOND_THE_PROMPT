@@ -1,6 +1,6 @@
 # Automatic track entrances and Denim addition
 
-Current total: 33 content scenes. Every track has an automatic motion-graphics entrance, without an extra scene. Figma, Moltbook, PocketOS and Denim are 15–18. Cybersecurity is 19–23, Translation is 24–27, and synthesis is 28–33. Keyboard 5 jumps directly to scene 28. Open ?slide=15 to watch Web Development enter Figma automatically, or ?slide=18 for Denim. Earlier maps below describe prior revisions.
+Current total: 33 content scenes. Every track has an automatic motion-graphics entrance, without an extra scene. Figma, Moltbook, PocketOS and Denim are 15–18. Cybersecurity is 19–23, Translation is 24–27, and synthesis is 28–33. Keyboard 5 jumps to scene 28 in a temporary three-track summary case, hiding Translation and showing THREE TRACKS. Normal navigation shows four tracks. Open ?slide=15 to watch Web Development enter Figma automatically, or ?slide=18 for Denim. Earlier maps below describe prior revisions.
 
 The new scene contains a local WebGPU app and the original supplied creator post in separate tabs. Its two tested, branded dotted QR codes link to the public project and its GitHub source. The 5B token figure remains attributed to the creator. The app’s modified GPL source and full license are available in the Sources overlay. Outer Denim case/creator labels and the tab footer have been removed.
 
@@ -10,7 +10,7 @@ The new scene contains a local WebGPU app and the original supplied creator post
 
 1: presenters. 2: opening. 3: audience question. 4: aviation. 5–8: public views and employer plans. 9–14: Customer Service, track 01. 15–18: Figma, Moltbook, PocketOS, Denim, track 02. 19–23: Cybersecurity, track 03. 24–27: Translation, track 04. 28–33: synthesis and closing.
 
-Former Data Analysis scenes 15–18 are removed, including their row in the synthesis table. Press G for overview, arrows for navigation, N for notes, F for fullscreen. C starts the manual countdown on scene 17. R resets it. The footer pause and replay controls are removed. Keyboard 5 goes to scene 28.
+Former Data Analysis scenes 15–18 are removed, including their row in the synthesis table. Press G for overview, arrows for navigation, N for notes, F for fullscreen. C starts the manual countdown on scene 17. R resets it. The footer pause and replay controls are removed. Keyboard 5 opens the three-track summary on scene 28.
 
 Footage is local, muted, looped and plays at 0.6× speed. A bounded pool retains one actual video element per source, preserving the playhead across scene changes. It pauses during overlays or while another clip is active, then resumes from its prior position. Only reaching the end of the clip wraps to the beginning.
 
@@ -19,6 +19,8 @@ The header icon is absent on scene 1. Subsequent scenes show the original grid o
 Customer Service and Cybersecurity have distinct illustrative motion stories: a duplicate-charge customer conversation with human handoff, and a detected/contained network intrusion. Their graphics contain no browser/device/shield frames. The examples are scripted, not factual incident reports.
 
 The ident plays on entering a different track or opening a direct track link, then automatically reveals the requested scene. It does not play on internal track navigation. Header/footer controls are hidden while it plays. Right/Space/Escape skip it; R replays it while active. Overlays pause it. Reduced motion displays a brief stable title.
+
+Translation now uses a separate illustrative story: a sound waveform becomes English text, a literal Arabic rendering appears, then the performance context changes the intended meaning to Good luck / بالتوفيق. It hands off automatically. The three-track summary changes only the current summary view and does not alter stored defaults or remove Translation scenes.
 
 ## Historical guide
 

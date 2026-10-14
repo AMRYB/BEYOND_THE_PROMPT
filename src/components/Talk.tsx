@@ -10,9 +10,10 @@ const portraits = [
   ["Bill Gates", "bill-gates.jpg"],
 ];
 
-export function Talk({ content: c, title, paused }: {
-  content: TalkContent; title: string; paused: boolean;
+export function Talk({ content: c, title, paused,excludeTranslation=false }: {
+  content: TalkContent; title: string; paused: boolean;excludeTranslation?:boolean;
 }) {
+  const tableRows=c.sourceSlide===30&&excludeTranslation?c.body.filter(row=>row[0]!=='TRANSLATION'):c.body;
   if(c.sourceSlide===21) return <Xbow title={title} content={c} paused={paused}/>;
   return (
     <>
@@ -35,7 +36,7 @@ export function Talk({ content: c, title, paused }: {
         </> : c.layout === "table" ? (
           <table className="talk-table">
             <thead><tr><th>FIELD</th><th>CAPABILITY</th><th>CONTEXT AND LIMITS</th></tr></thead>
-            <tbody>{c.body.map((row, i) => <tr key={i} data-reveal>{row.map((t,j) =>
+            <tbody>{tableRows.map(row => <tr key={row[0]} data-reveal>{row.map((t,j) =>
               j === 0 ? <th scope="row" key={j}>{t}</th> : <td key={j}>{t}</td>
             )}</tr>)}</tbody>
           </table>

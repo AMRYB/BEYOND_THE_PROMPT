@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef} from 'react';
 import gsap from 'gsap';
 import type {Track} from '../data/tracks';
-import {CyberStory,ServiceStory,animateCyberStory,animateServiceStory} from './TrackStories';
+import {CyberStory,ServiceStory,TranslationStory,animateCyberStory,animateServiceStory,animateTranslationStory} from './TrackStories';
 
 const sparks=Array.from({length:28},(_,i)=>{
   const angle=i*2.39996, radius=380+(i%5)*95;
@@ -10,7 +10,7 @@ const sparks=Array.from({length:28},(_,i)=>{
 
 export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean;onComplete:()=>void}) {
   const title=track.title;
-  const revealAt=track.theme==='security'?7.7:track.theme==='service'?7.65:5.75;
+  const revealAt=track.theme==='security'?7.7:track.theme==='service'?7.65:track.theme==='translation'?7.75:5.75;
   const root=useRef<HTMLDivElement>(null);
   const motion=useRef<gsap.core.Timeline|null>(null);
   const pausedNow=useRef(paused);
@@ -27,6 +27,7 @@ export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean
       }
       if(track.theme==='security') animateCyberStory(tl);
       else if(track.theme==='service') animateServiceStory(tl);
+      else if(track.theme==='translation') animateTranslationStory(tl);
       else {
       tl.fromTo('.mg-glyph',{autoAlpha:0,scale:.4,rotation:-18},{autoAlpha:1,scale:1,rotation:0,duration:.65,ease:'back.out(1.5)'},.1)
         .fromTo('.mg-glyph span:first-child',{x:-80},{x:0,duration:.7,ease:'power3.out'},.1)
@@ -75,7 +76,7 @@ export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean
   return <div ref={root} className="web-intro" data-paused={paused} data-track={track.id} data-theme={track.theme}>
     <div className="mg-atmosphere" aria-hidden="true"/>
     <div className="mg-construction" aria-hidden="true">
-      {track.theme==='security'?<CyberStory/>:track.theme==='service'?<ServiceStory/>:<>
+      {track.theme==='security'?<CyberStory/>:track.theme==='service'?<ServiceStory/>:track.theme==='translation'?<TranslationStory/>:<>
       <div className="mg-glyph"><span>&lt;</span><i>/</i><span>&gt;</span></div>
       <svg className="mg-wire" viewBox="0 0 1920 1080" fill="none">
         <path d="M340 320V210H650 M1270 210H1580V320 M1580 760V870H1270 M650 870H340V760 M0 540H340 M1580 540H1920"/>
@@ -89,8 +90,7 @@ export function TrackIntro({track,paused,onComplete}:{track:Track;paused:boolean
             <div className="mg-site-nav mg-piece"><i/><span/><span/><span/><b/></div>
             <div className="mg-hero-copy mg-piece"><i/><strong/><strong/><span/><span/><b/></div>
             <div className="mg-hero-visual mg-piece"><div className="mg-hero-art">
-              {track.theme==='web'?<><i/><i/><i/></>:
-                <svg className="mg-track-symbol translation-symbol" viewBox="0 0 180 180" fill="none"><text x="23" y="98">A</text><text x="112" y="138">ع</text><path d="M25 132H86L72 118 M153 56H91L104 70"/></svg>}
+              <i/><i/><i/>
             </div><b/><span/></div>
             {[0,1,2].map(i=><div className="mg-card mg-piece" key={i} style={{left:52+i*247}}><div/><i/><span/><span/></div>)}
             <div className="mg-cursor"><svg viewBox="0 0 32 38"><path d="M2 2L27 24H15L10 35Z"/></svg><i className="mg-click"/></div>

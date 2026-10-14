@@ -42,6 +42,7 @@ const original: Config = {
 const STORAGE_KEY = "beyond-the-prompt-v14";
 const LAST_SCENE = presentation.scenes.length - 1;
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.kind === "incident");
+const SUMMARY_SCENE = presentation.scenes.findIndex((scene) => scene.sourceSlide === 30);
 function loadConfig() {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
@@ -117,6 +118,7 @@ export default function App() {
   const [replay, setReplay] = useState(0);
   const [direction, setDirection] = useState(1);
   const [choice, setChoice] = useState<string | null>(null);
+  const [excludeTranslation,setExcludeTranslation]=useState(false);
   const [scale, setScale] = useState(1);
   const [seconds, setSeconds] = useState(9);
   const [running, setRunning] = useState(false);
@@ -155,13 +157,14 @@ export default function App() {
     };
   }, []);
   const go = useCallback(
-    (index: number) => {
+    (index: number, threeTrackSummary=false) => {
       const next = Math.max(0, Math.min(LAST_SCENE, index));
       const nextTrack=trackForScene(presentation.scenes[next]);
       const currentTrack=trackForScene(presentation.scenes[slide]);
       setTrackEntry(nextTrack&&nextTrack.id!==currentTrack?.id?{track:nextTrack}:null);
       setDirection(next >= slide ? 1 : -1);
       setSlide(next);
+      setExcludeTranslation(next===SUMMARY_SCENE&&threeTrackSummary);
       setOverlay(null);
       setRunning(false);
       setSeconds(9);
@@ -227,7 +230,7 @@ export default function App() {
       switch (e.key.toLowerCase()) {
         case "5":
           e.preventDefault();
-          go(27);
+          go(SUMMARY_SCENE,true);
           break;
         case "arrowright":
         case " ":
@@ -367,6 +370,9 @@ export default function App() {
     }
   };
   const time = `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
+  const shownTitle=excludeTranslation&&slide===SUMMARY_SCENE?'THREE TRACKS.\nDIFFERENT EVIDENCE.':config.titles[slide];
+  const sceneLabel=(index:number)=>excludeTranslation&&index===SUMMARY_SCENE?'THREE TRACKS. DIFFERENT EVIDENCE.':presentation.scenes[index].label;
+  const shownNotes=excludeTranslation&&slide===SUMMARY_SCENE?config.notes[slide].replace('الأربع تراكات','الثلاث تراكات'):config.notes[slide];
   return (
     <div className="viewport" ref={root}>
       <div
@@ -376,7 +382,7 @@ export default function App() {
         <div className="scene" ref={scene} key={`${slide}-${replay}-${trackEntry?'intro':'content'}`}>
           {trackEntry ? <TrackIntro track={trackEntry.track} paused={paused||!!overlay} onComplete={completeTrack}/> : <Scene
             index={slide}
-            title={config.titles[slide]}
+            title={shownTitle}
             presenter={config.presenter}
             team={config.team}
             agenda={config.agenda}
@@ -387,6 +393,7 @@ export default function App() {
             start={start}
             reset={reset}
             paused={paused || !!overlay}
+            excludeTranslation={excludeTranslation}
           />}
         </div>
         <div className="texture" />
@@ -405,7 +412,7 @@ export default function App() {
               {presentation.scenes.map((s, i) => Math.abs(i-slide)<=3 || i===0 || i===LAST_SCENE ? (
                 <button
                   key={s.label}
-                  aria-label={`Scene ${i + 1}: ${s.label}`}
+                  aria-label={`Scene ${i + 1}: ${sceneLabel(i)}`}
                   aria-current={i === slide ? "step" : undefined}
                   className={
                     i === slide ? "active" : i < slide ? "visited" : ""
@@ -414,7 +421,7 @@ export default function App() {
                 >
                   <span className="mono">{String(i + 1).padStart(2, "0")}</span>
                   {i === slide ? (
-                    <span className="nav-label">{s.label}</span>
+                    <span className="nav-label">{sceneLabel(i)}</span>
                   ) : null}
                 </button>
               ) : null)}
@@ -504,7 +511,7 @@ export default function App() {
                       <span className="mono">
                         {String(i + 1).padStart(2, "0")} / {s.section}
                       </span>
-                      <strong>{s.label}</strong>
+                      <strong>{sceneLabel(i)}</strong>
                       <ArrowUpRight />
                     </button>
                   ))}
@@ -516,12 +523,12 @@ export default function App() {
                     <div className="notes-meta">
                       <span>
                         {String(slide + 1).padStart(2, "0")} /{" "}
-                        {config.titles[slide]}
+                        {shownTitle}
                       </span>
                       <span className="mono">ELAPSED {time}</span>
                     </div>
                     <div className="arabic-notes" dir="rtl" lang="ar">
-                      {config.notes[slide]
+                      {shownNotes
                         .split("\n")
                         .filter(Boolean)
                         .map((t, i) => (
@@ -671,6 +678,7 @@ export default function App() {
                       <button
                         onClick={() => {
                           setConfig(original);
+                          setExcludeTranslation(false);
                           try {
                             localStorage.removeItem("beyond-the-prompt-v1");
                             localStorage.removeItem("beyond-the-prompt-v3");

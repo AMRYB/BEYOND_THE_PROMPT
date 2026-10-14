@@ -113,3 +113,45 @@ export function animateServiceStory(tl:gsap.core.Timeline) {
     .to('.cs-message',{autoAlpha:0,y:i=>i%2?-65:65,scale:.9,duration:.55,stagger:.04,ease:'power2.in'},7.05)
     .to('.cs-person,.cs-routing,.cs-handoff',{autoAlpha:0,duration:.6},7.1);
 }
+
+const translationTokens=['B','ر','a','ك','e','ل','g','ف'];
+export function TranslationStory() {
+  return <div className="tr-story">
+    <div className="tr-language tr-language-en">ENGLISH <span>EN</span></div>
+    <div className="tr-language tr-language-ar">العربية <span>AR</span></div>
+    <div className="tr-wave">{Array.from({length:27},(_,i)=><i key={i} style={{height:18+Math.abs(Math.sin(i*1.7))*58}}/>)}</div>
+    <div className="tr-source">{Array.from('Break a leg.').map((letter,i)=><span key={i}>{letter===' '?String.fromCharCode(160):letter}</span>)}</div>
+    <div className="tr-literal" lang="ar" dir="rtl">اكسر ساقًا.<i/></div>
+    <div className="tr-literal-label">LITERAL ≠ MEANING</div>
+    <svg className="tr-flow" viewBox="0 0 1920 1080" fill="none"><path d="M620 470H790Q960 370 1130 470H1300"/><circle className="tr-context-ring" cx="960" cy="470" r="24"/></svg>
+    <div className="tr-token-stream">{translationTokens.map((letter,i)=><span key={i} style={{top:(i%3-1)*48,left:i*28}}>{letter}</span>)}</div>
+    <div className="tr-context"><small>ADD THE CONTEXT</small><p>Before a performance.</p></div>
+    <div className="tr-meaning-en">Good luck.</div>
+    <div className="tr-meaning-ar" lang="ar" dir="rtl">بالتوفيق!</div>
+    <div className="tr-preserved"><svg viewBox="0 0 30 30" fill="none"><path d="M5 15L12 22L25 7"/></svg><span>MEANING PRESERVED</span></div>
+  </div>;
+}
+
+export function animateTranslationStory(tl:gsap.core.Timeline) {
+  tl.fromTo('.tr-language',{autoAlpha:0,y:25},{autoAlpha:1,y:0,duration:.7,stagger:.12},.1)
+    .to('.tr-wave',{autoAlpha:.75,duration:.3},.2)
+    .fromTo('.tr-wave i',{scaleY:.25},{scaleY:1,duration:.25,stagger:.018,yoyo:true,repeat:5,ease:'sine.inOut'},.25)
+    .fromTo('.tr-source span',{autoAlpha:0,y:45,rotationX:-65},{autoAlpha:1,y:0,rotationX:0,duration:.5,stagger:.055,ease:'power3.out'},.75)
+    .fromTo('.tr-flow path',{strokeDashoffset:800},{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'},1)
+    .fromTo('.tr-token-stream span',{autoAlpha:0,x:-180,scale:.6},{autoAlpha:.7,x:150,scale:1,duration:.85,stagger:.075,repeat:1,ease:'none'},1.1)
+    .fromTo('.tr-literal',{autoAlpha:0,x:60,filter:'blur(7px)'},{autoAlpha:1,x:0,filter:'blur(0px)',duration:.7,ease:'power3.out'},2.05)
+    .to('.tr-literal-label',{autoAlpha:1,duration:.3},3)
+    .fromTo('.tr-literal i',{scaleX:0},{scaleX:1,duration:.35,ease:'power2.out'},3)
+    .fromTo('.tr-context',{autoAlpha:0,y:45},{autoAlpha:1,y:0,duration:.65,ease:'power3.out'},3.5)
+    .to('.tr-token-stream',{autoAlpha:0,duration:.4},3.6)
+    .fromTo('.tr-context-ring',{autoAlpha:.7,attr:{r:24}},{autoAlpha:0,attr:{r:155},duration:.9,ease:'power2.out'},3.8)
+    .to('.tr-flow path',{stroke:'#8ee7d3',duration:.5},4)
+    .to('.tr-literal,.tr-literal-label',{autoAlpha:0,y:-20,duration:.45},4.35)
+    .to('.tr-source',{autoAlpha:0,y:-20,duration:.45},4.35)
+    .fromTo('.tr-meaning-en',{autoAlpha:0,y:40,filter:'blur(6px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.7,ease:'power3.out'},4.8)
+    .fromTo('.tr-meaning-ar',{autoAlpha:0,y:40,filter:'blur(6px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.7,ease:'power3.out'},4.95)
+    .fromTo('.tr-preserved',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.5},5.5)
+    .fromTo('.tr-preserved svg path',{strokeDashoffset:40},{strokeDashoffset:0,duration:.45},5.65)
+    .to('.tr-wave',{autoAlpha:.15,duration:.5},5.5)
+    .to('.tr-story',{autoAlpha:0,scale:1.08,duration:.65,ease:'power3.in'},7.2);
+}
