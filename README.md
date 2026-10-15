@@ -2,13 +2,15 @@
 
 ## Beyond the Prompt — The Risks of AI
 
-29 cinematic, interactive presentation scenes for a live university talk. Local real footage, Egyptian Arabic notes, GSAP animation, manual nine-second countdown, editable browser settings and offline production build.
+26 numbered content slides and three unnumbered opening states for a live university talk. Local real footage, Egyptian Arabic notes, GSAP animation, manual nine-second countdown, editable browser settings and offline production build.
 
 **Start the supplied build:** `node serve.cjs`, then open http://127.0.0.1:4173 . On Windows you can double-click `START-OFFLINE.cmd`. Node.js must be installed first; npm packages are not needed to run the prebuilt version.
 
 **Develop:** `npm ci` → `npm run download-media` → `npm run dev` . **Validate/build:** `npm run check` → `npm run build` . **Preview:** `npm run preview` .
 
-Use arrows/Space to navigate, F for fullscreen, G for overview, N for notes, R for replay/reset, and C to start the countdown on scene 17. Names, agenda, headline and notes can be edited using the E keyboard shortcut; permanent defaults are in `src/data`.
+Use arrows/Space to navigate, F for fullscreen, G for overview, N for notes, R for replay/reset, and C to start the countdown on content slide 16 (PocketOS). Keyboard 5 opens content slide 23, the first closing slide. Keyboard 7 shows/hides Sources and Overview buttons. Names, agenda, headline and notes can be edited using E; permanent defaults are in `src/data`.
+
+Current content order: opening/question/aviation 1–3; public views 4–7; Customer Service 8–13; Web Development 14–17; Cybersecurity 18–22; closing 23–26. Direct URL positions include the three opening states: `?slide=4` is content slide 1, `?slide=20` is Denim, and `?slide=26` is the closing section. Translation and the former summary/evidence closing slides are removed. Numbering in historical update notes below describes earlier revisions.
 
 Read [the presentation guide](docs/PRESENTATION_GUIDE.md), [media source and license inventory](MEDIA_SOURCES.md), [research notes](docs/RESEARCH.md) and [verification report](docs/VERIFICATION.md). Local preview screenshots are excluded from Git.
 
@@ -20,9 +22,9 @@ Updated presentation: Amr Yasser, clean YES/NO choices, 95-second workplace mont
 New story sequence: scene 7 Figma → scene 8 Moltbook → scene 9 PocketOS. Press C in the PocketOS scene to start the manual countdown. Historical images and two separate 95-second video backgrounds are local. Source records are in docs.
 
 
-## Five-track version · October 2026
+## Current three-track version · October 2026
 
-The current presentation has 29 scenes adapted from the supplied 35-slide content deck. Press G for the complete overview. Web Development is scenes 15–18: Figma, Moltbook, PocketOS and Denim. Run START-OFFLINE.cmd after extracting the ZIP. All required footage, images and fonts are bundled. Node.js must already be installed for the local server. The original PowerPoint is used as a content source; this package delivers the cinematic interactive website.
+The current presentation has 29 navigation states adapted from the supplied 35-slide content deck. Press G for the complete overview. Web Development is content slides 14–17: Figma, Moltbook, PocketOS and Denim. Run START-OFFLINE.cmd after extracting the ZIP. All required footage, images and fonts are bundled. Node.js must already be installed for the local server. The original PowerPoint is used as a content source; this package delivers the cinematic interactive website.
 
 ## Low-bandwidth setup
 
@@ -37,7 +39,7 @@ npm run build
 .\START-OFFLINE.cmd
 ```
 
-The seven active videos total about 44.7 MiB. Existing verified files are skipped, so rerunning the download command does not download them again. `npm run check-media` verifies local files without network access. `npm run download-media -- --all` also restores the two retired videos (about 72.1 MiB total); the presentation does not require them.
+The seven active videos total about 44.7 MiB. Existing verified files are skipped, so rerunning the download command does not download them again. `npm run check-media` verifies local files without network access. `npm run download-media -- --all` also restores retired videos (about 72.1 MiB total); the presentation does not require them.
 
 Older Git history still contains about 72.1 MiB of videos and 18.8 MiB of screenshots. Use `--depth 1` for new clones to avoid transferring those historical assets. Removing files from the current tree does not erase repository history. The archived media commit must remain available for the downloader. No force push or history rewrite is needed.
 
@@ -48,11 +50,11 @@ For a private repository, media downloads require GitHub access. The downloader 
 
 ## Current offline presentation
 
-Slide 19 presents XBOW's June 2025 U.S. leaderboard result with a large #1, the original vector wordmark, and a native comparison table. All original values and the unchanged evidence image are retained. See docs/XBOW_SOURCE.md.
+Content slide 18 presents XBOW's June 2025 U.S. leaderboard result with a large #1, the original vector wordmark, and a native comparison table. All original values and the unchanged evidence image are retained. See docs/XBOW_SOURCE.md.
 
-29 scenes, three tracks: Customer Service (01), Web Development (02), Cybersecurity (03). Former Data Analysis scenes 15–18 are removed. Each of the three tracks has an automatic motion-graphics entrance when entered from another track. These entrances are transitions, not extra scenes. Web Development examples are scenes 15–18.
+29 navigation states, three tracks: Customer Service (01), Web Development (02), Cybersecurity (03). Former Data Analysis and Translation tracks are removed. Each track has an automatic motion-graphics entrance when entered from another track. These entrances are transitions, not extra slides.
 
-The first scene has no header control. From scene 2, the original overview grid button is visible. Press G to open the overview. Footer pause and replay buttons are removed. R resets the countdown on scene 17. Keyboard 5 opens the closing section (Tasks Change. Jobs Change Too.).
+Sources and Overview controls are hidden until keyboard 7 is pressed. Footer chapter navigation, arrows, pause and replay buttons are removed. Press G to open the overview, or R to reset the PocketOS countdown. Keyboard 5 opens the closing section (Tasks Change. Jobs Change Too.).
 
 Local video elements are reused by source across scenes, keep their playhead, run at 0.6× speed, and loop at the natural end. Reopening a clip resumes its position. Next-scene preloading uses that same bounded pool.
 
@@ -61,7 +63,7 @@ Projected scene focus outlines are hidden. Web story track headings align on the
 
 ## Denim live example
 
-The current presentation has 29 scenes. Scene 18 follows PocketOS and contains Break That Denim, an original WebGPU fabric-tearing application by Scott. The demo tab runs an adapted, entirely local standalone build. The story tab displays the supplied creator post. The reported 5B token figure is attributed to the creator, without an inferred monetary cost. Two tested dotted QR codes link to the original website and repository.
+Content slide 17 follows PocketOS and contains Break That Denim, an original WebGPU fabric-tearing application by Scott. The demo tab runs an adapted, entirely local standalone build. The story tab displays the supplied creator post. The reported 5B token figure is attributed to the creator, without an inferred monetary cost. Two tested dotted QR codes link to the original website and repository.
 
 The application requires a recent browser with WebGPU and a compatible GPU. Its GPL-3.0 license and matching modified source are bundled in public/demos/denim-source.zip. See docs/DENIM_INTEGRATION.md. The original engine is unchanged; deployment paths, local fonts, embedded wordmark visibility and presentation keyboard/visibility bridges differ.
 

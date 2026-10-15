@@ -1,0 +1,31 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "navigationStates": 29,
+  "contentSlides": 26,
+  "tracks": 3,
+  "allScenesRendered": true,
+  "cybersecurityOrder": [
+    "XBOW",
+    "DARPA",
+    "Changing Cybersecurity",
+    "Trust question",
+    "New roles"
+  ],
+  "removedTranslation": true,
+  "removedSummaryAndEvidence": true,
+  "keyboard5Closing": true,
+  "keyboard7": true,
+  "iframeKeys5And7": true,
+  "aviationBackground": true,
+  "savedSettingsMigrated": [
+    "v14",
+    "v15",
+    "v16",
+    "v17",
+    "v18",
+    "v19",
+    "v20"
+  ],
+  "errors": [],
+  "failedRequests": []
+}

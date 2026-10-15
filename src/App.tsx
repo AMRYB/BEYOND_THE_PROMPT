@@ -115,11 +115,15 @@ function loadLegacyConfig() {
 }
 function loadConfig():Config {
   try {
-    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v19', 'beyond-the-prompt-v18', 'beyond-the-prompt-v17', 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
+    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v19', 'beyond-the-prompt-v18', 'beyond-the-prompt-v17', 'beyond-the-prompt-v16', 'beyond-the-prompt-v15', 'beyond-the-prompt-v14']) {
       const saved = JSON.parse(localStorage.getItem(key) || 'null');
       if (!(saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x:unknown) => typeof x === 'string') && Array.isArray(saved.titles) && Array.isArray(saved.notes) && saved.titles.length === saved.notes.length && [...saved.titles,...saved.notes].every((x:unknown) => typeof x === 'string'))) continue;
       if (key !== STORAGE_KEY) {
         // Normalize old layouts before removing the two closing slides.
+        if (key.endsWith('v14') && saved.titles.length === presentation.scenes.length + 4) {
+          saved.titles.unshift(...original.titles.slice(0, 2));
+          saved.notes.unshift(...original.notes.slice(0, 2));
+        }
         if (key.endsWith('v15') && saved.titles.length === presentation.scenes.length + 5) {
           saved.titles.unshift(original.titles[0]);
           saved.notes.unshift(original.notes[0]);

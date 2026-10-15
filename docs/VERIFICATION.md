@@ -1,5 +1,9 @@
 # Verification report
 
+## Three-track release — 15 October 2026
+
+Integrated teammates' commits through 300cd4a. Production build and all seven active local video hashes passed. Browser verification rendered all 29 navigation states (three unnumbered introductions and 26 content slides), checked counters and the overview, and confirmed the removed Translation and summary/evidence slides are absent. Cybersecurity is now XBOW, DARPA, the revised comparison, the human-oversight question, then the new-roles flowchart. Aviation plays the cockpit background. Keyboard 5 reaches the first closing slide; keyboard 7 toggles hidden controls, and both work from the focused Denim iframe. Saved formats v14–v20 were exercised, preserving custom surviving team/Figma/closing titles and closing notes while applying revised Cybersecurity defaults to older versions. Added the missing v14 introduction normalization. No page errors or failed local requests. Screenshots of content 3 and 20–23 were visually inspected at 1920×1080. Evidence: `release-oct15-qa-results.json`. Earlier reports below describe previous releases.
+
 ## Translation story and shortcut summary case — 14 October 2026
 
 Production build passed. 26 focused browser checks passed with external runtime requests blocked. Translation has standalone text/speech graphics; its literal rendering changes to the intended meaning after context, pauses with notes and automatically reveals slide 24. Keyboard 5 selects slide 28 with THREE TRACKS and exactly the three non-Translation rows. Footer, overview and notes match; replay retains the case, ordinary navigation/reload restores the full four-track summary, and typing 5 in the editor does not navigate. The same case works from the focused Denim iframe. Reduced-motion handoff remains automatic. No external requests, missing assets or runtime errors. Translation and summary screenshots visually reviewed. Evidence: translation-case-qa-results.json.
