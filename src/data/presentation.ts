@@ -90,5 +90,5 @@ export const presentation={...previousPresentation,agenda:['Customer Service','W
 {...previousPresentation.scenes[7],kind:'moltbook' as const,section:'TRACK 02 / WEB DEVELOPMENT'},
 {...previousPresentation.scenes[8],kind:'incident' as const,section:'TRACK 02 / WEB DEVELOPMENT',legacyIndex:6},
 {label:'Denim: five billion tokens',title:'5 BILLION TOKENS',section:'TRACK 02 / WEB DEVELOPMENT',duration:'02:00',kind:'denim'},
-...added([21,22,23,25,24,30,31,32,33,34,35])
+...added([21,22,23,25,24,31,33,34,35])
 ] as SceneInfo[]};

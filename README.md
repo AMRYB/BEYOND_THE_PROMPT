@@ -2,7 +2,7 @@
 
 ## Beyond the Prompt — The Risks of AI
 
-31 cinematic, interactive presentation scenes for a live university talk. Local real footage, Egyptian Arabic notes, GSAP animation, manual nine-second countdown, editable browser settings and offline production build.
+29 cinematic, interactive presentation scenes for a live university talk. Local real footage, Egyptian Arabic notes, GSAP animation, manual nine-second countdown, editable browser settings and offline production build.
 
 **Start the supplied build:** `node serve.cjs`, then open http://127.0.0.1:4173 . On Windows you can double-click `START-OFFLINE.cmd`. Node.js must be installed first; npm packages are not needed to run the prebuilt version.
 
@@ -22,7 +22,7 @@ New story sequence: scene 7 Figma → scene 8 Moltbook → scene 9 PocketOS. Pre
 
 ## Five-track version · October 2026
 
-The current presentation has 31 scenes adapted from the supplied 35-slide content deck. Press G for the complete overview. Web Development is scenes 15–18: Figma, Moltbook, PocketOS and Denim. Run START-OFFLINE.cmd after extracting the ZIP. All required footage, images and fonts are bundled. Node.js must already be installed for the local server. The original PowerPoint is used as a content source; this package delivers the cinematic interactive website.
+The current presentation has 29 scenes adapted from the supplied 35-slide content deck. Press G for the complete overview. Web Development is scenes 15–18: Figma, Moltbook, PocketOS and Denim. Run START-OFFLINE.cmd after extracting the ZIP. All required footage, images and fonts are bundled. Node.js must already be installed for the local server. The original PowerPoint is used as a content source; this package delivers the cinematic interactive website.
 
 ## Low-bandwidth setup
 
@@ -50,9 +50,9 @@ For a private repository, media downloads require GitHub access. The downloader 
 
 Slide 19 presents XBOW's June 2025 U.S. leaderboard result with a large #1, the original vector wordmark, and a native comparison table. All original values and the unchanged evidence image are retained. See docs/XBOW_SOURCE.md.
 
-31 scenes, three tracks: Customer Service (01), Web Development (02), Cybersecurity (03). Former Data Analysis scenes 15–18 are removed. Each of the three tracks has an automatic motion-graphics entrance when entered from another track. These entrances are transitions, not extra scenes. Web Development examples are scenes 15–18.
+29 scenes, three tracks: Customer Service (01), Web Development (02), Cybersecurity (03). Former Data Analysis scenes 15–18 are removed. Each of the three tracks has an automatic motion-graphics entrance when entered from another track. These entrances are transitions, not extra scenes. Web Development examples are scenes 15–18.
 
-The first scene has no header control. From scene 2, the original overview grid button is visible. Press G to open the overview. Footer pause and replay buttons are removed. R resets the countdown on scene 17. Keyboard 5 opens the three-track summary.
+The first scene has no header control. From scene 2, the original overview grid button is visible. Press G to open the overview. Footer pause and replay buttons are removed. R resets the countdown on scene 17. Keyboard 5 opens the closing section (Tasks Change. Jobs Change Too.).
 
 Local video elements are reused by source across scenes, keep their playhead, run at 0.6× speed, and loop at the natural end. Reopening a clip resumes its position. Next-scene preloading uses that same bounded pool.
 
@@ -61,7 +61,7 @@ Projected scene focus outlines are hidden. Web story track headings align on the
 
 ## Denim live example
 
-The current presentation has 31 scenes. Scene 18 follows PocketOS and contains Break That Denim, an original WebGPU fabric-tearing application by Scott. The demo tab runs an adapted, entirely local standalone build. The story tab displays the supplied creator post. The reported 5B token figure is attributed to the creator, without an inferred monetary cost. Two tested dotted QR codes link to the original website and repository.
+The current presentation has 29 scenes. Scene 18 follows PocketOS and contains Break That Denim, an original WebGPU fabric-tearing application by Scott. The demo tab runs an adapted, entirely local standalone build. The story tab displays the supplied creator post. The reported 5B token figure is attributed to the creator, without an inferred monetary cost. Two tested dotted QR codes link to the original website and repository.
 
 The application requires a recent browser with WebGPU and a compatible GPU. Its GPL-3.0 license and matching modified source are bundled in public/demos/denim-source.zip. See docs/DENIM_INTEGRATION.md. The original engine is unchanged; deployment paths, local fonts, embedded wordmark visibility and presentation keyboard/visibility bridges differ.
 
@@ -69,4 +69,4 @@ All three tracks have automatic graphic entrances. Web Development retains its a
 
 Each entrance reveals the track title and automatically opens the requested content scene after about 10–12 seconds. Header/footer controls are hidden during the entrance; navigation inside the same track does not replay it. Right/Space/Escape can skip it. R replays it while active. G/N/E open overlays and pause it. Direct links receive the entrance and retain their requested slide. Reduced motion briefly shows a stable title. No extra scenes are added.
 
-Translation / Transcription has been removed from navigation, agenda and the summary. The summary always covers the three remaining tracks. Keyboard 5 also works from the embedded Denim demo.
+Translation / Transcription has been removed. The former Three Tracks summary and Prediction / Evidence slides have also been removed. Keyboard 5 opens the first remaining closing slide, including from the Denim demo.

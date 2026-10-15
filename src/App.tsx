@@ -39,7 +39,7 @@ const original: Config = {
   titles: presentation.scenes.map((s) => s.title),
   notes: speakerNotes.map((n) => n.text),
 };
-const STORAGE_KEY = "beyond-the-prompt-v19";
+const STORAGE_KEY = "beyond-the-prompt-v20";
 const legacyScenes=presentation.scenes.slice(2);
 const legacyOriginal={...original,titles:original.titles.slice(2),notes:original.notes.slice(2)};
 const LAST_SCENE = presentation.scenes.length - 1;
@@ -47,7 +47,7 @@ const INTRO_SCENES=3;
 const CONTENT_SCENES=presentation.scenes.length-INTRO_SCENES;
 const sceneNumber=(index:number)=>index<INTRO_SCENES?['INTRO','SUPERVISION','TEAM'][index]:String(index-INTRO_SCENES+1).padStart(2,'0');
 const INCIDENT_SCENE = presentation.scenes.findIndex((scene) => scene.kind === "incident");
-const SUMMARY_SCENE = presentation.scenes.findIndex((scene) => scene.sourceSlide === 30);
+const CLOSING_SCENE = presentation.scenes.findIndex((scene) => scene.sourceSlide === 31);
 function loadLegacyConfig() {
   const presentation={scenes:legacyScenes};
   const original=legacyOriginal;
@@ -115,26 +115,27 @@ function loadLegacyConfig() {
 }
 function loadConfig():Config {
   try {
-    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v18', 'beyond-the-prompt-v17', 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
+    for (const key of [STORAGE_KEY, 'beyond-the-prompt-v19', 'beyond-the-prompt-v18', 'beyond-the-prompt-v17', 'beyond-the-prompt-v16', 'beyond-the-prompt-v15']) {
       const saved = JSON.parse(localStorage.getItem(key) || 'null');
       if (!(saved && typeof saved.presenter === 'string' && typeof saved.team === 'string' && typeof saved.title === 'string' && Array.isArray(saved.agenda) && saved.agenda.every((x:unknown) => typeof x === 'string') && Array.isArray(saved.titles) && Array.isArray(saved.notes) && saved.titles.length === saved.notes.length && [...saved.titles,...saved.notes].every((x:unknown) => typeof x === 'string'))) continue;
       if (key !== STORAGE_KEY) {
-        // v17 exists on both branches, with and without the four Translation slides.
-        if (key.endsWith('v15') && saved.titles.length === presentation.scenes.length + 3) {
+        // Normalize old layouts before removing the two closing slides.
+        if (key.endsWith('v15') && saved.titles.length === presentation.scenes.length + 5) {
           saved.titles.unshift(original.titles[0]);
           saved.notes.unshift(original.notes[0]);
         }
-        if (saved.titles.length === presentation.scenes.length + 4) {
-          saved.titles.splice(SUMMARY_SCENE, 4);
-          saved.notes.splice(SUMMARY_SCENE, 4);
+        if (saved.titles.length === presentation.scenes.length + 6) {
+          saved.titles.splice(CLOSING_SCENE, 4);
+          saved.notes.splice(CLOSING_SCENE, 4);
         }
-        if (saved.titles.length !== presentation.scenes.length) continue;
+        if (saved.titles.length !== presentation.scenes.length + 2) continue;
+        const keep = (_:string, index:number) => index !== CLOSING_SCENE && index !== CLOSING_SCENE + 2;
+        saved.titles = saved.titles.filter(keep);
+        saved.notes = saved.notes.filter(keep);
         saved.agenda = saved.agenda.filter((item:string) => !/translation|transcription/i.test(item));
-        saved.titles[SUMMARY_SCENE] = original.titles[SUMMARY_SCENE];
-        saved.notes[SUMMARY_SCENE] = original.notes[SUMMARY_SCENE];
         saved.notes = saved.notes.map((note:string) => note.replaceAll('أربع مجالات','ثلاث مجالات'));
         // These slides have revised content and order in the merged presentation.
-        for (const sourceSlide of [23,24,25]) {
+        for (const sourceSlide of key.endsWith('v19') ? [] : [23,24,25]) {
           const index = presentation.scenes.findIndex(scene => scene.sourceSlide === sourceSlide);
           if (index !== -1) {
             saved.titles[index] = original.titles[index];
@@ -280,7 +281,7 @@ export default function App() {
       switch (e.key.toLowerCase()) {
         case "5":
           e.preventDefault();
-          go(SUMMARY_SCENE);
+          go(CLOSING_SCENE);
           break;
         case "arrowright":
         case " ":
